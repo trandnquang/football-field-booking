@@ -1,9 +1,10 @@
 package model;
 
 /**
- * Thanh toan cho mot lich dat san.
- * MVP dung method = MOCK (gia lap). Sau MVP se them SEPAY.
- * status: UNPAID, PAID
+ * Thanh toán cho một lịch đặt sân.
+ * method: MOCK (giả lập) hoặc SEPAY (SePay Sandbox).
+ * status: UNPAID, PAID, REFUNDED (đã ghi nhận hoàn cọc khi hủy lịch).
+ * refundAmount: số tiền hoàn theo chính sách 12h/6h khi hủy lịch (VNĐ).
  */
 public class Payment {
 
@@ -13,6 +14,7 @@ public class Payment {
     private String method;
     private String status;
     private String transactionId;
+    private int refundAmount;
 
     public Payment() {
     }
@@ -39,4 +41,6 @@ public class Payment {
     public void setStatus(String status) { this.status = status; }
     public String getTransactionId() { return transactionId; }
     public void setTransactionId(String transactionId) { this.transactionId = transactionId; }
+    public int getRefundAmount() { return refundAmount; }
+    public void setRefundAmount(int refundAmount) { this.refundAmount = refundAmount; }
 }

@@ -1,11 +1,12 @@
 package model;
 
 /**
- * San bong do chu san dang len nen tang.
- * size: 5, 7 hoac 11 nguoi
- * approvalStatus: PENDING (cho duyet), APPROVED (da duyet), REJECTED (tu choi)
- * status: ACTIVE, MAINTENANCE (bao tri), INACTIVE
- * Gia tinh bang VND/gio, dung int de tranh sai so thap phan.
+ * Sân bóng do chủ sân đăng lên nền tảng Kèo Sân.
+ * size: 5, 7 hoặc 11 người
+ * approvalStatus: PENDING (chờ duyệt), APPROVED (đã duyệt), REJECTED (từ chối)
+ * status: ACTIVE, MAINTENANCE (bảo trì), INACTIVE
+ * Giá tính bằng VNĐ/giờ, dùng int để tránh sai số thập phân.
+ * avgRating/reviewCount: điểm đánh giá trung bình, cập nhật mỗi khi có review mới.
  */
 public class Field {
 
@@ -24,6 +25,10 @@ public class Field {
     private int pricePeak;
     private String approvalStatus;
     private String status;
+    private double avgRating;
+    private int reviewCount;
+    private Double latitude;
+    private Double longitude;
 
     public Field() {
     }
@@ -48,7 +53,7 @@ public class Field {
         this.status = status;
     }
 
-    /** San co the dat duoc khi da duyet va dang hoat dong. */
+    /** Sân có thể đặt được khi đã duyệt và đang hoạt động. */
     public boolean isBookable() {
         return "APPROVED".equals(approvalStatus) && "ACTIVE".equals(status);
     }
@@ -83,4 +88,12 @@ public class Field {
     public void setApprovalStatus(String approvalStatus) { this.approvalStatus = approvalStatus; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+    public double getAvgRating() { return avgRating; }
+    public void setAvgRating(double avgRating) { this.avgRating = avgRating; }
+    public int getReviewCount() { return reviewCount; }
+    public void setReviewCount(int reviewCount) { this.reviewCount = reviewCount; }
+    public Double getLatitude() { return latitude; }
+    public void setLatitude(Double latitude) { this.latitude = latitude; }
+    public Double getLongitude() { return longitude; }
+    public void setLongitude(Double longitude) { this.longitude = longitude; }
 }

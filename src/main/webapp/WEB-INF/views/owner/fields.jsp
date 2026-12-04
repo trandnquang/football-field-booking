@@ -1,43 +1,64 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
-<jsp:include page="../layout/header.jsp"/>
+<%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<t:dashboard-layout section="owner" active="fields">
 
-<div class="flex items-center justify-between mb-4">
-    <h1 class="text-2xl font-bold">San cua toi</h1>
-    <a href="${pageContext.request.contextPath}/owner/fields/form" class="bg-emerald-600 text-white rounded-xl px-5 py-2">Dang san moi</a>
+<div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+    <h1 class="text-3xl font-extrabold">Sân của tôi</h1>
+    <a href="${pageContext.request.contextPath}/owner/fields/form" class="btn btn-accent text-accent-content">
+        <i data-lucide="plus-circle" class="w-5 h-5"></i> Đăng sân mới
+    </a>
 </div>
-<c:choose>
-    <c:when test="${empty lstField}"><p class="text-zinc-500">Ban chua dang san nao. Bam "Dang san moi" de bat dau cho thue.</p></c:when>
-    <c:otherwise>
-        <div class="overflow-x-auto border border-zinc-200 dark:border-zinc-800 rounded-2xl">
-            <table><thead><tr><th>Ten san</th><th>Loai</th><th>Khu vuc</th><th>Gia thuong / cao diem</th><th>Duyet</th><th>Trang thai</th><th></th></tr></thead>
-            <tbody><c:forEach var="f" items="${lstField}"><tr>
-                <td><strong><c:out value="${f.name}"/></strong></td>
-                <td>San ${f.size}</td>
-                <td><c:out value="${f.district}"/> · <c:out value="${f.city}"/></td>
-                <td><fmt:formatNumber value="${f.priceNormal}"/>d / <fmt:formatNumber value="${f.pricePeak}"/>d</td>
-                <td>
-                    <c:choose>
-                        <c:when test="${f.approvalStatus == 'APPROVED'}"><span class="badge bg-emerald-100 text-emerald-800">Da duyet</span></c:when>
-                        <c:when test="${f.approvalStatus == 'PENDING'}"><span class="badge bg-amber-100 text-amber-800">Cho duyet</span></c:when>
-                        <c:otherwise><span class="badge bg-red-100 text-red-800">Bi tu choi</span></c:otherwise>
-                    </c:choose>
-                </td>
-                <td>${f.status}</td>
-                <td class="whitespace-nowrap">
-                    <a class="text-emerald-600 mr-3" href="${pageContext.request.contextPath}/owner/fields/form?id=${f.id}">Sua</a>
-                    <form action="${pageContext.request.contextPath}/owner/fields" method="post" class="inline">
-                        <input type="hidden" name="fieldId" value="${f.id}">
-                        <c:choose>
-                            <c:when test="${f.status == 'ACTIVE'}"><input type="hidden" name="status" value="MAINTENANCE"><button class="text-amber-600">Bao tri</button></c:when>
-                            <c:otherwise><input type="hidden" name="status" value="ACTIVE"><button class="text-emerald-600">Mo lai</button></c:otherwise>
-                        </c:choose>
-                    </form>
-                </td>
-            </tr></c:forEach></tbody></table>
-        </div>
-    </c:otherwise>
-</c:choose>
 
-<jsp:include page="../layout/footer.jsp"/>
+<div class="card bg-base-100 shadow-sm overflow-x-auto">
+    <table class="table">
+        <thead>
+            <tr><th>Sân</th><th>Loại</th><th>Giá thường / giờ vàng</th><th>Đánh giá</th><th>Duyệt</th><th>Trạng thái</th><th></th></tr>
+        </thead>
+        <tbody>
+            <c:forEach var="f" items="${lstField}">
+                <tr>
+                    <td>
+                        <div class="font-semibold"><c:out value="${f.name}"/></div>
+                        <div class="text-xs opacity-60"><c:out value="${f.district}"/>, <c:out value="${f.city}"/></div>
+                    </td>
+                    <td><span class="badge badge-primary">Sân ${f.size}</span></td>
+                    <td><fmt:formatNumber value="${f.priceNormal}" type="number"/>đ / <fmt:formatNumber value="${f.pricePeak}" type="number"/>đ</td>
+                    <td>
+                        <c:choose>
+                            <c:when test="${f.reviewCount > 0}">★ <fmt:formatNumber value="${f.avgRating}" maxFractionDigits="1"/> (${f.reviewCount})</c:when>
+                            <c:otherwise><span class="opacity-50">—</span></c:otherwise>
+                        </c:choose>
+                    </td>
+                    <td>
+                        <c:choose>
+                            <c:when test="${f.approvalStatus == 'APPROVED'}"><span class="badge badge-success">Đã duyệt</span></c:when>
+                            <c:when test="${f.approvalStatus == 'PENDING'}"><span class="badge badge-warning">Chờ duyệt</span></c:when>
+                            <c:otherwise><span class="badge badge-error">Bị từ chối</span></c:otherwise>
+                        </c:choose>
+                    </td>
+                    <td>
+                        <form method="post" action="${pageContext.request.contextPath}/owner/fields" class="flex gap-1">
+                            <input type="hidden" name="fieldId" value="${f.id}">
+                            <select name="status" class="select select-bordered select-sm" onchange="this.form.submit()">
+                                <option value="ACTIVE" ${f.status == 'ACTIVE' ? 'selected' : ''}>Đang hoạt động</option>
+                                <option value="MAINTENANCE" ${f.status == 'MAINTENANCE' ? 'selected' : ''}>Bảo trì</option>
+                                <option value="INACTIVE" ${f.status == 'INACTIVE' ? 'selected' : ''}>Tạm ẩn</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td class="whitespace-nowrap">
+                        <a href="${pageContext.request.contextPath}/owner/fields/form?id=${f.id}" class="btn btn-sm btn-outline">Sửa</a>
+                        <a href="${pageContext.request.contextPath}/owner/services?fieldId=${f.id}" class="btn btn-sm btn-outline">Dịch vụ</a>
+                    </td>
+                </tr>
+            </c:forEach>
+        </tbody>
+    </table>
+    <c:if test="${empty lstField}">
+        <div class="p-8 text-center opacity-70">Bạn chưa đăng sân nào.</div>
+    </c:if>
+</div>
+
+</t:dashboard-layout>

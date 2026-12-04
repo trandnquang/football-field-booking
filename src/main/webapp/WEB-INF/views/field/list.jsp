@@ -1,49 +1,124 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <jsp:include page="../layout/header.jsp"/>
 
-<h1 class="text-2xl font-bold mb-4">Danh sach san bong</h1>
-<form action="${pageContext.request.contextPath}/fields" method="get" class="grid md:grid-cols-4 gap-3 mb-6">
-    <input type="text" name="keyword" value="<c:out value='${keyword}'/>" placeholder="Tim theo ten, quan, dia chi">
-    <select name="size">
-        <option value="">Tat ca loai san</option>
-        <option value="5" <c:if test="${size == '5'}">selected</c:if>>San 5 nguoi</option>
-        <option value="7" <c:if test="${size == '7'}">selected</c:if>>San 7 nguoi</option>
-        <option value="11" <c:if test="${size == '11'}">selected</c:if>>San 11 nguoi</option>
-    </select>
-    <select name="city">
-        <option value="">Tat ca thanh pho</option>
-        <option value="Ha Noi" <c:if test="${city == 'Ha Noi'}">selected</c:if>>Ha Noi</option>
-        <option value="Ho Chi Minh" <c:if test="${city == 'Ho Chi Minh'}">selected</c:if>>Ho Chi Minh</option>
-        <option value="Da Nang" <c:if test="${city == 'Da Nang'}">selected</c:if>>Da Nang</option>
-    </select>
-    <button class="bg-emerald-600 text-white rounded-xl px-6 py-2">Loc san</button>
-</form>
+<div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+    <div>
+        <h1 class="text-3xl font-extrabold">Tìm sân</h1>
+        <p class="opacity-70">Tìm thấy <b>${total}</b> sân phù hợp</p>
+    </div>
+</div>
 
-<c:choose>
-    <c:when test="${empty lstField}">
-        <p class="text-zinc-500">Khong tim thay san phu hop. Thu doi tu khoa hoac bo loc.</p>
-    </c:when>
-    <c:otherwise>
-        <div class="grid md:grid-cols-3 gap-4">
+<div class="grid gap-6 lg:grid-cols-[280px_1fr] items-start">
+    <%-- Bộ lọc bên trái --%>
+    <aside class="card bg-base-100 shadow-sm">
+        <form method="get" action="${pageContext.request.contextPath}/fields" class="card-body gap-4">
+            <h2 class="font-bold flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i> Bộ lọc</h2>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Từ khóa</span></label>
+                <input type="text" name="keyword" value="${keyword}" placeholder="Tên sân, địa chỉ..."
+                       class="input input-bordered w-full">
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Loại sân</span></label>
+                <div class="flex gap-2">
+                    <label class="flex items-center gap-1 cursor-pointer">
+                        <input type="radio" name="size" value="" class="radio radio-primary radio-sm" ${empty size ? 'checked' : ''}> Tất cả
+                    </label>
+                    <label class="flex items-center gap-1 cursor-pointer">
+                        <input type="radio" name="size" value="5" class="radio radio-primary radio-sm" ${size == '5' ? 'checked' : ''}> 5
+                    </label>
+                    <label class="flex items-center gap-1 cursor-pointer">
+                        <input type="radio" name="size" value="7" class="radio radio-primary radio-sm" ${size == '7' ? 'checked' : ''}> 7
+                    </label>
+                    <label class="flex items-center gap-1 cursor-pointer">
+                        <input type="radio" name="size" value="11" class="radio radio-primary radio-sm" ${size == '11' ? 'checked' : ''}> 11
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Quận / huyện</span></label>
+                <input type="text" name="district" value="${district}" placeholder="Ví dụ: Cầu Giấy"
+                       class="input input-bordered w-full">
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Thành phố</span></label>
+                <select name="city" class="select select-bordered w-full">
+                    <option value="" ${empty city ? 'selected' : ''}>Mọi thành phố</option>
+                    <option value="Hà Nội" ${city == 'Hà Nội' ? 'selected' : ''}>Hà Nội</option>
+                    <option value="Hồ Chí Minh" ${city == 'Hồ Chí Minh' ? 'selected' : ''}>Hồ Chí Minh</option>
+                    <option value="Đà Nẵng" ${city == 'Đà Nẵng' ? 'selected' : ''}>Đà Nẵng</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Giá thường tối đa (đ/giờ)</span></label>
+                <input type="number" name="maxPrice" value="${maxPrice}" min="0" step="50000"
+                       placeholder="Ví dụ: 400000" class="input input-bordered w-full">
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Điểm đánh giá tối thiểu</span></label>
+                <select name="minRating" class="select select-bordered w-full">
+                    <option value="" ${empty minRating ? 'selected' : ''}>Mọi điểm</option>
+                    <option value="3" ${minRating == '3' ? 'selected' : ''}>Từ 3 sao</option>
+                    <option value="4" ${minRating == '4' ? 'selected' : ''}>Từ 4 sao</option>
+                    <option value="4.5" ${minRating == '4.5' ? 'selected' : ''}>Từ 4.5 sao</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Sắp xếp</span></label>
+                <select name="sort" class="select select-bordered w-full">
+                    <option value="newest" ${sort == 'newest' || empty sort ? 'selected' : ''}>Mới nhất</option>
+                    <option value="rating" ${sort == 'rating' ? 'selected' : ''}>Điểm cao nhất</option>
+                    <option value="priceAsc" ${sort == 'priceAsc' ? 'selected' : ''}>Giá thấp đến cao</option>
+                    <option value="priceDesc" ${sort == 'priceDesc' ? 'selected' : ''}>Giá cao đến thấp</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full">
+                <i data-lucide="search" class="w-4 h-4"></i> Lọc sân
+            </button>
+            <a href="${pageContext.request.contextPath}/fields" class="btn btn-ghost w-full">Xóa bộ lọc</a>
+        </form>
+    </aside>
+
+    <%-- Lưới thẻ sân --%>
+    <section>
+        <c:if test="${empty lstField}">
+            <div class="card bg-base-100 shadow-sm">
+                <div class="card-body items-center text-center py-12">
+                    <i data-lucide="search-x" class="w-12 h-12 opacity-40"></i>
+                    <p class="font-semibold">Không tìm thấy sân nào khớp bộ lọc</p>
+                    <p class="opacity-70 text-sm">Thử nới lỏng điều kiện lọc hoặc hỏi trợ lý Kèo Sân ở góc phải màn hình.</p>
+                </div>
+            </div>
+        </c:if>
+        <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             <c:forEach var="f" items="${lstField}">
-                <a href="${pageContext.request.contextPath}/fields/detail?id=${f.id}" class="border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden hover:shadow-lg transition block">
-                    <c:choose>
-                        <c:when test="${not empty f.imageUrl}"><img src="${f.imageUrl}" alt="${f.name}" class="h-40 w-full object-cover"></c:when>
-                        <c:otherwise><div class="h-40 bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-4xl">⚽</div></c:otherwise>
-                    </c:choose>
-                    <div class="p-4">
-                        <span class="badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">San ${f.size} nguoi</span>
-                        <h3 class="font-bold mt-2"><c:out value="${f.name}"/></h3>
-                        <p class="text-sm text-zinc-500 dark:text-zinc-400"><c:out value="${f.address}"/> · <c:out value="${f.district}"/> · <c:out value="${f.city}"/></p>
-                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Mat san: <c:out value="${f.surface}"/></p>
-                        <p class="mt-2 text-sm">Thuong <strong><fmt:formatNumber value="${f.priceNormal}"/>d/gio</strong> · Cao diem <strong><fmt:formatNumber value="${f.pricePeak}"/>d/gio</strong></p>
-                    </div>
-                </a>
+                <t:field-card field="${f}"/>
             </c:forEach>
         </div>
-    </c:otherwise>
-</c:choose>
+
+        <%-- Phân trang --%>
+        <c:url var="pageBaseUrl" value="/fields">
+            <c:param name="keyword" value="${keyword}"/>
+            <c:param name="size" value="${size}"/>
+            <c:param name="district" value="${district}"/>
+            <c:param name="city" value="${city}"/>
+            <c:param name="maxPrice" value="${maxPrice}"/>
+            <c:param name="minRating" value="${minRating}"/>
+            <c:param name="sort" value="${sort}"/>
+        </c:url>
+        <t:pagination page="${page}" totalPages="${totalPages}" baseUrl="${pageBaseUrl}"/>
+    </section>
+</div>
 
 <jsp:include page="../layout/footer.jsp"/>

@@ -11,7 +11,7 @@ import java.sql.SQLException;
 import java.util.List;
 import model.Booking;
 
-/** Admin xem toan bo lich dat tren nen tang. */
+/** Admin xem toàn bộ lịch đặt trên nền tảng. */
 @WebServlet(name = "AdminBookingServlet", urlPatterns = {"/admin/bookings"})
 public class AdminBookingServlet extends HttpServlet {
 
@@ -21,7 +21,7 @@ public class AdminBookingServlet extends HttpServlet {
         try {
             List<Booking> lstBooking = Database.getBookingDao().findAll();
             request.setAttribute("lstBooking", lstBooking);
-            request.setAttribute("title", "Toan bo lich dat");
+            request.setAttribute("title", "Toàn bộ lịch đặt");
             request.getRequestDispatcher("/WEB-INF/views/admin/bookings.jsp").forward(request, response);
         } catch (SQLException e) {
             throw new ServletException(e);

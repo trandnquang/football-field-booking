@@ -4,7 +4,7 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
 
-    <display-name>Football Field Booking</display-name>
+    <display-name>Kèo Sân — Đặt sân bóng đá</display-name>
 
     <!-- Trang vao dau tien: chuyen sang HomeServlet -->
     <welcome-file-list>
@@ -25,4 +25,11 @@
     <session-config>
         <session-timeout>30</session-timeout>
     </session-config>
+    <!-- Doc moi file JSP bang UTF-8, tranh loi font tieng Viet (mojibake) -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
 </web-app>

@@ -12,9 +12,9 @@ import java.util.List;
 import model.User;
 
 /**
- * Cai dat UserDao bang JDBC thuan.
- * Moi method tu mo Connection rieng va dong bang try-with-resources.
- * Tat ca cau SQL dung PreparedStatement voi dau ? de chong SQL Injection.
+ * Cài đặt UserDao bằng JDBC thuần.
+ * Mỗi method tự mở Connection riêng và đóng bằng try-with-resources.
+ * Tất cả câu SQL dùng PreparedStatement với dấu ? để chống SQL Injection.
  */
 public class UserImpl implements UserDao {
 
@@ -97,6 +97,17 @@ public class UserImpl implements UserDao {
             st.setString(1, user.getFullName());
             st.setString(2, user.getPhone());
             st.setInt(3, user.getId());
+            st.executeUpdate();
+        }
+    }
+
+    @Override
+    public void updatePassword(int id, String passwordHash) throws SQLException {
+        String sql = "UPDATE users SET password_hash = ? WHERE id = ?";
+        try (Connection con = MySQLDriver.getConnection();
+             PreparedStatement st = con.prepareStatement(sql)) {
+            st.setString(1, passwordHash);
+            st.setInt(2, id);
             st.executeUpdate();
         }
     }

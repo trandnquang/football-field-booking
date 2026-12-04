@@ -1,6 +1,7 @@
 package controller;
 
 import data.utils.Constants;
+import data.utils.FlashUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -11,7 +12,7 @@ import java.sql.SQLException;
 import model.User;
 import service.BookingService;
 
-/** Huy lich dat (POST). Quyen huy do BookingService kiem tra. */
+/** Hủy lịch đặt (tiền hoàn theo chính sách 12h/6h, xem BookingService). */
 @WebServlet(name = "BookingCancelServlet", urlPatterns = {"/booking/cancel"})
 public class BookingCancelServlet extends HttpServlet {
 
@@ -26,16 +27,18 @@ public class BookingCancelServlet extends HttpServlet {
             int bookingId = Integer.parseInt(request.getParameter("bookingId"));
             String error = bookingService.cancelBooking(user, bookingId);
             if (error != null) {
-                request.getSession().setAttribute("flashError", error);
+                FlashUtil.setError(request, error);
             } else {
-                request.getSession().setAttribute("flashMessage", "Da huy lich dat.");
+                FlashUtil.setSuccess(request,
+                        "Đã hủy lịch. Tiền hoàn (nếu có) được ghi nhận theo chính sách 12h/6h.");
             }
         } catch (NumberFormatException e) {
-            request.getSession().setAttribute("flashError", "Ma lich khong hop le.");
+            FlashUtil.setError(request, "Mã lịch không hợp lệ.");
         } catch (SQLException e) {
             throw new ServletException(e);
         }
-        String target = (back != null && back.startsWith("/")) ? back : "/my-bookings";
-        response.sendRedirect(request.getContextPath() + target);
+        String safeBack = (back != null && back.startsWith("/") && !back.startsWith("//"))
+                ? back : "/my-bookings";
+        response.sendRedirect(request.getContextPath() + safeBack);
     }
 }

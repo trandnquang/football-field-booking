@@ -1,43 +1,97 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<jsp:include page="../layout/header.jsp"/>
+<%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<t:dashboard-layout section="owner" active="field-form">
 
-<div class="max-w-2xl mx-auto border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6">
-    <h1 class="text-xl font-bold mb-1"><c:choose><c:when test="${empty field or field.id == 0}">Dang san moi cho thue</c:when><c:otherwise>Sua thong tin san</c:otherwise></c:choose></h1>
-    <p class="text-sm text-zinc-500 mb-5">San moi se o trang thai cho Admin duyet truoc khi hien thi cong khai.</p>
-    <form action="${pageContext.request.contextPath}/owner/fields/form" method="post" class="space-y-4">
-        <input type="hidden" name="id" value="${field.id}">
-        <div><label>Ten san</label><input type="text" name="name" value="<c:out value='${field.name}'/>" required placeholder="Vi du: San Bong Cau Giay 1"></div>
-        <div class="grid grid-cols-2 gap-4">
-            <div><label>Loai san</label>
-                <select name="size" required>
-                    <option value="5" <c:if test="${field.size == 5}">selected</c:if>>San 5 nguoi</option>
-                    <option value="7" <c:if test="${field.size == 7}">selected</c:if>>San 7 nguoi</option>
-                    <option value="11" <c:if test="${field.size == 11}">selected</c:if>>San 11 nguoi</option>
-                </select>
+<div class="max-w-3xl mx-auto">
+    <form method="post" action="${pageContext.request.contextPath}/owner/fields/form" class="card bg-base-100 shadow-sm">
+        <div class="card-body gap-4">
+            <h1 class="text-2xl font-extrabold">${empty field.id ? 'Đăng sân mới' : 'Sửa thông tin sân'}</h1>
+            <c:if test="${empty field.id}">
+                <div class="alert alert-info py-2 text-sm">Sân mới sẽ ở trạng thái chờ Admin duyệt trước khi hiện công khai.</div>
+            </c:if>
+            <input type="hidden" name="id" value="${field.id}">
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Tên sân *</span></label>
+                <input type="text" name="name" value="${field.name}" required maxlength="150" class="input input-bordered w-full" placeholder="Ví dụ: Sân bóng Cầu Giấy 1">
             </div>
-            <div><label>Mat san</label><input type="text" name="surface" value="<c:out value='${field.surface}'/>" placeholder="Co nhan tao"></div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Loại sân *</span></label>
+                    <select name="size" class="select select-bordered w-full">
+                        <option value="5" ${field.size == 5 ? 'selected' : ''}>Sân 5 người</option>
+                        <option value="7" ${field.size == 7 ? 'selected' : ''}>Sân 7 người</option>
+                        <option value="11" ${field.size == 11 ? 'selected' : ''}>Sân 11 người</option>
+                    </select>
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Mặt sân</span></label>
+                    <input type="text" name="surface" value="${empty field.surface ? 'Cỏ nhân tạo' : field.surface}" class="input input-bordered w-full">
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Giá thường (đ/giờ) *</span></label>
+                    <input type="number" name="priceNormal" value="${field.priceNormal}" required min="1" step="10000" class="input input-bordered w-full" placeholder="300000">
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Giá giờ vàng 17:00–21:00 (đ/giờ) *</span></label>
+                    <input type="number" name="pricePeak" value="${field.pricePeak}" required min="1" step="10000" class="input input-bordered w-full" placeholder="500000">
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Địa chỉ</span></label>
+                    <input type="text" name="address" value="${field.address}" class="input input-bordered w-full" placeholder="Số 1 Cầu Giấy">
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Quận / huyện</span></label>
+                    <input type="text" name="district" value="${field.district}" class="input input-bordered w-full" placeholder="Cầu Giấy">
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Thành phố</span></label>
+                    <select name="city" class="select select-bordered w-full">
+                        <option value="Hà Nội" ${field.city == 'Hà Nội' ? 'selected' : ''}>Hà Nội</option>
+                        <option value="Hồ Chí Minh" ${field.city == 'Hồ Chí Minh' ? 'selected' : ''}>Hồ Chí Minh</option>
+                        <option value="Đà Nẵng" ${field.city == 'Đà Nẵng' ? 'selected' : ''}>Đà Nẵng</option>
+                    </select>
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Trạng thái</span></label>
+                    <select name="status" class="select select-bordered w-full">
+                        <option value="ACTIVE" ${field.status == 'ACTIVE' || empty field.status ? 'selected' : ''}>Đang hoạt động</option>
+                        <option value="MAINTENANCE" ${field.status == 'MAINTENANCE' ? 'selected' : ''}>Bảo trì</option>
+                        <option value="INACTIVE" ${field.status == 'INACTIVE' ? 'selected' : ''}>Tạm ẩn</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Link ảnh sân</span></label>
+                <input type="url" name="imageUrl" value="${field.imageUrl}" class="input input-bordered w-full" placeholder="https://...">
+                <label class="label"><span class="label-text-alt opacity-70">Dán link ảnh công khai. Nếu link lỗi, web tự hiện ảnh dự phòng.</span></label>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Vĩ độ (tùy chọn)</span></label>
+                    <input type="number" step="any" name="latitude" value="${field.latitude}" class="input input-bordered w-full" placeholder="21.0285">
+                </div>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Kinh độ (tùy chọn)</span></label>
+                    <input type="number" step="any" name="longitude" value="${field.longitude}" class="input input-bordered w-full" placeholder="105.8542">
+                </div>
+            </div>
+
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Mô tả sân</span></label>
+                <textarea name="description" rows="4" class="textarea textarea-bordered w-full" placeholder="Mặt cỏ, đèn, bãi xe, phòng thay đồ..."><c:out value="${field.description}"/></textarea>
+            </div>
+
+            <div class="flex gap-2">
+                <button type="submit" class="btn btn-primary btn-lg">Lưu sân</button>
+                <a href="${pageContext.request.contextPath}/owner/fields" class="btn btn-ghost btn-lg">Hủy</a>
+            </div>
         </div>
-        <div><label>Dia chi</label><input type="text" name="address" value="<c:out value='${field.address}'/>"></div>
-        <div class="grid grid-cols-2 gap-4">
-            <div><label>Quan / Huyen</label><input type="text" name="district" value="<c:out value='${field.district}'/>"></div>
-            <div><label>Thanh pho</label><input type="text" name="city" value="<c:out value='${field.city}'/>" placeholder="Ha Noi"></div>
-        </div>
-        <div><label>Mo ta</label><textarea name="description" rows="3"><c:out value="${field.description}"/></textarea></div>
-        <div><label>Link anh (URL)</label><input type="text" name="imageUrl" value="<c:out value='${field.imageUrl}'/>" placeholder="https://..."></div>
-        <div class="grid grid-cols-2 gap-4">
-            <div><label>Gia thuong (VND/gio)</label><input type="number" name="priceNormal" value="${field.priceNormal}" min="1" required placeholder="300000"></div>
-            <div><label>Gia cao diem 17:00-21:00 (VND/gio)</label><input type="number" name="pricePeak" value="${field.pricePeak}" min="1" required placeholder="500000"></div>
-        </div>
-        <div><label>Trang thai</label>
-            <select name="status">
-                <option value="ACTIVE" <c:if test="${field.status == 'ACTIVE'}">selected</c:if>>Dang hoat dong</option>
-                <option value="MAINTENANCE" <c:if test="${field.status == 'MAINTENANCE'}">selected</c:if>>Bao tri</option>
-                <option value="INACTIVE" <c:if test="${field.status == 'INACTIVE'}">selected</c:if>>Tam ngung</option>
-            </select>
-        </div>
-        <button class="w-full bg-emerald-600 text-white rounded-xl py-2.5">Luu san</button>
     </form>
 </div>
 
-<jsp:include page="../layout/footer.jsp"/>
+</t:dashboard-layout>

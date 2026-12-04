@@ -2,29 +2,34 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <jsp:include page="../layout/header.jsp"/>
 
-<div class="max-w-md mx-auto border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6">
-    <h1 class="text-xl font-bold mb-4">Dang ky tai khoan</h1>
-    <form action="${pageContext.request.contextPath}/register" method="post" class="space-y-4">
-        <div>
-            <label>Ho ten</label>
-            <input type="text" name="fullName" required>
-        </div>
-        <div>
-            <label>Email</label>
-            <input type="email" name="email" required>
-        </div>
-        <div>
-            <label>So dien thoai</label>
-            <input type="text" name="phone">
-        </div>
-        <div>
-            <label>Mat khau (it nhat 6 ky tu)</label>
-            <input type="password" name="password" required minlength="6">
-        </div>
-        <button class="w-full bg-emerald-600 text-white rounded-xl py-2.5">Dang ky</button>
-    </form>
-    <p class="text-sm mt-4 text-zinc-500">Da co tai khoan? <a class="text-emerald-600" href="${pageContext.request.contextPath}/login">Dang nhap</a></p>
-    <p class="text-xs mt-3 text-zinc-500">Tai khoan moi la nguoi choi. Khi ban dang san dau tien, he thong se nang ban len chu san.</p>
+<div class="max-w-md mx-auto">
+    <div class="card bg-base-100 shadow-sm">
+        <form method="post" action="${pageContext.request.contextPath}/register" class="card-body gap-4">
+            <h1 class="text-2xl font-extrabold text-center">Tạo tài khoản Kèo Sân</h1>
+            <p class="text-center text-sm opacity-70 -mt-2">Một tài khoản dùng cho cả đặt sân và đăng sân cho thuê.</p>
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Họ tên</span></label>
+                <input type="text" name="fullName" value="${fullName}" required class="input input-bordered w-full" placeholder="Nguyễn Văn A">
+            </div>
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Email</span></label>
+                <input type="email" name="email" value="${email}" required class="input input-bordered w-full" placeholder="ban@example.com">
+            </div>
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Số điện thoại</span></label>
+                <input type="tel" name="phone" value="${phone}" class="input input-bordered w-full" placeholder="09xxxxxxxx">
+            </div>
+            <div class="form-control">
+                <label class="label"><span class="label-text font-medium">Mật khẩu (ít nhất 6 ký tự)</span></label>
+                <input type="password" name="password" required minlength="6" class="input input-bordered w-full" placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-full">Đăng ký</button>
+            <p class="text-center text-sm opacity-70">
+                Đã có tài khoản?
+                <a href="${pageContext.request.contextPath}/login" class="link link-primary font-medium">Đăng nhập</a>
+            </p>
+        </form>
+    </div>
 </div>
 
 <jsp:include page="../layout/footer.jsp"/>

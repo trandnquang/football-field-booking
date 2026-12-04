@@ -12,7 +12,7 @@ import java.sql.SQLException;
 import model.User;
 import service.AuthService;
 
-/** Dang nhap: GET hien form, POST kiem tra va luu User vao Session. */
+/** Đăng nhập. Sau khi đăng nhập quay lại trang trước đó (returnUrl) nếu có. */
 @WebServlet(name = "LoginServlet", urlPatterns = {"/login"})
 public class LoginServlet extends HttpServlet {
 
@@ -21,8 +21,7 @@ public class LoginServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        request.setAttribute("returnUrl", request.getParameter("returnUrl"));
-        request.setAttribute("title", "Dang nhap");
+        request.setAttribute("title", "Đăng nhập");
         request.getRequestDispatcher("/WEB-INF/views/auth/login.jsp").forward(request, response);
     }
 
@@ -31,20 +30,20 @@ public class LoginServlet extends HttpServlet {
             throws ServletException, IOException {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
-        String returnUrl = request.getParameter("returnUrl");
         try {
             User user = authService.login(email, password);
             if (user == null) {
-                request.setAttribute("error", "Email hoac mat khau khong dung, hoac tai khoan da bi khoa.");
-                request.setAttribute("returnUrl", returnUrl);
-                request.getRequestDispatcher("/WEB-INF/views/auth/login.jsp").forward(request, response);
+                request.setAttribute("error", "Email hoặc mật khẩu không đúng, hoặc tài khoản đã bị khóa.");
+                doGet(request, response);
                 return;
             }
             HttpSession session = request.getSession();
             session.setAttribute(Constants.SESSION_USER, user);
-            // Chi quay lai duong dan noi bo, tranh open redirect
-            if (returnUrl != null && returnUrl.startsWith(request.getContextPath() + "/")) {
-                response.sendRedirect(returnUrl);
+            // Quay lại trang người dùng đang xem dở (ví dụ trang đặt sân)
+            Object returnUrl = session.getAttribute("returnUrl");
+            session.removeAttribute("returnUrl");
+            if (returnUrl != null) {
+                response.sendRedirect(request.getContextPath() + returnUrl);
             } else if (user.isAdmin()) {
                 response.sendRedirect(request.getContextPath() + "/admin/dashboard");
             } else if (user.isOwner()) {

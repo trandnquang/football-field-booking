@@ -1,16 +1,78 @@
-/* Minimalist: chi giu vai style rieng, con lai dung Tailwind */
-body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-input, select, textarea {
-    border: 1px solid #d4d4d8;
-    border-radius: 0.75rem;
-    padding: 0.5rem 0.75rem;
-    width: 100%;
-    background: transparent;
+/* Kèo Sân — style riêng tối thiểu.
+   Phần lớn giao diện dùng DaisyUI 4/Tailwind; file này chỉ giữ:
+   font chữ, lưới ô giờ (slot picker) và vài tinh chỉnh nhỏ.
+   Màu lấy từ biến theme DaisyUI 4 (OKLCH): --p (primary), --a (accent),
+   --b1/--b3 (nền), --pc (chữ trên primary) — tự đổi theo theme sáng/tối.
+   LƯU Ý: KHÔNG đặt width:100% cho mọi input như bản MVP
+   (đó là nguyên nhân checkbox bị vỡ). Hãy dùng class của DaisyUI:
+   input, select, textarea, checkbox, radio... */
+
+body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-.dark input, .dark select, .dark textarea { border-color: #3f3f46; }
-label { font-size: 0.875rem; font-weight: 500; display: block; margin-bottom: 0.25rem; }
-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-th, td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid #e4e4e7; }
-.dark th, .dark td { border-bottom-color: #27272a; }
-.badge { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
-.slot-booked { opacity: 0.45; text-decoration: line-through; }
+
+/* Ẩn phần tử Alpine chưa khởi tạo để tránh nhấp nháy */
+[x-cloak] { display: none !important; }
+
+/* ===== Lưới ô giờ chọn sân (slot picker) ===== */
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 0.5rem;
+}
+.slot-cell {
+    border: 1px solid oklch(var(--p) / 0.35);
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    background: oklch(var(--p) / 0.06);
+    transition: all .12s ease;
+}
+.slot-cell:hover:not(.slot-booked):not(.slot-past) {
+    border-color: oklch(var(--p));
+    transform: translateY(-1px);
+}
+.slot-cell.slot-peak {
+    border-color: oklch(var(--a));
+    color: oklch(var(--a));
+    background: oklch(var(--a) / 0.06);
+}
+.slot-cell.slot-selected {
+    background: oklch(var(--p));
+    border-color: oklch(var(--p));
+    color: oklch(var(--pc));
+}
+.slot-cell.slot-in-range {
+    background: oklch(var(--p) / 0.22);
+    border-color: oklch(var(--p));
+    color: oklch(var(--bc));
+}
+.slot-cell.slot-booked {
+    background: oklch(var(--b3) / 0.5);
+    border-color: oklch(var(--b3));
+    color: oklch(var(--bc));
+    opacity: 0.45;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+.slot-cell.slot-past {
+    background: oklch(var(--b3) / 0.35);
+    border-color: oklch(var(--b3));
+    color: oklch(var(--bc));
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Ảnh sân: giữ tỉ lệ 16/10, không méo */
+.field-img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Bong bóng chat */
+.chat-bubble-text { white-space: pre-wrap; word-break: break-word; }

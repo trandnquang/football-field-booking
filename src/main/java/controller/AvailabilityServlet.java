@@ -18,8 +18,8 @@ import java.util.Map;
 import model.Booking;
 
 /**
- * API tra lich trong dang JSON cho JavaScript o trang dat san.
- * Vi du: /api/availability?fieldId=1&date=2026-12-10
+ * API trả lịch đã đặt dạng JSON cho lưới ô giờ (slot picker) ở trang đặt sân.
+ * Ví dụ: /api/availability?fieldId=1&date=2026-12-10
  * -> [{"start":"18:00","end":"19:30"}, ...]
  */
 @WebServlet(name = "AvailabilityServlet", urlPatterns = {"/api/availability"})

@@ -1,6 +1,7 @@
 package controller;
 
 import data.dao.Database;
+import data.utils.FlashUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -10,8 +11,9 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 import model.Field;
+import model.Notification;
 
-/** Admin duyet/tu choi san moi va xem toan bo san. */
+/** Admin duyệt/từ chối sân mới (kèm lý do từ chối gửi thông báo cho chủ sân) và xem toàn bộ sân. */
 @WebServlet(name = "AdminFieldServlet", urlPatterns = {"/admin/fields"})
 public class AdminFieldServlet extends HttpServlet {
 
@@ -23,7 +25,7 @@ public class AdminFieldServlet extends HttpServlet {
             List<Field> lstField = Database.getFieldDao().findAll();
             request.setAttribute("lstPending", lstPending);
             request.setAttribute("lstField", lstField);
-            request.setAttribute("title", "Quan ly san");
+            request.setAttribute("title", "Quản lý sân");
             request.getRequestDispatcher("/WEB-INF/views/admin/fields.jsp").forward(request, response);
         } catch (SQLException e) {
             throw new ServletException(e);
@@ -36,18 +38,32 @@ public class AdminFieldServlet extends HttpServlet {
         try {
             int fieldId = Integer.parseInt(request.getParameter("fieldId"));
             String action = request.getParameter("action");
+            Field field = Database.getFieldDao().findById(fieldId);
+            if (field == null) {
+                FlashUtil.setError(request, "Không tìm thấy sân.");
+                response.sendRedirect(request.getContextPath() + "/admin/fields");
+                return;
+            }
             if ("approve".equals(action)) {
                 Database.getFieldDao().updateApprovalStatus(fieldId, "APPROVED");
-                request.getSession().setAttribute("flashMessage", "Da duyet san.");
+                Database.getNotificationDao().insert(new Notification(field.getOwnerId(),
+                        "Sân đã được duyệt",
+                        "Sân \"" + field.getName() + "\" đã được Admin duyệt và hiển thị công khai."));
+                FlashUtil.setSuccess(request, "Đã duyệt sân.");
             } else if ("reject".equals(action)) {
+                String reason = request.getParameter("rejectReason");
+                String reasonText = (reason != null && !reason.isBlank()) ? reason.trim() : "Thông tin chưa đạt yêu cầu.";
                 Database.getFieldDao().updateApprovalStatus(fieldId, "REJECTED");
-                request.getSession().setAttribute("flashMessage", "Da tu choi san.");
+                Database.getNotificationDao().insert(new Notification(field.getOwnerId(),
+                        "Sân chưa được duyệt",
+                        "Sân \"" + field.getName() + "\" bị từ chối. Lý do: " + reasonText));
+                FlashUtil.setSuccess(request, "Đã từ chối sân và gửi lý do tới chủ sân.");
             }
+            response.sendRedirect(request.getContextPath() + "/admin/fields");
         } catch (NumberFormatException e) {
-            request.getSession().setAttribute("flashError", "Ma san khong hop le.");
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Mã sân không hợp lệ.");
         } catch (SQLException e) {
             throw new ServletException(e);
         }
-        response.sendRedirect(request.getContextPath() + "/admin/fields");
     }
 }

@@ -1,21 +1,66 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
-<jsp:include page="../layout/header.jsp"/>
+<%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<t:dashboard-layout section="admin" active="dashboard">
 
-<h1 class="text-2xl font-bold mb-4">Quan tri nen tang</h1>
-<div class="grid md:grid-cols-5 gap-4 mb-6">
-    <div class="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5"><p class="text-sm text-zinc-500">Tong so san</p><p class="text-3xl font-bold mt-1">${fieldCount}</p></div>
-    <div class="border border-amber-300 dark:border-amber-800 rounded-2xl p-5"><p class="text-sm text-zinc-500">San cho duyet</p><p class="text-3xl font-bold mt-1">${pendingCount}</p></div>
-    <div class="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5"><p class="text-sm text-zinc-500">Nguoi dung</p><p class="text-3xl font-bold mt-1">${userCount}</p></div>
-    <div class="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5"><p class="text-sm text-zinc-500">Lich dat</p><p class="text-3xl font-bold mt-1">${bookingCount}</p></div>
-    <div class="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5"><p class="text-sm text-zinc-500">Doanh thu ghi so</p><p class="text-2xl font-bold mt-1"><fmt:formatNumber value="${revenue}"/>d</p></div>
-</div>
-<div class="flex gap-3 flex-wrap">
-    <a href="${pageContext.request.contextPath}/admin/fields" class="bg-emerald-600 text-white rounded-xl px-5 py-2">Duyet san (${pendingCount})</a>
-    <a href="${pageContext.request.contextPath}/admin/users" class="border border-zinc-300 dark:border-zinc-700 rounded-xl px-5 py-2">Nguoi dung</a>
-    <a href="${pageContext.request.contextPath}/admin/bookings" class="border border-zinc-300 dark:border-zinc-700 rounded-xl px-5 py-2">Toan bo lich dat</a>
-</div>
-<p class="text-sm text-zinc-500 mt-6">Admin la ben trung gian van hanh nen tang: duyet san moi, khoa tai khoan vi pham, theo doi lich dat. Chu san tu quan ly san va gia cua minh.</p>
+<h1 class="text-3xl font-extrabold mb-6">Quản trị Kèo Sân</h1>
 
-<jsp:include page="../layout/footer.jsp"/>
+<div class="stats stats-vertical sm:stats-horizontal shadow-sm bg-base-100 w-full mb-6">
+    <div class="stat">
+        <div class="stat-figure text-primary"><i data-lucide="volleyball" class="w-8 h-8"></i></div>
+        <div class="stat-title">Tổng số sân</div>
+        <div class="stat-value">${fieldCount}</div>
+        <div class="stat-desc">${pendingCount} sân chờ duyệt</div>
+    </div>
+    <div class="stat">
+        <div class="stat-figure text-secondary"><i data-lucide="users" class="w-8 h-8"></i></div>
+        <div class="stat-title">Người dùng</div>
+        <div class="stat-value">${userCount}</div>
+    </div>
+    <div class="stat">
+        <div class="stat-figure text-accent"><i data-lucide="calendar-check" class="w-8 h-8"></i></div>
+        <div class="stat-title">Lịch đặt</div>
+        <div class="stat-value">${bookingCount}</div>
+    </div>
+    <div class="stat">
+        <div class="stat-figure text-success"><i data-lucide="wallet" class="w-8 h-8"></i></div>
+        <div class="stat-title">Doanh thu nền tảng</div>
+        <div class="stat-value text-2xl"><fmt:formatNumber value="${revenue}" type="number"/>đ</div>
+    </div>
+</div>
+
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <a href="${pageContext.request.contextPath}/admin/fields" class="card bg-base-100 shadow-sm hover:shadow-lg transition-shadow">
+        <div class="card-body">
+            <h2 class="card-title"><i data-lucide="badge-check" class="w-6 h-6 text-primary"></i> Duyệt sân</h2>
+            <p class="opacity-70 text-sm">Duyệt hoặc từ chối sân mới đăng. Hiện có <b>${pendingCount}</b> sân chờ duyệt.</p>
+        </div>
+    </a>
+    <a href="${pageContext.request.contextPath}/admin/users" class="card bg-base-100 shadow-sm hover:shadow-lg transition-shadow">
+        <div class="card-body">
+            <h2 class="card-title"><i data-lucide="users" class="w-6 h-6 text-primary"></i> Người dùng</h2>
+            <p class="opacity-70 text-sm">Xem danh sách tài khoản, khóa/mở khóa khi vi phạm.</p>
+        </div>
+    </a>
+    <a href="${pageContext.request.contextPath}/admin/bookings" class="card bg-base-100 shadow-sm hover:shadow-lg transition-shadow">
+        <div class="card-body">
+            <h2 class="card-title"><i data-lucide="calendar-days" class="w-6 h-6 text-primary"></i> Lịch đặt</h2>
+            <p class="opacity-70 text-sm">Toàn bộ lịch đặt trên nền tảng.</p>
+        </div>
+    </a>
+    <a href="${pageContext.request.contextPath}/admin/reviews" class="card bg-base-100 shadow-sm hover:shadow-lg transition-shadow">
+        <div class="card-body">
+            <h2 class="card-title"><i data-lucide="message-square-heart" class="w-6 h-6 text-primary"></i> Kiểm duyệt đánh giá</h2>
+            <p class="opacity-70 text-sm">Ẩn đánh giá vi phạm, hiện lại khi cần.</p>
+        </div>
+    </a>
+    <a href="${pageContext.request.contextPath}/admin/chat-logs" class="card bg-base-100 shadow-sm hover:shadow-lg transition-shadow">
+        <div class="card-body">
+            <h2 class="card-title"><i data-lucide="bot" class="w-6 h-6 text-primary"></i> Nhật ký chatbot</h2>
+            <p class="opacity-70 text-sm">Xem người dùng hỏi gì, chatbot trả lời ra sao; kèm hộp thư gửi đi mô phỏng.</p>
+        </div>
+    </a>
+</div>
+
+</t:dashboard-layout>

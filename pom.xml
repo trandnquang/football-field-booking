@@ -6,10 +6,10 @@
 
     <groupId>com.trandnquang</groupId>
     <artifactId>football-field-booking</artifactId>
-    <version>1.0.0</version>
+    <version>4.0.0</version>
     <packaging>war</packaging>
-    <name>football-field-booking</name>
-    <description>Website quan ly dat san bong da 5/7/11 - JSP, Servlet, Filter (khong dung Spring Boot)</description>
+    <name>keo-san</name>
+    <description>Kèo Sân - Website đặt sân bóng đá 5/7/11 - Java, JSP, Servlet, Filter (không dùng Spring Boot)</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

@@ -1,59 +1,58 @@
-# Football Field Booking — Website quản lý đặt sân bóng đá 5/7/11
+# Kèo Sân — Website đặt sân bóng đá 5/7/11
 
 Bài tập môn Java nâng cao: **Java + JSP + Servlet + Filter** (không dùng Spring Boot), Maven, MySQL.
-Mô hình marketplace: **chủ sân tự đăng sân cho thuê, người chơi tự đặt sân, Admin vận hành nền tảng.**
+Giao diện: **DaisyUI + Tailwind + Alpine.js + Lucide icons** (CDN, không cần Node).
 
-## Tính năng MVP
+## Kèo Sân là gì?
 
-- Guest: xem sân, lọc theo loại sân 5/7/11, khu vực, xem lịch trống theo ngày.
-- Người chơi: đăng ký/đăng nhập, đặt sân theo bước 30 phút (chống trùng, tính tiền thường/cao điểm), thanh toán giả lập, hủy lịch trước 2 tiếng.
-- Chủ sân: đăng sân chờ duyệt, sửa giá, khóa bảo trì, xem lịch đặt và doanh thu của sân mình.
-- Admin: duyệt/từ chối sân, khóa tài khoản, xem toàn bộ lịch đặt.
-- Giao diện Minimalist + dark mode, responsive điện thoại.
+Nền tảng đặt sân bóng đá kiểu marketplace: chủ sân tự đăng sân cho thuê, người chơi tự tìm sân trống và đặt lịch, Admin vận hành nền tảng ở giữa (duyệt sân, kiểm duyệt, xử lý vi phạm).
 
-## Công nghệ
+## Chức năng chính (v4)
 
-JDK 17 · Tomcat 10.1 · Jakarta Servlet 6.0 · JSP 3.1 · JSTL 3.0.1 · MySQL 8 · JDBC PreparedStatement · BCrypt · Gson · Tailwind CSS (CDN)
+**Người chơi**
+- Tìm sân theo từ khóa/quận/thành phố/loại sân 5-7-11/giá/điểm sao, sắp xếp và phân trang
+- Xem lịch trống theo ngày, đặt sân bằng lưới ô giờ 30 phút (chống trùng lịch), giá thường/giờ vàng rõ ràng
+- Tick dịch vụ đi kèm (nước, bib, trọng tài...), đặt cố định theo tuần tối đa 8 buổi
+- Thanh toán SePay Sandbox (VietQR + IPN tự xác nhận) hoặc giả lập khi chưa cấu hình
+- Hủy lịch theo chính sách hoàn cọc 12h/6h, đổi lịch khi còn trên 2 tiếng
+- Đánh giá sân 1–5 sao sau khi đá xong, đọc đánh giá công khai của người khác
+- Chatbot AI Gemini: hỏi sân/giá/lịch trống bằng tiếng Việt, đặt sân qua chat có bước xác nhận
+- Quên mật khẩu qua link token, thông báo trong web
 
-## Chạy nhanh ở máy cá nhân
+**Chủ sân**
+- Đăng sân chờ Admin duyệt, sửa thông tin/giá/ảnh, bật bảo trì
+- Quản lý dịch vụ đi kèm, xem lịch đặt, xác nhận đã đá xong
+- Trả lời bình luận đánh giá trên sân của mình
 
-1. Cài JDK 17, NetBeans, Tomcat 10.1, XAMPP (bật MySQL). Xem chi tiết trong `HUONG-DAN-SETUP.md`.
-2. Tạo database bằng `database/schema.sql`, nạp dữ liệu mẫu bằng `database/seed.sql`.
-3. Mở project trong NetBeans (Maven project), chạy (Run) → mở `http://localhost:8080/`.
+**Admin**
+- Duyệt/từ chối sân, khóa/mở tài khoản, xem toàn bộ lịch đặt
+- Kiểm duyệt đánh giá, xem nhật ký chatbot và hộp thư gửi đi mô phỏng
 
-## Tài khoản demo
+## Chạy nhanh
 
-| Vai trò | Email | Mật khẩu |
-|---|---|---|
-| Admin | admin@sanbong.vn | Admin@123 |
-| Chủ sân | owner@sanbong.vn | Owner@123 |
-| Người chơi | khach@sanbong.vn | Khach@123 |
+1. Cài JDK 17, Tomcat 10.1, XAMPP (MySQL) — xem `HUONG-DAN-SETUP.md`.
+2. Import `database/schema-v4.sql` rồi `database/seed-v4.sql`.
+3. Mở project bằng NetBeans (Maven) và Run, hoặc deploy Render + TiDB theo hướng dẫn.
 
-## Cấu trúc thư mục
+Tài khoản demo: `admin@sanbong.vn/Admin@123`, `owner@sanbong.vn/Owner@123`, `khach@sanbong.vn/Khach@123`.
+
+## Cấu trúc code
 
 ```text
 src/main/java/
-  controller/   Servlet (HomeServlet, FieldListServlet, BookingCreateServlet, ...)
-  service/      Nghiệp vụ (AuthService, FieldService, BookingService)
-  model/        POJO (User, Field, Booking, Payment)
-  data/dao/     Interface DAO + Database factory
-  data/impl/    Cài đặt DAO bằng JDBC
-  data/driver/  MySQLDriver
-  data/utils/   Constants, PasswordUtil, PriceUtil, DateTimeUtil
-  filter/       EncodingFilter, AuthFilter, OwnerFilter, AdminFilter, LoggingFilter
-  config/       AppConfig (đọc biến môi trường khi deploy)
+  controller/   Servlet nhận request, gọi Service, forward JSP
+  service/      Nghiệp vụ: BookingService, AuthService, ReviewService, ChatService...
+  data/dao/     Interface DAO + factory Database.getXxxDao()
+  data/impl/    Cài đặt DAO bằng JDBC PreparedStatement
+  data/driver/  MySQLDriver tạo Connection
+  data/utils/   Constants, PriceUtil, DateTimeUtil, PasswordUtil, TokenUtil
+  model/        POJO: User, Field, Booking, Payment, Review...
+  filter/       Encoding, Logging, Auth, Owner, Admin
+  config/       AppConfig đọc biến môi trường
 src/main/webapp/
-  WEB-INF/views/  JSP theo khu vực (home, field, auth, booking, payment, owner, admin)
-  assets/         CSS + JS (dark mode, tính tiền, gọi API lịch trống)
-database/         schema.sql + seed.sql
-Dockerfile        Deploy Render
+  WEB-INF/views/  JSP (layout/header, footer, chat-widget + từng trang)
+  assets/         CSS/JS/ảnh dự phòng
+database/         schema-v4.sql, seed-v4.sql, migration-v4.sql
 ```
 
-## Deploy
-
-GitHub → TiDB Cloud (MySQL) → Render Docker. Biến môi trường: `DB_URL`, `DB_USER`, `DB_PASS`. Chi tiết trong `HUONG-DAN-SETUP.md`.
-
-## Tài liệu kèm theo
-
-- `HUONG-DAN-SETUP.md` — cài đặt từng bước NetBeans/XAMPP/Tomcat + deploy + xử lý lỗi thường gặp.
-- `GIAI-THICH-CODE.md` — giải thích từng lớp code và kịch bản demo/bảo vệ trước thầy.
+Tài liệu kèm theo: `HUONG-DAN-SETUP.md` (cài đặt + deploy), `GIAI-THICH-CODE.md` (giải thích code để bảo vệ trước thầy).

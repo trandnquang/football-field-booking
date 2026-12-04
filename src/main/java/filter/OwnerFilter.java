@@ -13,25 +13,32 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import model.User;
 
-/** Chi chu san (OWNER) va Admin moi vao duoc khu vuc /owner/*. */
+/**
+ * Filter bảo vệ kênh chủ sân (/owner/*):
+ * chỉ OWNER và ADMIN được vào. CUSTOMER muốn đăng sân lần đầu
+ * vẫn vào được form đăng sân (tài khoản sẽ được nâng lên OWNER khi tạo sân).
+ */
 @WebFilter("/owner/*")
 public class OwnerFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-        HttpServletRequest req = (HttpServletRequest) request;
-        HttpServletResponse res = (HttpServletResponse) response;
-        HttpSession session = req.getSession(false);
-        User user = (session == null) ? null : (User) session.getAttribute(Constants.SESSION_USER);
-        // AuthFilter da chan truong hop chua dang nhap; o day chi kiem tra vai tro.
-        // Nguoi choi thuong van vao duoc trang tao san dau tien de tro thanh chu san.
-        String path = req.getServletPath();
-        boolean isCreateFirstField = path.startsWith("/owner/fields/form");
-        if (user != null && (user.isOwner() || user.isAdmin() || isCreateFirstField)) {
+        HttpServletRequest httpRequest = (HttpServletRequest) request;
+        HttpServletResponse httpResponse = (HttpServletResponse) response;
+        HttpSession session = httpRequest.getSession(false);
+        User user = (session == null) ? null
+                : (User) session.getAttribute(Constants.SESSION_USER);
+        if (user == null) {
+            httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
+            return;
+        }
+        boolean isFieldForm = httpRequest.getRequestURI().endsWith("/owner/fields/form");
+        if (user.isOwner() || user.isAdmin() || isFieldForm) {
             chain.doFilter(request, response);
         } else {
-            res.sendError(HttpServletResponse.SC_FORBIDDEN, "Trang nay danh cho chu san.");
+            httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN,
+                    "Khu vực này dành cho chủ sân.");
         }
     }
 }

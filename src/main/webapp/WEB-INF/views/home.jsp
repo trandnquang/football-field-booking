@@ -1,60 +1,87 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <jsp:include page="layout/header.jsp"/>
 
-<section class="text-center py-8">
-    <h1 class="text-3xl md:text-4xl font-bold">Tim san trong that, dat trong 30 giay</h1>
-    <p class="mt-3 text-zinc-500 dark:text-zinc-400">San bong da 5 / 7 / 11 nguoi. Gia minh bach theo khung gio, khong lo trung lich.</p>
-    <form action="${pageContext.request.contextPath}/fields" method="get" class="mt-6 flex flex-col md:flex-row gap-3 max-w-2xl mx-auto">
-        <input type="text" name="keyword" placeholder="Ten san, quan, dia chi...">
-        <select name="size">
-            <option value="">Tat ca loai san</option>
-            <option value="5">San 5 nguoi</option>
-            <option value="7">San 7 nguoi</option>
-            <option value="11">San 11 nguoi</option>
-        </select>
-        <button class="bg-emerald-600 text-white rounded-xl px-6 py-2 whitespace-nowrap">Tim san</button>
-    </form>
+<%-- Hero + thanh tìm kiếm --%>
+<section class="hero bg-primary text-primary-content rounded-box px-6 py-12 mb-8">
+    <div class="hero-content text-center flex-col max-w-3xl">
+        <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight">Tìm sân trống, chốt kèo trong 2 phút</h1>
+        <p class="opacity-90">Xem lịch trống thật, giá giờ vàng rõ ràng và đánh giá từ đội đã đá. Không cần gọi điện, không sợ trùng lịch.</p>
+        <form action="${pageContext.request.contextPath}/fields" method="get"
+              class="bg-base-100 text-base-content rounded-box p-3 w-full grid gap-2 sm:grid-cols-[1fr_auto_auto_auto] shadow-lg">
+            <label class="input input-bordered flex items-center gap-2 w-full">
+                <i data-lucide="search" class="w-4 h-4 opacity-50"></i>
+                <input type="text" name="keyword" class="grow" placeholder="Tên sân, quận, địa chỉ...">
+            </label>
+            <select name="size" class="select select-bordered w-full sm:w-auto">
+                <option value="">Mọi loại sân</option>
+                <option value="5">Sân 5</option>
+                <option value="7">Sân 7</option>
+                <option value="11">Sân 11</option>
+            </select>
+            <select name="city" class="select select-bordered w-full sm:w-auto">
+                <option value="">Mọi thành phố</option>
+                <option value="Hà Nội">Hà Nội</option>
+                <option value="Hồ Chí Minh">Hồ Chí Minh</option>
+                <option value="Đà Nẵng">Đà Nẵng</option>
+            </select>
+            <button type="submit" class="btn btn-accent text-accent-content">
+                <i data-lucide="search" class="w-4 h-4"></i> Tìm sân
+            </button>
+        </form>
+        <div class="flex flex-wrap justify-center gap-2 text-sm">
+            <span class="badge badge-outline border-primary-content/50 text-primary-content">Mở cửa 05:00–23:00</span>
+            <span class="badge badge-outline border-primary-content/50 text-primary-content">Giờ vàng 17:00–21:00</span>
+            <span class="badge badge-outline border-primary-content/50 text-primary-content">Hủy trước 12h hoàn 100%</span>
+        </div>
+    </div>
 </section>
 
-<h2 class="text-xl font-bold mb-4">San noi bat</h2>
-<c:choose>
-    <c:when test="${empty lstField}">
-        <p class="text-zinc-500">Chua co san nao duoc duyet. Hay dang nhap bang tai khoan Admin de duyet san mau.</p>
-    </c:when>
-    <c:otherwise>
-        <div class="grid md:grid-cols-3 gap-4">
-            <c:forEach var="f" items="${lstField}">
-                <a href="${pageContext.request.contextPath}/fields/detail?id=${f.id}" class="border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden hover:shadow-lg transition block">
-                    <c:choose>
-                        <c:when test="${not empty f.imageUrl}"><img src="${f.imageUrl}" alt="${f.name}" class="h-40 w-full object-cover"></c:when>
-                        <c:otherwise><div class="h-40 bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-4xl">⚽</div></c:otherwise>
-                    </c:choose>
-                    <div class="p-4">
-                        <span class="badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">San ${f.size} nguoi</span>
-                        <h3 class="font-bold mt-2"><c:out value="${f.name}"/></h3>
-                        <p class="text-sm text-zinc-500 dark:text-zinc-400"><c:out value="${f.district}"/> · <c:out value="${f.city}"/></p>
-                        <p class="mt-2 text-sm">Thuong <strong><fmt:formatNumber value="${f.priceNormal}"/>d/gio</strong> · Cao diem <strong><fmt:formatNumber value="${f.pricePeak}"/>d/gio</strong></p>
-                    </div>
-                </a>
-            </c:forEach>
-        </div>
-    </c:otherwise>
-</c:choose>
+<%-- Sân được đánh giá cao --%>
+<section class="mb-10">
+    <div class="flex items-end justify-between mb-4">
+        <h2 class="text-2xl font-bold flex items-center gap-2">
+            <i data-lucide="star" class="w-6 h-6 text-accent"></i> Sân được đánh giá cao
+        </h2>
+        <a href="${pageContext.request.contextPath}/fields?sort=rating" class="link link-primary text-sm">Xem tất cả</a>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <c:forEach var="f" items="${lstTopRated}">
+            <t:field-card field="${f}"/>
+        </c:forEach>
+    </div>
+    <c:if test="${empty lstTopRated}">
+        <div class="alert">Chưa có sân nào. Hãy quay lại sau nhé.</div>
+    </c:if>
+</section>
 
-<section class="grid md:grid-cols-3 gap-4 mt-10 text-center">
-    <div class="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5">
-        <h3 class="font-bold">1. Xem lich trong</h3>
-        <p class="text-sm text-zinc-500 mt-1">Timeline tung san theo ngay, biet ro gia tung khung gio.</p>
+<%-- Sân mới nhất --%>
+<section class="mb-10">
+    <div class="flex items-end justify-between mb-4">
+        <h2 class="text-2xl font-bold flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-6 h-6 text-primary"></i> Sân mới lên sàn
+        </h2>
+        <a href="${pageContext.request.contextPath}/fields" class="link link-primary text-sm">Xem tất cả</a>
     </div>
-    <div class="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5">
-        <h3 class="font-bold">2. Dat theo buoc 30 phut</h3>
-        <p class="text-sm text-zinc-500 mt-1">He thong chong trung lich va tinh tien tu dong.</p>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <c:forEach var="f" items="${lstField}">
+            <t:field-card field="${f}"/>
+        </c:forEach>
     </div>
-    <div class="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5">
-        <h3 class="font-bold">3. Xac nhan giu cho</h3>
-        <p class="text-sm text-zinc-500 mt-1">Thanh toan gia lap o ban MVP, SePay Sandbox o ban sau.</p>
+</section>
+
+<%-- Mời chủ sân --%>
+<section class="card bg-base-100 shadow-sm mb-4">
+    <div class="card-body flex-col sm:flex-row items-center gap-4">
+        <div class="flex-1">
+            <h3 class="text-xl font-bold">Bạn có sân bóng cho thuê?</h3>
+            <p class="opacity-70">Đăng sân lên Kèo Sân để người chơi tự đặt lịch, giảm hẳn cảnh nhắn tin qua lại và trùng lịch.</p>
+        </div>
+        <a href="${pageContext.request.contextPath}/owner/fields/form" class="btn btn-accent text-accent-content">
+            <i data-lucide="plus-circle" class="w-5 h-5"></i> Đăng sân ngay
+        </a>
     </div>
 </section>
 

@@ -1,8 +1,11 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <jsp:include page="../layout/header.jsp"/>
-<div class="text-center py-16">
-    <h1 class="text-4xl font-bold">404</h1>
-    <p class="text-zinc-500 mt-2">Khong tim thay trang ban yeu cau.</p>
-    <a href="${pageContext.request.contextPath}/home" class="inline-block mt-5 bg-emerald-600 text-white rounded-xl px-6 py-2">Ve trang chu</a>
+<div class="card bg-base-100 shadow-sm max-w-lg mx-auto">
+    <div class="card-body items-center text-center py-12 gap-3">
+        <i data-lucide="search-x" class="w-16 h-16 opacity-40"></i>
+        <h1 class="text-3xl font-extrabold">404 — Không tìm thấy trang</h1>
+        <p class="opacity-70">Trang bạn tìm không tồn tại hoặc đã được chuyển đi.</p>
+        <a href="${pageContext.request.contextPath}/home" class="btn btn-primary">Về trang chủ</a>
+    </div>
 </div>
 <jsp:include page="../layout/footer.jsp"/>

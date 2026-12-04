@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import service.AuthService;
 
-/** Dang ky tai khoan nguoi choi. */
+/** Đăng ký tài khoản người chơi mới. */
 @WebServlet(name = "RegisterServlet", urlPatterns = {"/register"})
 public class RegisterServlet extends HttpServlet {
 
@@ -18,7 +18,7 @@ public class RegisterServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        request.setAttribute("title", "Dang ky");
+        request.setAttribute("title", "Đăng ký");
         request.getRequestDispatcher("/WEB-INF/views/auth/register.jsp").forward(request, response);
     }
 
@@ -33,7 +33,10 @@ public class RegisterServlet extends HttpServlet {
             String error = authService.register(fullName, email, phone, password);
             if (error != null) {
                 request.setAttribute("error", error);
-                request.getRequestDispatcher("/WEB-INF/views/auth/register.jsp").forward(request, response);
+                request.setAttribute("fullName", fullName);
+                request.setAttribute("email", email);
+                request.setAttribute("phone", phone);
+                doGet(request, response);
                 return;
             }
             response.sendRedirect(request.getContextPath() + "/login?registered=1");

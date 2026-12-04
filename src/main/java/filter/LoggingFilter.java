@@ -9,15 +9,15 @@ import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 
-/** Ghi log moi request (method + duong dan) de de theo doi khi demo. */
+/** Filter ghi log đơn giản: method + đường dẫn của mỗi request. */
 @WebFilter("/*")
 public class LoggingFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-        HttpServletRequest req = (HttpServletRequest) request;
-        System.out.println("[LOG] " + req.getMethod() + " " + req.getRequestURI());
+        HttpServletRequest httpRequest = (HttpServletRequest) request;
+        System.out.println("[Kèo Sân] " + httpRequest.getMethod() + " " + httpRequest.getRequestURI());
         chain.doFilter(request, response);
     }
 }

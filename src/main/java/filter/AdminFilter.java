@@ -13,21 +13,27 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import model.User;
 
-/** Chi Admin moi vao duoc khu vuc /admin/*. */
+/** Filter bảo vệ khu quản trị (/admin/*): chỉ ADMIN được vào. */
 @WebFilter("/admin/*")
 public class AdminFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-        HttpServletRequest req = (HttpServletRequest) request;
-        HttpServletResponse res = (HttpServletResponse) response;
-        HttpSession session = req.getSession(false);
-        User user = (session == null) ? null : (User) session.getAttribute(Constants.SESSION_USER);
-        if (user != null && user.isAdmin()) {
-            chain.doFilter(request, response);
-        } else {
-            res.sendError(HttpServletResponse.SC_FORBIDDEN, "Trang nay danh cho quan tri vien.");
+        HttpServletRequest httpRequest = (HttpServletRequest) request;
+        HttpServletResponse httpResponse = (HttpServletResponse) response;
+        HttpSession session = httpRequest.getSession(false);
+        User user = (session == null) ? null
+                : (User) session.getAttribute(Constants.SESSION_USER);
+        if (user == null) {
+            httpResponse.sendRedirect(httpRequest.getContextPath() + "/login");
+            return;
         }
+        if (!user.isAdmin()) {
+            httpResponse.sendError(HttpServletResponse.SC_FORBIDDEN,
+                    "Khu vực này dành cho quản trị viên.");
+            return;
+        }
+        chain.doFilter(request, response);
     }
 }

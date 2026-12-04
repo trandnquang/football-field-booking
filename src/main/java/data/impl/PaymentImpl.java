@@ -9,8 +9,20 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import model.Payment;
 
-/** Cai dat PaymentDao bang JDBC thuan. */
+/** Cài đặt PaymentDao bằng JDBC thuần. */
 public class PaymentImpl implements PaymentDao {
+
+    private Payment mapRow(ResultSet rs) throws SQLException {
+        Payment p = new Payment(
+                rs.getInt("id"),
+                rs.getInt("booking_id"),
+                rs.getInt("amount"),
+                rs.getString("method"),
+                rs.getString("status"),
+                rs.getString("transaction_id"));
+        p.setRefundAmount(rs.getInt("refund_amount"));
+        return p;
+    }
 
     @Override
     public int insert(Payment payment) throws SQLException {
@@ -32,22 +44,29 @@ public class PaymentImpl implements PaymentDao {
 
     @Override
     public Payment findByBookingId(int bookingId) throws SQLException {
-        String sql = "SELECT id, booking_id, amount, method, status, transaction_id "
+        String sql = "SELECT id, booking_id, amount, method, status, transaction_id, refund_amount "
                 + "FROM payments WHERE booking_id = ? ORDER BY id DESC LIMIT 1";
         try (Connection con = MySQLDriver.getConnection();
              PreparedStatement st = con.prepareStatement(sql)) {
             st.setInt(1, bookingId);
             try (ResultSet rs = st.executeQuery()) {
-                if (rs.next()) {
-                    return new Payment(
-                            rs.getInt("id"),
-                            rs.getInt("booking_id"),
-                            rs.getInt("amount"),
-                            rs.getString("method"),
-                            rs.getString("status"),
-                            rs.getString("transaction_id"));
-                }
-                return null;
+                return rs.next() ? mapRow(rs) : null;
+            }
+        }
+    }
+
+    @Override
+    public Payment findByTransactionId(String transactionId) throws SQLException {
+        if (transactionId == null) {
+            return null;
+        }
+        String sql = "SELECT id, booking_id, amount, method, status, transaction_id, refund_amount "
+                + "FROM payments WHERE transaction_id = ?";
+        try (Connection con = MySQLDriver.getConnection();
+             PreparedStatement st = con.prepareStatement(sql)) {
+            st.setString(1, transactionId);
+            try (ResultSet rs = st.executeQuery()) {
+                return rs.next() ? mapRow(rs) : null;
             }
         }
     }
@@ -59,6 +78,18 @@ public class PaymentImpl implements PaymentDao {
              PreparedStatement st = con.prepareStatement(sql)) {
             st.setString(1, transactionId);
             st.setInt(2, id);
+            st.executeUpdate();
+        }
+    }
+
+    @Override
+    public void updateRefund(int id, int refundAmount, String status) throws SQLException {
+        String sql = "UPDATE payments SET refund_amount = ?, status = ? WHERE id = ?";
+        try (Connection con = MySQLDriver.getConnection();
+             PreparedStatement st = con.prepareStatement(sql)) {
+            st.setInt(1, refundAmount);
+            st.setString(2, status);
+            st.setInt(3, id);
             st.executeUpdate();
         }
     }

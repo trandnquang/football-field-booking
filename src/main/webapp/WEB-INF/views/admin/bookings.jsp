@@ -1,30 +1,37 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
-<jsp:include page="../layout/header.jsp"/>
+<%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
+<t:dashboard-layout section="admin" active="bookings">
 
-<h1 class="text-2xl font-bold mb-4">Toan bo lich dat</h1>
-<c:choose>
-    <c:when test="${empty lstBooking}"><p class="text-zinc-500">Chua co lich dat nao.</p></c:when>
-    <c:otherwise>
-        <div class="overflow-x-auto border border-zinc-200 dark:border-zinc-800 rounded-2xl">
-            <table><thead><tr><th>Ma</th><th>San</th><th>Khach</th><th>Ngay gio</th><th>Tien</th><th>Trang thai</th><th></th></tr></thead>
-            <tbody><c:forEach var="b" items="${lstBooking}"><tr>
-                <td>${b.bookingCode}</td><td><c:out value="${b.fieldName}"/></td><td><c:out value="${b.userName}"/></td>
-                <td>${b.bookingDate} ${b.startTime.toString().substring(0,5)}-${b.endTime.toString().substring(0,5)}</td>
-                <td><fmt:formatNumber value="${b.totalPrice}"/>d</td><td>${b.status}</td>
-                <td>
-                    <c:if test="${b.status == 'PENDING' or b.status == 'CONFIRMED'}">
-                        <form action="${pageContext.request.contextPath}/booking/cancel" method="post" onsubmit="return confirm('Huy lich nay?')">
-                            <input type="hidden" name="bookingId" value="${b.id}">
-                            <input type="hidden" name="back" value="/admin/bookings">
-                            <button class="text-red-600">Huy</button>
-                        </form>
-                    </c:if>
-                </td>
-            </tr></c:forEach></tbody></table>
-        </div>
-    </c:otherwise>
-</c:choose>
+<h1 class="text-3xl font-extrabold mb-6">Toàn bộ lịch đặt</h1>
 
-<jsp:include page="../layout/footer.jsp"/>
+<div class="card bg-base-100 shadow-sm overflow-x-auto">
+    <table class="table">
+        <thead><tr><th>Mã lịch</th><th>Khách</th><th>Sân</th><th>Ngày / giờ</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+            <c:forEach var="b" items="${lstBooking}">
+                <tr>
+                    <td class="font-mono font-semibold">${b.bookingCode}</td>
+                    <td><c:out value="${b.userName}"/></td>
+                    <td><c:out value="${b.fieldName}"/></td>
+                    <td><fmt:formatDate value="${b.bookingDate}" pattern="dd/MM/yyyy"/> · ${b.startTime.toString().substring(0,5)}–${b.endTime.toString().substring(0,5)}</td>
+                    <td><fmt:formatNumber value="${b.totalPrice}" type="number"/>đ</td>
+                    <td>
+                        <c:choose>
+                            <c:when test="${b.status == 'PENDING'}"><span class="badge badge-warning">Chờ thanh toán</span></c:when>
+                            <c:when test="${b.status == 'CONFIRMED'}"><span class="badge badge-success">Đã xác nhận</span></c:when>
+                            <c:when test="${b.status == 'COMPLETED'}"><span class="badge badge-info">Đã đá xong</span></c:when>
+                            <c:when test="${b.status == 'CANCELLED'}"><span class="badge badge-error">Đã hủy</span></c:when>
+                        </c:choose>
+                    </td>
+                </tr>
+            </c:forEach>
+        </tbody>
+    </table>
+    <c:if test="${empty lstBooking}">
+        <div class="p-8 text-center opacity-70">Chưa có lịch đặt nào.</div>
+    </c:if>
+</div>
+
+</t:dashboard-layout>

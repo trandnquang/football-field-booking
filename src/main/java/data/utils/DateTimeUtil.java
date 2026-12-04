@@ -2,17 +2,18 @@ package data.utils;
 
 import java.sql.Date;
 import java.sql.Time;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 /**
- * Tien ich ngay gio cho nghiep vu dat san.
- * Gio dat phai theo buoc 30 phut (phut = 00 hoac 30).
+ * Tiện ích ngày giờ cho nghiệp vụ đặt sân.
+ * Giờ đặt phải theo bước 30 phút (phút = 00 hoặc 30).
  */
 public class DateTimeUtil {
 
-    /** Chuyen chuoi "HH:mm" tu form thanh Time, tra null neu sai dinh dang. */
+    /** Chuyển chuỗi "HH:mm" từ form thành Time, trả null nếu sai định dạng. */
     public static Time parseTime(String value) {
         if (value == null || value.isBlank()) {
             return null;
@@ -25,7 +26,7 @@ public class DateTimeUtil {
         }
     }
 
-    /** Chuyen chuoi "yyyy-MM-dd" tu form thanh Date, tra null neu sai dinh dang. */
+    /** Chuyển chuỗi "yyyy-MM-dd" từ form thành Date, trả null nếu sai định dạng. */
     public static Date parseDate(String value) {
         if (value == null || value.isBlank()) {
             return null;
@@ -38,7 +39,7 @@ public class DateTimeUtil {
         }
     }
 
-    /** Gio hop le khi phut la 00 hoac 30 va nam trong gio mo cua. */
+    /** Giờ hợp lệ khi phút là 00 hoặc 30 và nằm trong giờ mở cửa. */
     public static boolean isValidSlot(Time time) {
         if (time == null) {
             return false;
@@ -51,7 +52,7 @@ public class DateTimeUtil {
         return minutes >= Constants.OPEN_HOUR * 60 && minutes <= Constants.CLOSE_HOUR * 60;
     }
 
-    /** Hai khung gio [s1,e1) va [s2,e2) co chong lan nhau khong? */
+    /** Hai khung giờ [s1,e1) và [s2,e2) có chồng lấn nhau không? */
     public static boolean overlaps(Time s1, Time e1, Time s2, Time e2) {
         int a = PriceUtil.toMinutes(s1);
         int b = PriceUtil.toMinutes(e1);
@@ -60,7 +61,7 @@ public class DateTimeUtil {
         return a < d && c < b;
     }
 
-    /** Ngay dat co phai hom nay tro di khong? */
+    /** Ngày đặt có phải hôm nay trở đi không? */
     public static boolean isTodayOrFuture(Date date) {
         if (date == null) {
             return false;
@@ -68,10 +69,14 @@ public class DateTimeUtil {
         return !date.toLocalDate().isBefore(LocalDate.now());
     }
 
-    /** Con du thoi gian de huy lich khong (con tren N tieng truoc gio da)? */
-    public static boolean canCancel(Date date, Time startTime) {
+    /** Số giờ còn lại từ bây giờ đến giờ đá (âm nếu đã qua). */
+    public static double hoursUntil(Date date, Time startTime) {
         LocalDateTime kickoff = LocalDateTime.of(date.toLocalDate(), startTime.toLocalTime());
-        LocalDateTime limit = LocalDateTime.now().plusHours(Constants.CANCEL_BEFORE_HOURS);
-        return kickoff.isAfter(limit);
+        return Duration.between(LocalDateTime.now(), kickoff).toMinutes() / 60.0;
+    }
+
+    /** Còn đủ thời gian để đổi lịch không (còn trên 2 tiếng trước giờ đá)? */
+    public static boolean canReschedule(Date date, Time startTime) {
+        return hoursUntil(date, startTime) > Constants.RESCHEDULE_BEFORE_HOURS;
     }
 }
