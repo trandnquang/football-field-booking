@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <jsp:include page="../layout/header.jsp"/>
 
@@ -41,20 +42,42 @@
                 </div>
             </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text font-medium">Quận / huyện</span></label>
-                <input type="text" name="district" value="${district}" placeholder="Ví dụ: Cầu Giấy"
-                       class="input input-bordered w-full">
-            </div>
+            <div x-data='{
+                    cityMap: ${empty cityDistrictJson ? "{}" : cityDistrictJson},
+                    selectedCity: "${fn:escapeXml(city)}",
+                    selectedDistrict: "${fn:escapeXml(district)}",
+                    get districts() {
+                        return this.selectedCity && this.cityMap[this.selectedCity] ? this.cityMap[this.selectedCity] : [];
+                    }
+                 }'
+                 class="space-y-4">
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Thành phố / Tỉnh</span></label>
+                    <select name="city"
+                            x-model="selectedCity"
+                            @change="selectedDistrict = ''"
+                            class="select select-bordered w-full">
+                        <option value="">Mọi thành phố</option>
+                        <c:forEach var="entry" items="${cityDistrictMap}">
+                            <option value="<c:out value='${entry.key}'/>" ${city == entry.key ? 'selected' : ''}>
+                                <c:out value="${entry.key}"/>
+                            </option>
+                        </c:forEach>
+                    </select>
+                </div>
 
-            <div class="form-control">
-                <label class="label"><span class="label-text font-medium">Thành phố</span></label>
-                <select name="city" class="select select-bordered w-full">
-                    <option value="" ${empty city ? 'selected' : ''}>Mọi thành phố</option>
-                    <option value="Hà Nội" ${city == 'Hà Nội' ? 'selected' : ''}>Hà Nội</option>
-                    <option value="Hồ Chí Minh" ${city == 'Hồ Chí Minh' ? 'selected' : ''}>Hồ Chí Minh</option>
-                    <option value="Đà Nẵng" ${city == 'Đà Nẵng' ? 'selected' : ''}>Đà Nẵng</option>
-                </select>
+                <div class="form-control">
+                    <label class="label"><span class="label-text font-medium">Quận / huyện</span></label>
+                    <select name="district"
+                            x-model="selectedDistrict"
+                            :disabled="!selectedCity"
+                            :class="!selectedCity ? 'select select-bordered w-full bg-base-200 opacity-60 cursor-not-allowed' : 'select select-bordered w-full'">
+                        <option value="" x-text="selectedCity ? 'Tất cả quận / huyện' : '-- Chọn thành phố trước --'"></option>
+                        <template x-for="d in districts" :key="d">
+                            <option :value="d" x-text="d" :selected="d === selectedDistrict"></option>
+                        </template>
+                    </select>
+                </div>
             </div>
 
             <div class="form-control">

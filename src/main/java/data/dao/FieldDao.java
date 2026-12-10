@@ -2,6 +2,7 @@ package data.dao;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 import model.Field;
 
 /** Interface truy cập bảng fields. Cài đặt ở data.impl.FieldImpl. */
@@ -44,4 +45,7 @@ public interface FieldDao {
 
     /** Cập nhật điểm trung bình + số lượt đánh giá sau khi có review mới/ẩn review. */
     void updateRatingStats(int fieldId, double avgRating, int reviewCount) throws SQLException;
+
+    /** Lấy bản đồ Thành phố -> Danh sách Quận/Huyện (đã duyệt & đang hoạt động) cho bộ lọc. */
+    Map<String, List<String>> findCityDistrictMap() throws SQLException;
 }

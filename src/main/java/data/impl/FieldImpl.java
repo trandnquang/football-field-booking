@@ -8,7 +8,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import model.Field;
 
 /** Cài đặt FieldDao bằng JDBC thuần. */
@@ -325,5 +327,25 @@ public class FieldImpl implements FieldDao {
             st.setInt(3, fieldId);
             st.executeUpdate();
         }
+    }
+
+    @Override
+    public Map<String, List<String>> findCityDistrictMap() throws SQLException {
+        Map<String, List<String>> map = new LinkedHashMap<>();
+        String sql = "SELECT DISTINCT city, district FROM fields "
+                + "WHERE approval_status = 'APPROVED' AND status = 'ACTIVE' "
+                + "AND city IS NOT NULL AND city <> '' "
+                + "AND district IS NOT NULL AND district <> '' "
+                + "ORDER BY city ASC, district ASC";
+        try (Connection con = MySQLDriver.getConnection();
+             PreparedStatement st = con.prepareStatement(sql);
+             ResultSet rs = st.executeQuery()) {
+            while (rs.next()) {
+                String c = rs.getString("city");
+                String d = rs.getString("district");
+                map.computeIfAbsent(c, k -> new ArrayList<>()).add(d);
+            }
+        }
+        return map;
     }
 }
