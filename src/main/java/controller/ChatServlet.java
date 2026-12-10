@@ -83,53 +83,61 @@ public class ChatServlet extends HttpServlet {
             }
         }
 
-        ChatService.ChatResult result = chatService.chat(user, message, history);
+        try {
+            ChatService.ChatResult result = chatService.chat(user, message, history);
 
-        // Lưu đề xuất đặt sân vào session (nếu có) để chờ xác nhận
-        if (result.proposal != null) {
-            session.setAttribute(Constants.SESSION_CHAT_PROPOSAL, result.proposal);
-        }
+            // Lưu đề xuất đặt sân vào session (nếu có) để chờ xác nhận
+            if (result.proposal != null) {
+                session.setAttribute(Constants.SESSION_CHAT_PROPOSAL, result.proposal);
+            }
 
-        JsonObject out = new JsonObject();
-        out.addProperty("reply", result.reply);
-        out.addProperty("mode", result.mode);
-        JsonArray suggestions = new JsonArray();
-        for (String s : ChatService.SUGGESTIONS) {
-            suggestions.add(s);
-        }
-        out.add("suggestions", suggestions);
+            JsonObject out = new JsonObject();
+            out.addProperty("reply", result.reply);
+            out.addProperty("mode", result.mode);
+            JsonArray suggestions = new JsonArray();
+            for (String s : ChatService.SUGGESTIONS) {
+                suggestions.add(s);
+            }
+            out.add("suggestions", suggestions);
 
-        JsonArray cards = new JsonArray();
-        for (Field f : result.fieldCards) {
-            JsonObject card = new JsonObject();
-            card.addProperty("id", f.getId());
-            card.addProperty("name", f.getName());
-            card.addProperty("size", f.getSize());
-            card.addProperty("district", f.getDistrict());
-            card.addProperty("city", f.getCity());
-            card.addProperty("imageUrl", f.getImageUrl() == null ? "" : f.getImageUrl());
-            card.addProperty("priceNormal", f.getPriceNormal());
-            card.addProperty("pricePeak", f.getPricePeak());
-            card.addProperty("avgRating", f.getAvgRating());
-            card.addProperty("reviewCount", f.getReviewCount());
-            cards.add(card);
-        }
-        out.add("fieldCards", cards);
+            JsonArray cards = new JsonArray();
+            for (Field f : result.fieldCards) {
+                JsonObject card = new JsonObject();
+                card.addProperty("id", f.getId());
+                card.addProperty("name", f.getName());
+                card.addProperty("size", f.getSize());
+                card.addProperty("district", f.getDistrict());
+                card.addProperty("city", f.getCity());
+                card.addProperty("imageUrl", f.getImageUrl() == null ? "" : f.getImageUrl());
+                card.addProperty("priceNormal", f.getPriceNormal());
+                card.addProperty("pricePeak", f.getPricePeak());
+                card.addProperty("avgRating", f.getAvgRating());
+                card.addProperty("reviewCount", f.getReviewCount());
+                cards.add(card);
+            }
+            out.add("fieldCards", cards);
 
-        if (result.proposal != null) {
-            JsonObject proposal = new JsonObject();
-            proposal.addProperty("token", result.proposal.token);
-            proposal.addProperty("fieldId", result.proposal.fieldId);
-            proposal.addProperty("fieldName", result.proposal.fieldName);
-            proposal.addProperty("date", result.proposal.date);
-            proposal.addProperty("startTime", result.proposal.startTime);
-            proposal.addProperty("endTime", result.proposal.endTime);
-            proposal.addProperty("totalPrice", result.proposal.totalPrice);
-            out.add("proposal", proposal);
-        } else {
-            out.add("proposal", null);
+            if (result.proposal != null) {
+                JsonObject proposal = new JsonObject();
+                proposal.addProperty("token", result.proposal.token);
+                proposal.addProperty("fieldId", result.proposal.fieldId);
+                proposal.addProperty("fieldName", result.proposal.fieldName);
+                proposal.addProperty("date", result.proposal.date);
+                proposal.addProperty("startTime", result.proposal.startTime);
+                proposal.addProperty("endTime", result.proposal.endTime);
+                proposal.addProperty("totalPrice", result.proposal.totalPrice);
+                out.add("proposal", proposal);
+            } else {
+                out.add("proposal", null);
+            }
+            response.getWriter().print(gson.toJson(out));
+        } catch (Exception e) {
+            // Đảm bảo chatbot không bao giờ trả HTTP 500 khi demo
+            JsonObject fallbackOut = new JsonObject();
+            fallbackOut.addProperty("reply", "Trợ lý Kèo Sân đang bận nhẹ, bạn thử hỏi lại hoặc tìm sân trực tiếp nhé.");
+            fallbackOut.addProperty("mode", "FAQ");
+            response.getWriter().print(gson.toJson(fallbackOut));
         }
-        response.getWriter().print(gson.toJson(out));
     }
 
     /** Đếm số tin nhắn trong 1 giờ qua của session này. */

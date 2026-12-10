@@ -54,6 +54,17 @@ public class ReviewImpl implements ReviewDao {
 
     @Override
     public List<Review> findVisibleByField(int fieldId, int offset, int limit) throws SQLException {
+        return findVisibleByField(fieldId, null, offset, limit);
+    }
+
+    @Override
+    public List<Review> findVisibleByField(int fieldId, Integer rating, int offset, int limit) throws SQLException {
+        if (rating != null && rating >= 1 && rating <= 5) {
+            String sql = "SELECT " + COLUMNS + FROM
+                    + "WHERE r.field_id = ? AND r.status = 'VISIBLE' AND r.rating = ? "
+                    + "ORDER BY r.created_at DESC LIMIT ? OFFSET ?";
+            return queryList(sql, fieldId, rating, limit, offset);
+        }
         String sql = "SELECT " + COLUMNS + FROM
                 + "WHERE r.field_id = ? AND r.status = 'VISIBLE' "
                 + "ORDER BY r.created_at DESC LIMIT ? OFFSET ?";
@@ -95,6 +106,107 @@ public class ReviewImpl implements ReviewDao {
             try (ResultSet rs = st.getGeneratedKeys()) {
                 return rs.next() ? rs.getInt(1) : 0;
             }
+        }
+    }
+
+    @Override
+    public int insertAndRefreshRatingTransactional(Review review) throws SQLException {
+        try (Connection con = MySQLDriver.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                // Khóa dòng sân để đồng bộ khi nhiều người đánh giá cùng lúc
+                try (PreparedStatement lockSt = con.prepareStatement("SELECT id FROM fields WHERE id = ? FOR UPDATE")) {
+                    lockSt.setInt(1, review.getFieldId());
+                    lockSt.executeQuery();
+                }
+
+                int reviewId = 0;
+                String insertSql = "INSERT INTO reviews(booking_id, user_id, field_id, rating, comment, status) "
+                        + "VALUES(?,?,?,?,?,'VISIBLE')";
+                try (PreparedStatement st = con.prepareStatement(insertSql, Statement.RETURN_GENERATED_KEYS)) {
+                    st.setInt(1, review.getBookingId());
+                    st.setInt(2, review.getUserId());
+                    st.setInt(3, review.getFieldId());
+                    st.setInt(4, review.getRating());
+                    st.setString(5, review.getComment());
+                    st.executeUpdate();
+                    try (ResultSet rs = st.getGeneratedKeys()) {
+                        if (rs.next()) {
+                            reviewId = rs.getInt(1);
+                        }
+                    }
+                }
+                refreshFieldRatingInTx(con, review.getFieldId());
+                con.commit();
+                return reviewId;
+            } catch (SQLException | RuntimeException e) {
+                try {
+                    con.rollback();
+                } catch (SQLException ignored) {
+                }
+                throw e;
+            } finally {
+                try {
+                    con.setAutoCommit(true);
+                } catch (SQLException ignored) {
+                }
+            }
+        }
+    }
+
+    @Override
+    public void updateStatusAndRefreshRatingTransactional(int reviewId, int fieldId, String status)
+            throws SQLException {
+        try (Connection con = MySQLDriver.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement lockSt = con.prepareStatement("SELECT id FROM fields WHERE id = ? FOR UPDATE")) {
+                    lockSt.setInt(1, fieldId);
+                    lockSt.executeQuery();
+                }
+                try (PreparedStatement st = con.prepareStatement("UPDATE reviews SET status = ? WHERE id = ?")) {
+                    st.setString(1, status);
+                    st.setInt(2, reviewId);
+                    st.executeUpdate();
+                }
+                refreshFieldRatingInTx(con, fieldId);
+                con.commit();
+            } catch (SQLException | RuntimeException e) {
+                try {
+                    con.rollback();
+                } catch (SQLException ignored) {
+                }
+                throw e;
+            } finally {
+                try {
+                    con.setAutoCommit(true);
+                } catch (SQLException ignored) {
+                }
+            }
+        }
+    }
+
+    /** Tính lại avg_rating và review_count cho bảng fields trên cùng Connection transaction. */
+    private void refreshFieldRatingInTx(Connection con, int fieldId) throws SQLException {
+        double avg = 0;
+        int count = 0;
+        String statsSql = "SELECT COALESCE(AVG(rating),0), COUNT(*) FROM reviews "
+                + "WHERE field_id = ? AND status = 'VISIBLE'";
+        try (PreparedStatement st = con.prepareStatement(statsSql)) {
+            st.setInt(1, fieldId);
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    avg = Math.round(rs.getDouble(1) * 10) / 10.0;
+                    count = rs.getInt(2);
+                }
+            }
+        }
+        try (PreparedStatement up = con.prepareStatement(
+                "UPDATE fields SET avg_rating = ?, review_count = ? WHERE id = ?")) {
+            up.setDouble(1, avg);
+            up.setInt(2, count);
+            up.setInt(3, fieldId);
+            up.executeUpdate();
         }
     }
 

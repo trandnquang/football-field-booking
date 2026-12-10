@@ -46,8 +46,8 @@ public class ReviewService {
         review.setFieldId(booking.getFieldId());
         review.setRating(rating);
         review.setComment(comment == null ? "" : comment.trim());
-        reviewDao.insert(review);
-        refreshFieldRating(booking.getFieldId());
+        // Chèn đánh giá + tính lại avg_rating & review_count của sân trong cùng 1 transaction
+        reviewDao.insertAndRefreshRatingTransactional(review);
         return null;
     }
 
@@ -66,12 +66,11 @@ public class ReviewService {
         return "Không tìm thấy bình luận thuộc sân của bạn.";
     }
 
-    /** Admin ẩn/hiện review và cập nhật lại điểm trung bình của sân. */
+    /** Admin ẩn/hiện review và cập nhật lại điểm trung bình của sân trong cùng transaction. */
     public String setReviewStatus(int reviewId, String status) throws SQLException {
         for (Review r : reviewDao.findAll()) {
             if (r.getId() == reviewId) {
-                reviewDao.updateStatus(reviewId, status);
-                refreshFieldRating(r.getFieldId());
+                reviewDao.updateStatusAndRefreshRatingTransactional(reviewId, r.getFieldId(), status);
                 return null;
             }
         }

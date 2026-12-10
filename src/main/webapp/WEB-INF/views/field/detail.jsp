@@ -79,9 +79,22 @@
                     </c:if>
                 </h2>
 
+                <%-- Bộ lọc đánh giá theo số sao 1..5 --%>
+                <div class="flex flex-wrap gap-1.5">
+                    <a href="${pageContext.request.contextPath}/fields/detail?id=${field.id}&date=${date}#reviews"
+                       class="btn btn-xs ${empty selectedRating ? 'btn-primary' : 'btn-outline'}">Tất cả</a>
+                    <c:forEach begin="1" end="5" var="s">
+                        <c:set var="starVal" value="${6 - s}"/>
+                        <a href="${pageContext.request.contextPath}/fields/detail?id=${field.id}&date=${date}&rating=${starVal}#reviews"
+                           class="btn btn-xs ${selectedRating == starVal ? 'btn-accent text-accent-content' : 'btn-outline'}">
+                            ${starVal} ★
+                        </a>
+                    </c:forEach>
+                </div>
+
                 <c:if test="${not empty reviewableBooking}">
                     <form method="post" action="${pageContext.request.contextPath}/review/create"
-                          class="bg-base-200 rounded-2xl p-4 space-y-3">
+                          class="bg-base-200 rounded-box p-4 space-y-3">
                         <p class="font-semibold text-sm">Bạn đã đá tại sân này (lịch ${reviewableBooking.bookingCode}). Chia sẻ cảm nhận nhé!</p>
                         <input type="hidden" name="bookingId" value="${reviewableBooking.id}">
                         <input type="hidden" name="back" value="/fields/detail?id=${field.id}#reviews">
@@ -97,7 +110,9 @@
                 </c:if>
 
                 <c:if test="${empty lstReview}">
-                    <p class="opacity-70 text-sm">Chưa có đánh giá nào. Đội nào đá xong nhớ quay lại đánh giá để giúp đội khác nhé.</p>
+                    <p class="opacity-70 text-sm">
+                        ${empty selectedRating ? 'Chưa có đánh giá nào. Đội nào đá xong nhớ quay lại đánh giá để giúp đội khác nhé.' : 'Chưa có đánh giá nào ở mức sao này.'}
+                    </p>
                 </c:if>
                 <div class="space-y-4">
                     <c:forEach var="r" items="${lstReview}">
@@ -109,9 +124,9 @@
                                     </span>
                                 </span>
                                 <div>
-                                    <div class="font-semibold flex items-center gap-2">
+                                    <div class="font-semibold flex flex-wrap items-center gap-2">
                                         <c:out value="${r.userName}"/>
-                                        <span class="badge badge-success badge-sm">Đã đá thật</span>
+                                        <span class="badge badge-success badge-sm">Đã đặt sân thực tế</span>
                                     </div>
                                     <div class="text-xs opacity-60">
                                         <fmt:formatDate value="${r.createdAt}" pattern="dd/MM/yyyy HH:mm"/>
@@ -120,12 +135,35 @@
                                 <span class="ml-auto text-accent font-bold">★ ${r.rating}</span>
                             </div>
                             <p class="mt-2 whitespace-pre-line"><c:out value="${r.comment}"/></p>
-                            <c:if test="${not empty r.ownerReply}">
-                                <div class="mt-2 ml-6 bg-base-200 rounded-xl p-3 text-sm">
-                                    <span class="font-semibold">Chủ sân trả lời:</span>
-                                    <p class="whitespace-pre-line mt-1"><c:out value="${r.ownerReply}"/></p>
-                                </div>
-                            </c:if>
+
+                            <div class="mt-2 flex items-center gap-2" x-data="{ liked: false, count: 0 }">
+                                <button type="button"
+                                        @click="liked = !liked; count = liked ? count + 1 : count - 1"
+                                        :class="liked ? 'btn btn-xs btn-primary' : 'btn btn-xs btn-ghost border border-base-300'">
+                                    <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
+                                    <span>Hữu ích</span>
+                                    <span x-show="count > 0" x-text="'(' + count + ')'"></span>
+                                </button>
+                            </div>
+
+                            <c:choose>
+                                <c:when test="${not empty r.ownerReply}">
+                                    <div class="mt-2 ml-6 bg-base-200 rounded-box p-3 text-sm">
+                                        <span class="font-semibold text-primary">Chủ sân phản hồi:</span>
+                                        <p class="whitespace-pre-line mt-1"><c:out value="${r.ownerReply}"/></p>
+                                    </div>
+                                </c:when>
+                                <c:when test="${not empty sessionScope.currentUser && (sessionScope.currentUser.id == field.ownerId || sessionScope.currentUser.role == 'ADMIN')}">
+                                    <form method="post" action="${pageContext.request.contextPath}/owner/reviews" class="mt-2 ml-6 flex gap-2">
+                                        <input type="hidden" name="reviewId" value="${r.id}">
+                                        <input type="hidden" name="back" value="/fields/detail?id=${field.id}#reviews">
+                                        <input type="text" name="reply" maxlength="300" required
+                                               placeholder="Phản hồi đánh giá của khách..."
+                                               class="input input-bordered input-sm flex-1">
+                                        <button type="submit" class="btn btn-primary btn-sm">Gửi phản hồi</button>
+                                    </form>
+                                </c:when>
+                            </c:choose>
                         </article>
                     </c:forEach>
                 </div>

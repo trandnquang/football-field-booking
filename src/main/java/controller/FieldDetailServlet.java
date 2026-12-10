@@ -48,9 +48,20 @@ public class FieldDetailServlet extends HttpServlet {
             if (date == null) {
                 date = Date.valueOf(LocalDate.now());
             }
+            Integer ratingFilter = null;
+            String ratingParam = request.getParameter("rating");
+            if (ratingParam != null && !ratingParam.isBlank()) {
+                try {
+                    int r = Integer.parseInt(ratingParam);
+                    if (r >= 1 && r <= 5) {
+                        ratingFilter = r;
+                    }
+                } catch (NumberFormatException ignored) {
+                }
+            }
             List<Booking> lstBooked = Database.getBookingDao().findActiveByFieldAndDate(fieldId, date);
             List<ServiceItem> lstService = Database.getServiceDao().findActiveByField(fieldId);
-            List<Review> lstReview = Database.getReviewDao().findVisibleByField(fieldId, 0, 10);
+            List<Review> lstReview = Database.getReviewDao().findVisibleByField(fieldId, ratingFilter, 0, 20);
 
             // Nếu người chơi có lịch đã đá xong chưa đánh giá -> hiện form viết review
             User user = (User) request.getSession().getAttribute(Constants.SESSION_USER);
@@ -59,6 +70,7 @@ public class FieldDetailServlet extends HttpServlet {
             request.setAttribute("field", field);
             request.setAttribute("date", date.toString());
             request.setAttribute("today", LocalDate.now().toString());
+            request.setAttribute("selectedRating", ratingFilter);
             request.setAttribute("lstBooked", lstBooked);
             request.setAttribute("lstService", lstService);
             request.setAttribute("lstReview", lstReview);

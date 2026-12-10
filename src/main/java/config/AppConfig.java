@@ -38,7 +38,7 @@ public class AppConfig {
 
     public static String getGeminiModel() {
         String model = System.getenv("GEMINI_MODEL");
-        return (model != null && !model.isBlank()) ? model.trim() : "gemini-2.0-flash";
+        return (model != null && !model.isBlank()) ? model.trim() : "gemini-3.6-flash";
     }
 
     /** Mã merchant SePay Sandbox. Null nếu chưa cấu hình -> dùng thanh toán giả lập. */

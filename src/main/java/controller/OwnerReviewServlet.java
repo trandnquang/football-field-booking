@@ -44,7 +44,10 @@ public class OwnerReviewServlet extends HttpServlet {
             } else {
                 FlashUtil.setSuccess(request, "Đã trả lời bình luận.");
             }
-            response.sendRedirect(request.getContextPath() + "/owner/reviews");
+            String back = request.getParameter("back");
+            String safeBack = (back != null && back.startsWith("/") && !back.startsWith("//"))
+                    ? back : "/owner/reviews";
+            response.sendRedirect(request.getContextPath() + safeBack);
         } catch (NumberFormatException e) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Mã đánh giá không hợp lệ.");
         } catch (SQLException e) {
