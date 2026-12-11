@@ -1,8 +1,8 @@
 package controller;
 
-import com.google.gson.Gson;
 import data.dao.Database;
 import data.utils.Constants;
+import data.utils.LocationUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -11,7 +11,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Map;
 import model.Field;
 
 /**
@@ -46,10 +45,9 @@ public class FieldListServlet extends HttpServlet {
             int offset = (page - 1) * Constants.PAGE_SIZE;
             List<Field> lstField = Database.getFieldDao().searchApproved(keyword, size, district,
                     city, maxPrice, minRating, sort, offset, Constants.PAGE_SIZE);
-            Map<String, List<String>> cityDistrictMap = Database.getFieldDao().findCityDistrictMap();
             request.setAttribute("lstField", lstField);
-            request.setAttribute("cityDistrictMap", cityDistrictMap);
-            request.setAttribute("cityDistrictJson", new Gson().toJson(cityDistrictMap));
+            request.setAttribute("cityDistrictMap", LocationUtil.getCityDistrictMap());
+            request.setAttribute("cityDistrictJson", LocationUtil.getCityDistrictJson());
             request.setAttribute("keyword", keyword);
             request.setAttribute("size", request.getParameter("size"));
             request.setAttribute("district", district);

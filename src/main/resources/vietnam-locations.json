@@ -1,0 +1,613 @@
+[
+  {
+    "city": "Hà Nội",
+    "district": [
+      "Ba Đình", "Ngọc Hà", "Giảng Võ", "Hoàn Kiếm", "Cửa Nam", "Phú Thượng", "Hồng Hà", "Tây Hồ",
+      "Bồ Đề", "Việt Hưng", "Phúc Lợi", "Long Biên", "Nghĩa Đô", "Cầu Giấy", "Yên Hoà", "Ô Chợ Dừa",
+      "Láng", "Văn Miếu - Quốc Tử Giám", "Kim Liên", "Đống Đa", "Hai Bà Trưng", "Vĩnh Tuy", "Bạch Mai",
+      "Vĩnh Hưng", "Định Công", "Tương Mai", "Lĩnh Nam", "Hoàng Mai", "Hoàng Liệt", "Yên Sở",
+      "Phương Liệt", "Khương Đình", "Thanh Xuân", "Sóc Sơn", "Kim Anh", "Trung Giã", "Đa Phúc",
+      "Nội Bài", "Đông Anh", "Phúc Thịnh", "Thư Lâm", "Thiên Lộc", "Vĩnh Thanh", "Phù Đổng",
+      "Thuận An", "Gia Lâm", "Bát Tràng", "Từ Liêm", "Thượng Cát", "Đông Ngạc", "Xuân Đỉnh",
+      "Tây Tựu", "Phú Diễn", "Xuân Phương", "Tây Mỗ", "Đại Mỗ", "Thanh Trì", "Thanh Liệt",
+      "Đại Thanh", "Ngọc Hồi", "Nam Phù", "Yên Xuân", "Quang Minh", "Yên Lãng", "Tiến Thắng",
+      "Mê Linh", "Kiến Hưng", "Hà Đông", "Yên Nghĩa", "Phú Lương", "Sơn Tây", "Tùng Thiện",
+      "Đoài Phương", "Quảng Oai", "Cổ Đô", "Minh Châu", "Vật Lại", "Bất Bạt", "Suối Hai",
+      "Ba Vì", "Yên Bài", "Phúc Thọ", "Phúc Lộc", "Hát Môn", "Đan Phượng", "Liên Minh",
+      "Ô Diên", "Hoài Đức", "Dương Hoà", "Sơn Đồng", "An Khánh", "Dương Nội", "Quốc Oai",
+      "Kiều Phú", "Hưng Đạo", "Phú Cát", "Thạch Thất", "Hạ Bằng", "Hoà Lạc", "Tây Phương",
+      "Chương Mỹ", "Phú Nghĩa", "Xuân Mai", "Quảng Bị", "Trần Phú", "Hoà Phú", "Thanh Oai",
+      "Bình Minh", "Tam Hưng", "Dân Hoà", "Thường Tín", "Hồng Vân", "Thượng Phúc", "Chương Dương",
+      "Phú Xuyên", "Phượng Dực", "Chuyên Mỹ", "Đại Xuyên", "Vân Đình", "Ứng Thiên", "Ứng Hoà",
+      "Hoà Xá", "Mỹ Đức", "Phúc Sơn", "Hồng Sơn", "Hương Sơn"
+    ]
+  },
+  {
+    "city": "Cao Bằng",
+    "district": [
+      "Thục Phán", "Nùng Trí Cao", "Tân Giang", "Bảo Lâm", "Lý Bôn", "Nam Quang", "Quảng Lâm", "Yên Thổ",
+      "Bảo Lạc", "Cốc Pàng", "Cô Ba", "Khánh Xuân", "Xuân Trường", "Hưng Đạo", "Huy Giáp", "Sơn Lộ",
+      "Thông Nông", "Cần Yên", "Thanh Long", "Trường Hà", "Lũng Nặm", "Tổng Cọt", "Hà Quảng", "Trà Lĩnh",
+      "Quang Hán", "Quang Trung", "Trùng Khánh", "Đình Phong", "Đàm Thuỷ", "Đoài Dương", "Lý Quốc",
+      "Quang Long", "Hạ Lang", "Vinh Quý", "Quảng Uyên", "Độc Lập", "Hạnh Phúc", "Bế Văn Đàn", "Phục Hoà",
+      "Hoà An", "Nam Tuấn", "Nguyễn Huệ", "Bạch Đằng", "Nguyên Bình", "Tĩnh Túc", "Ca Thành", "Minh Tâm",
+      "Phan Thanh", "Tam Kim", "Thành Công", "Đông Khê", "Canh Tân", "Kim Đồng", "Minh Khai", "Thạch An", "Đức Long"
+    ]
+  },
+  {
+    "city": "Tuyên Quang",
+    "district": [
+      "Hà Giang 2", "Hà Giang 1", "Ngọc Đường", "Phú Linh", "Lũng Cú", "Đồng Văn", "Sà Phìn", "Phố Bảng",
+      "Lũng Phìn", "Mèo Vạc", "Sơn Vĩ", "Sủng Máng", "Khâu Vai", "Tát Ngà", "Niêm Sơn", "Yên Minh",
+      "Thắng Mố", "Bạch Đích", "Mậu Duệ", "Ngọc Long", "Đường Thượng", "Du Già", "Quản Bạ", "Cán Tỷ",
+      "Nghĩa Thuận", "Tùng Vài", "Lùng Tám", "Vị Xuyên", "Minh Tân", "Thuận Hoà", "Tùng Bá", "Thanh Thuỷ",
+      "Lao Chải", "Cao Bồ", "Thượng Sơn", "Việt Lâm", "Linh Hồ", "Bạch Ngọc", "Minh Sơn", "Giáp Trung",
+      "Bắc Mê", "Minh Ngọc", "Yên Cường", "Đường Hồng", "Hoàng Su Phì", "Bản Máy", "Thàng Tín", "Tân Tiến",
+      "Pờ Ly Ngài", "Nậm Dịch", "Hồ Thầu", "Thông Nguyên", "Pà Vầy Sủ", "Xín Mần", "Trung Thịnh", "Nấm Dẩn",
+      "Quảng Nguyên", "Khuôn Lùng", "Bắc Quang", "Vĩnh Tuy", "Đồng Tâm", "Tân Quang", "Bằng Hành",
+      "Liên Hiệp", "Hùng An", "Đồng Yên", "Tiên Nguyên", "Yên Thành", "Quang Bình", "Tân Trịnh", "Bằng Lang",
+      "Xuân Giang", "Tiên Yên", "Nông Tiến", "Minh Xuân", "Nà Hang", "Thượng Nông", "Côn Lôn", "Yên Hoa",
+      "Hồng Thái", "Lâm Bình", "Thượng Lâm", "Chiêm Hoá", "Bình An", "Minh Quang", "Trung Hà", "Tân Mỹ",
+      "Yên Lập", "Tân An", "Kiên Đài", "Kim Bình", "Hoà An", "Tri Phú", "Yên Nguyên", "Hàm Yên",
+      "Bạch Xa", "Phù Lưu", "Yên Phú", "Bình Xa", "Thái Sơn", "Thái Hoà", "Hùng Đức", "Lực Hành",
+      "Kiến Thiết", "Xuân Vân", "Hùng Lợi", "Trung Sơn", "Tân Long", "Yên Sơn", "Thái Bình", "Mỹ Lâm",
+      "An Tường", "Bình Thuận", "Nhữ Khê", "Sơn Dương", "Tân Trào", "Bình Ca", "Minh Thanh", "Đông Thọ",
+      "Tân Thanh", "Hồng Sơn", "Phú Lương", "Sơn Thuỷ", "Trường Sinh"
+    ]
+  },
+  {
+    "city": "Điện Biên",
+    "district": [
+      "Điện Biên Phủ", "Mường Lay", "Sín Thầu", "Mường Nhé", "Nậm Kè", "Mường Toong", "Quảng Lâm",
+      "Mường Chà", "Nà Hỳ", "Na Sang", "Chà Tở", "Nà Bủng", "Mường Tùng", "Pa Ham", "Nậm Nèn",
+      "Si Pa Phìn", "Mường Pồn", "Na Son", "Xa Dung", "Mường Luân", "Tủa Chùa", "Tủa Thàng", "Sín Chải",
+      "Sính Phình", "Sáng Nhè", "Tuần Giáo", "Mường Ảng", "Pú Nhung", "Mường Mùn", "Chiềng Sinh",
+      "Quài Tở", "Búng Lao", "Mường Lạn", "Nà Tấu", "Mường Phăng", "Thanh Nưa", "Mường Thanh",
+      "Thanh Yên", "Thanh An", "Sam Mứn", "Núa Ngam", "Mường Nhà", "Pu Nhi", "Phình Giàng", "Tìa Dình"
+    ]
+  },
+  {
+    "city": "Lai Châu",
+    "district": [
+      "Đoàn Kết", "Bình Lư", "Sin Suối Hồ", "Tả Lèng", "Tân Phong", "Bản Bo", "Khun Há", "Bum Tở",
+      "Nậm Hàng", "Thu Lũm", "Pa Ủ", "Mường Tè", "Mù Cả", "Hua Bum", "Tà Tổng", "Bum Nưa",
+      "Mường Mô", "Sìn Hồ", "Lê Lợi", "Pa Tần", "Hồng Thu", "Nậm Tăm", "Tủa Sín Chải", "Pu Sam Cáp",
+      "Nậm Mạ", "Nậm Cuổi", "Phong Thổ", "Sì Lở Lầu", "Dào San", "Khổng Lào", "Than Uyên", "Tân Uyên",
+      "Mường Khoa", "Nậm Sỏ", "Pắc Ta", "Mường Than", "Mường Kim", "Khoen On"
+    ]
+  },
+  {
+    "city": "Sơn La",
+    "district": [
+      "Tô Hiệu", "Chiềng An", "Chiềng Cơi", "Chiềng Sinh", "Mường Chiên", "Mường Giôn", "Quỳnh Nhai",
+      "Mường Sại", "Thuận Châu", "Bình Thuận", "Mường É", "Chiềng La", "Mường Khiêng", "Mường Bám",
+      "Long Hẹ", "Co Mạ", "Nậm Lầu", "Muổi Nọi", "Mường La", "Chiềng Lao", "Ngọc Chiến", "Mường Bú",
+      "Chiềng Hoa", "Bắc Yên", "Xím Vàng", "Tà Xùa", "Pắc Ngà", "Tạ Khoa", "Chiềng Sại", "Suối Tọ",
+      "Mường Cơi", "Phù Yên", "Gia Phù", "Mường Bang", "Tường Hạ", "Kim Bon", "Tân Phong", "Mộc Sơn",
+      "Mộc Châu", "Thảo Nguyên", "Chiềng Sơn", "Tân Yên", "Đoàn Kết", "Song Khủa", "Tô Múa", "Vân Sơn",
+      "Lóng Sập", "Vân Hồ", "Xuân Nha", "Yên Châu", "Chiềng Hặc", "Yên Sơn", "Lóng Phiêng", "Phiêng Khoài",
+      "Mai Sơn", "Chiềng Sung", "Mường Chanh", "Chiềng Mung", "Chiềng Mai", "Tà Hộc", "Phiêng Cằm",
+      "Phiêng Pằn", "Sông Mã", "Bó Sinh", "Mường Lầm", "Nậm Ty", "Chiềng Sơ", "Chiềng Khoong",
+      "Huổi Một", "Mường Hung", "Chiềng Khương", "Púng Bánh", "Sốp Cộp", "Mường Lèo", "Mường Lạn"
+    ]
+  },
+  {
+    "city": "Lào Cai",
+    "district": [
+      "Lào Cai", "Cam Đường", "Hợp Thành", "Bát Xát", "A Mú Sung", "Trịnh Tường", "Y Tý", "Dền Sáng",
+      "Bản Xèo", "Mường Hum", "Cốc San", "Pha Long", "Mường Khương", "Cao Sơn", "Bản Lầu", "Si Ma Cai",
+      "Sín Chéng", "Bắc Hà", "Tả Củ Tỷ", "Lùng Phình", "Bản Liền", "Bảo Nhai", "Cốc Lầu", "Phong Hải",
+      "Bảo Thắng", "Tằng Loỏng", "Gia Phú", "Xuân Quang", "Bảo Yên", "Nghĩa Đô", "Xuân Hoà", "Thượng Hà",
+      "Bảo Hà", "Phúc Khánh", "Ngũ Chỉ Sơn", "Sa Pa", "Tả Phìn", "Tả Van", "Mường Bo", "Bản Hồ",
+      "Võ Lao", "Nậm Chày", "Văn Bàn", "Nậm Xé", "Chiềng Ken", "Khánh Yên", "Dương Quỳ", "Minh Lương",
+      "Yên Bái", "Nam Cường", "Văn Phú", "Nghĩa Lộ", "Lục Yên", "Lâm Thượng", "Tân Lĩnh", "Khánh Hoà",
+      "Mường Lai", "Phúc Lợi", "Mậu A", "Lâm Giang", "Châu Quế", "Đông Cuông", "Phong Dụ Hạ",
+      "Phong Dụ Thượng", "Tân Hợp", "Xuân Ái", "Mỏ Vàng", "Mù Cang Chải", "Nậm Có", "Khao Mang",
+      "Lao Chải", "Chế Tạo", "Púng Luông", "Trấn Yên", "Quy Mông", "Lương Thịnh", "Âu Lâu", "Việt Hồng",
+      "Hưng Khánh", "Hạnh Phúc", "Tà Xi Láng", "Trạm Tấu", "Phình Hồ", "Tú Lệ", "Gia Hội", "Sơn Lương",
+      "Liên Sơn", "Trung Tâm", "Văn Chấn", "Cầu Thia", "Cát Thịnh", "Chấn Thịnh", "Thượng Bằng La",
+      "Nghĩa Tâm", "Yên Bình", "Thác Bà", "Cảm Nhân", "Yên Thành", "Bảo Ái"
+    ]
+  },
+  {
+    "city": "Thái Nguyên",
+    "district": [
+      "Đức Xuân", "Bắc Kạn", "Phong Quang", "Bằng Thành", "Cao Minh", "Nghiên Loan", "Phúc Lộc", "Ba Bể",
+      "Chợ Rã", "Thượng Minh", "Đồng Phúc", "Nà Phặc", "Bằng Vân", "Ngân Sơn", "Thượng Quan", "Hiệp Lực",
+      "Phủ Thông", "Vĩnh Thông", "Cẩm Giàng", "Bạch Thông", "Chợ Đồn", "Nam Cường", "Quảng Bạch",
+      "Yên Thịnh", "Nghĩa Tá", "Yên Phong", "Chợ Mới", "Thanh Mai", "Tân Kỳ", "Thanh Thịnh", "Yên Bình",
+      "Văn Lang", "Cường Lợi", "Na Rì", "Trần Phú", "Côn Minh", "Xuân Dương", "Phan Đình Phùng",
+      "Quyết Thắng", "Gia Sàng", "Quan Triều", "Đại Phúc", "Tích Lương", "Tân Cương", "Sông Công",
+      "Bách Quang", "Bá Xuyên", "Lam Vỹ", "Kim Phượng", "Phượng Tiến", "Định Hoá", "Trung Hội", "Bình Yên",
+      "Phú Đình", "Bình Thành", "Phú Lương", "Yên Trạch", "Hợp Thành", "Vô Tranh", "Trại Cau", "Văn Lăng",
+      "Quang Sơn", "Văn Hán", "Đồng Hỷ", "Nam Hoà", "Linh Sơn", "Võ Nhai", "Sảng Mộc", "Nghinh Tường",
+      "Thần Sa", "La Hiên", "Tràng Xá", "Dân Tiến", "Phú Xuyên", "Đức Lương", "Phú Lạc", "Phú Thịnh",
+      "An Khánh", "La Bằng", "Đại Từ", "Vạn Phú", "Quân Chu", "Phúc Thuận", "Phổ Yên", "Thành Công",
+      "Vạn Xuân", "Trung Thành", "Phú Bình", "Tân Khánh", "Tân Thành", "Điềm Thuỵ", "Kha Sơn"
+    ]
+  },
+  {
+    "city": "Lạng Sơn",
+    "district": [
+      "Đông Kinh", "Lương Văn Tri", "Tam Thanh", "Đoàn Kết", "Quốc Khánh", "Tân Tiến", "Kháng Chiến",
+      "Thất Khê", "Tràng Định", "Quốc Việt", "Hoa Thám", "Quý Hoà", "Hồng Phong", "Thiện Hoà",
+      "Thiện Thuật", "Thiện Long", "Bình Gia", "Tân Văn", "Na Sầm", "Thuỵ Hùng", "Hội Hoan", "Văn Lãng",
+      "Hoàng Văn Thụ", "Đồng Đăng", "Kỳ Lừa", "Ba Sơn", "Cao Lộc", "Công Sơn", "Văn Quan", "Điềm He",
+      "Khánh Khê", "Yên Phúc", "Tri Lễ", "Tân Đoàn", "Bắc Sơn", "Tân Tri", "Hưng Vũ", "Vũ Lễ",
+      "Vũ Lăng", "Nhất Hoà", "Hữu Lũng", "Yên Bình", "Hữu Liên", "Vân Nham", "Cai Kinh", "Thiện Tân",
+      "Tân Thành", "Tuấn Sơn", "Chi Lăng", "Bằng Mạc", "Chiến Thắng", "Nhân Lý", "Vạn Linh", "Quan Sơn",
+      "Na Dương", "Lộc Bình", "Mẫu Sơn", "Khuất Xá", "Thống Nhất", "Lợi Bác", "Xuân Dương", "Đình Lập",
+      "Thái Bình", "Kiên Mộc", "Châu Sơn"
+    ]
+  },
+  {
+    "city": "Quảng Ninh",
+    "district": [
+      "Hà Tu", "Cao Xanh", "Việt Hưng", "Bãi Cháy", "Hà Lầm", "Hồng Gai", "Hạ Long", "Tuần Châu",
+      "Móng Cái 2", "Móng Cái 1", "Hải Sơn", "Hải Ninh", "Móng Cái 3", "Vĩnh Thực", "Mông Dương",
+      "Quang Hanh", "Cửa Ông", "Cẩm Phả", "Hải Hoà", "Uông Bí", "Vàng Danh", "Yên Tử", "Bình Liêu",
+      "Hoành Mô", "Lục Hồn", "Tiên Yên", "Điền Xá", "Đông Ngũ", "Hải Lạng", "Đầm Hà", "Quảng Tân",
+      "Quảng Hà", "Quảng Đức", "Đường Hoa", "Cái Chiên", "Ba Chẽ", "Kỳ Thượng", "Lương Minh", "Vân Đồn",
+      "Hoành Bồ", "Quảng La", "Thống Nhất", "Mạo Khê", "Bình Khê", "An Sinh", "Đông Triều", "Hoàng Quế",
+      "Quảng Yên", "Đông Mai", "Hiệp Hoà", "Hà An", "Liên Hoà", "Phong Cốc", "Cô Tô"
+    ]
+  },
+  {
+    "city": "Bắc Ninh",
+    "district": [
+      "Bắc Giang", "Đa Mai", "Xuân Lương", "Tam Tiến", "Đồng Kỳ", "Yên Thế", "Bố Hạ", "Nhã Nam",
+      "Phúc Hoà", "Quang Trung", "Tân Yên", "Ngọc Thiện", "Lạng Giang", "Tiên Lục", "Kép", "Mỹ Thái",
+      "Tân Dĩnh", "Lục Nam", "Đông Phú", "Bảo Đài", "Nghĩa Phương", "Trường Sơn", "Lục Sơn", "Bắc Lũng",
+      "Cẩm Lý", "Chũ", "Tân Sơn", "Sa Lý", "Biên Sơn", "Sơn Hải", "Kiên Lao", "Biển Động", "Lục Ngạn",
+      "Đèo Gia", "Nam Dương", "Phượng Sơn", "Sơn Động", "Tây Yên Tử", "Vân Sơn", "Đại Sơn", "Yên Định",
+      "An Lạc", "Tuấn Đạo", "Dương Hưu", "Yên Dũng", "Tân An", "Tiền Phong", "Tân Tiến", "Đồng Việt",
+      "Cảnh Thuỵ", "Tự Lạn", "Việt Yên", "Nếnh", "Vân Hà", "Hoàng Vân", "Hiệp Hoà", "Hợp Thịnh",
+      "Xuân Cẩm", "Vũ Ninh", "Kinh Bắc", "Võ Cường", "Yên Phong", "Tam Giang", "Yên Trung", "Tam Đa",
+      "Văn Môn", "Quế Võ", "Nhân Hoà", "Phương Liễu", "Nam Sơn", "Phù Lãng", "Bồng Lai", "Đào Viên",
+      "Chi Lăng", "Tiên Du", "Hạp Lĩnh", "Liên Bão", "Đại Đồng", "Tân Chi", "Phật Tích", "Từ Sơn",
+      "Tam Sơn", "Phù Khê", "Đồng Nguyên", "Thuận Thành", "Mão Điền", "Trí Quả", "Trạm Lộ", "Song Liễu",
+      "Ninh Xá", "Gia Bình", "Cao Đức", "Đại Lai", "Nhân Thắng", "Đông Cứu", "Lương Tài", "Trung Kênh",
+      "Trung Chính", "Lâm Thao"
+    ]
+  },
+  {
+    "city": "Phú Thọ",
+    "district": [
+      "Tân Hoà", "Hoà Bình", "Thống Nhất", "Đà Bắc", "Đức Nhàn", "Tân Pheo", "Quy Đức", "Cao Sơn",
+      "Tiền Phong", "Kỳ Sơn", "Thịnh Minh", "Lương Sơn", "Liên Sơn", "Kim Bôi", "Nật Sơn", "Mường Động",
+      "Cao Dương", "Hợp Kim", "Dũng Tiến", "Cao Phong", "Thung Nai", "Mường Thàng", "Tân Lạc", "Mường Hoa",
+      "Vân Sơn", "Mường Bi", "Toàn Thắng", "Mai Châu", "Tân Mai", "Pà Cò", "Bao La", "Mai Hạ", "Lạc Sơn",
+      "Mường Vang", "Nhân Nghĩa", "Thượng Cốc", "Yên Phú", "Quyết Thắng", "Ngọc Sơn", "Đại Đồng",
+      "Yên Thuỷ", "Lạc Lương", "Yên Trị", "Lạc Thuỷ", "An Nghĩa", "An Bình", "Nông Trang", "Việt Trì",
+      "Thanh Miếu", "Vân Phú", "Phú Thọ", "Âu Cơ", "Phong Châu", "Đoan Hùng", "Bằng Luân", "Chí Đám",
+      "Tây Cốc", "Chân Mộng", "Hạ Hoà", "Đan Thượng", "Hiền Lương", "Yên Kỳ", "Văn Lang", "Vĩnh Chân",
+      "Thanh Ba", "Quảng Yên", "Hoàng Cương", "Đông Thành", "Chí Tiên", "Liên Minh", "Phù Ninh", "Phú Mỹ",
+      "Trạm Thản", "Dân Chủ", "Bình Phú", "Yên Lập", "Sơn Lương", "Xuân Viên", "Trung Sơn", "Thượng Long",
+      "Minh Hoà", "Cẩm Khê", "Tiên Lương", "Vân Bán", "Phú Khê", "Hùng Việt", "Đồng Lương", "Tam Nông",
+      "Hiền Quan", "Vạn Xuân", "Thọ Văn", "Lâm Thao", "Xuân Lũng", "Hy Cương", "Phùng Nguyên", "Bản Nguyên",
+      "Thanh Sơn", "Thu Cúc", "Lai Đồng", "Tân Sơn", "Võ Miếu", "Xuân Đài", "Minh Đài", "Văn Miếu",
+      "Cự Đồng", "Long Cốc", "Hương Cần", "Khả Cửu", "Yên Sơn", "Đào Xá", "Thanh Thuỷ", "Tu Vũ",
+      "Vĩnh Yên", "Vĩnh Phúc", "Phúc Yên", "Xuân Hoà", "Lập Thạch", "Hợp Lý", "Yên Lãng", "Hải Lựu",
+      "Thái Hoà", "Liên Hoà", "Tam Sơn", "Tiên Lữ", "Sông Lô", "Sơn Đông", "Tam Dương", "Tam Dương Bắc",
+      "Hoàng An", "Hội Thịnh", "Tam Đảo", "Đạo Trù", "Đại Đình", "Bình Nguyên", "Bình Tuyền", "Bình Xuyên",
+      "Xuân Lãng", "Yên Lạc", "Tề Lỗ", "Tam Hồng", "Nguyệt Đức", "Liên Châu", "Vĩnh Tường", "Vĩnh An",
+      "Vĩnh Hưng", "Vĩnh Thành", "Thổ Tang", "Vĩnh Phú"
+    ]
+  },
+  {
+    "city": "Hải Phòng",
+    "district": [
+      "Thành Đông", "Hải Dương", "Lê Thanh Nghị", "Tân Hưng", "Việt Hoà", "Chí Linh", "Chu Văn An",
+      "Nguyễn Trãi", "Trần Hưng Đạo", "Trần Nhân Tông", "Lê Đại Hành", "Nam Sách", "Hợp Tiến", "Trần Phú",
+      "Thái Tân", "An Phú", "Ái Quốc", "Kinh Môn", "Bắc An Phụ", "Nam An Phụ", "Nhị Chiểu", "Phạm Sư Mạnh",
+      "Trần Liễu", "Nguyễn Đại Năng", "Phú Thái", "Lai Khê", "An Thành", "Kim Thành", "Thanh Hà", "Hà Bắc",
+      "Nam Đồng", "Hà Nam", "Hà Tây", "Hà Đông", "Cẩm Giang", "Tứ Minh", "Cẩm Giàng", "Tuệ Tĩnh",
+      "Mao Điền", "Kẻ Sặt", "Bình Giang", "Đường An", "Thượng Hồng", "Gia Lộc", "Thạch Khôi", "Yết Kiêu",
+      "Gia Phúc", "Trường Tân", "Tứ Kỳ", "Đại Sơn", "Tân Kỳ", "Chí Minh", "Lạc Phượng", "Nguyên Giáp",
+      "Vĩnh Lại", "Tân An", "Ninh Giang", "Hồng Châu", "Khúc Thừa Dụ", "Thanh Miện", "Nguyễn Lương Bằng",
+      "Bắc Thanh Miện", "Hải Hưng", "Nam Thanh Miện", "Hồng Bàng", "Ngô Quyền", "Gia Viên", "Lê Chân",
+      "An Biên", "Đông Hải", "Hải An", "Kiến An", "Phù Liễn", "Đồ Sơn", "Bạch Đằng", "Lưu Kiếm",
+      "Việt Khê", "Lê Ích Mộc", "Hoà Bình", "Nam Triệu", "Thiên Hương", "Thuỷ Nguyên", "An Dương",
+      "An Phong", "Hồng An", "An Hải", "An Lão", "An Trường", "An Quang", "An Khánh", "An Hưng",
+      "Kiến Thuỵ", "Hưng Đạo", "Dương Kinh", "Nghi Dương", "Kiến Minh", "Kiến Hưng", "Nam Đồ Sơn",
+      "Kiến Hải", "Tiên Lãng", "Quyết Thắng", "Tân Minh", "Tiên Minh", "Chấn Hưng", "Hùng Thắng",
+      "Vĩnh Bảo", "Vĩnh Thịnh", "Vĩnh Thuận", "Vĩnh Hoà", "Vĩnh Hải", "Vĩnh Am", "Nguyễn Bỉnh Khiêm",
+      "Cát Hải", "Bạch Long Vĩ"
+    ]
+  },
+  {
+    "city": "Hưng Yên",
+    "district": [
+      "Phố Hiến", "Tân Hưng", "Hồng Châu", "Sơn Nam", "Lạc Đạo", "Đại Đồng", "Như Quỳnh", "Văn Giang",
+      "Phụng Công", "Nghĩa Trụ", "Mễ Sở", "Nguyễn Văn Linh", "Hoàn Long", "Yên Mỹ", "Việt Yên", "Mỹ Hào",
+      "Thượng Hồng", "Đường Hào", "Ân Thi", "Phạm Ngũ Lão", "Xuân Trúc", "Nguyễn Trãi", "Hồng Quang",
+      "Khoái Châu", "Triệu Việt Vương", "Việt Tiến", "Châu Ninh", "Chí Minh", "Lương Bằng", "Nghĩa Dân",
+      "Đức Hợp", "Hiệp Cường", "Hoàng Hoa Thám", "Tiên Hoa", "Tiên Lữ", "Quang Hưng", "Đoàn Đào",
+      "Tiên Tiến", "Tống Trân", "Trần Hưng Đạo", "Trần Lãm", "Vũ Phúc", "Quỳnh Phụ", "A Sào", "Minh Thọ",
+      "Ngọc Lâm", "Phụ Dực", "Đồng Bằng", "Nguyễn Du", "Quỳnh An", "Tân Tiến", "Hưng Hà", "Ngự Thiên",
+      "Long Hưng", "Diên Hà", "Thần Khê", "Tiên La", "Lê Quý Đôn", "Hồng Minh", "Đông Hưng",
+      "Bắc Đông Hưng", "Bắc Tiên Hưng", "Đông Tiên Hưng", "Bắc Đông Quan", "Tiên Hưng", "Nam Tiên Hưng",
+      "Nam Đông Hưng", "Đông Quan", "Trà Lý", "Thái Thuỵ", "Tây Thuỵ Anh", "Bắc Thuỵ Anh", "Đông Thuỵ Anh",
+      "Thuỵ Anh", "Nam Thuỵ Anh", "Bắc Thái Ninh", "Tây Thái Ninh", "Thái Ninh", "Đông Thái Ninh",
+      "Nam Thái Ninh", "Tiền Hải", "Đông Tiền Hải", "Đồng Châu", "Ái Quốc", "Tây Tiền Hải", "Nam Cường",
+      "Nam Tiền Hải", "Hưng Phú", "Kiến Xương", "Trà Giang", "Bình Nguyên", "Lê Lợi", "Quang Lịch",
+      "Vũ Quý", "Hồng Vũ", "Bình Thanh", "Bình Định", "Vũ Thư", "Vạn Xuân", "Thư Trì", "Thái Bình",
+      "Tân Thuận", "Thư Vũ", "Vũ Tiên"
+    ]
+  },
+  {
+    "city": "Ninh Bình",
+    "district": [
+      "Phủ Lý", "Phù Vân", "Châu Sơn", "Duy Tiên", "Duy Tân", "Duy Hà", "Đồng Văn", "Tiên Sơn",
+      "Hà Nam", "Kim Bảng", "Lê Hồ", "Nguyễn Úy", "Kim Thanh", "Tam Chúc", "Lý Thường Kiệt", "Liêm Tuyền",
+      "Liêm Hà", "Tân Thanh", "Thanh Bình", "Thanh Lâm", "Thanh Liêm", "Bình Mỹ", "Bình Lục", "Bình Giang",
+      "Bình An", "Bình Sơn", "Lý Nhân", "Bắc Lý", "Nam Xang", "Trần Thương", "Vĩnh Trụ", "Nhân Hà",
+      "Nam Lý", "Nam Định", "Thiên Trường", "Đông A", "Thành Nam", "Mỹ Lộc", "Vụ Bản", "Minh Tân",
+      "Hiển Khánh", "Trường Thi", "Liên Minh", "Ý Yên", "Tân Minh", "Phong Doanh", "Vũ Dương", "Vạn Thắng",
+      "Yên Cường", "Yên Đồng", "Nghĩa Hưng", "Rạng Đông", "Đồng Thịnh", "Nghĩa Sơn", "Hồng Phong",
+      "Quỹ Nhất", "Nghĩa Lâm", "Nam Trực", "Vị Khê", "Hồng Quang", "Nam Hồng", "Nam Ninh", "Nam Minh",
+      "Nam Đồng", "Cổ Lễ", "Ninh Giang", "Trực Ninh", "Cát Thành", "Quang Hưng", "Minh Thái", "Ninh Cường",
+      "Xuân Trường", "Xuân Hồng", "Xuân Giang", "Xuân Hưng", "Giao Minh", "Giao Thuỷ", "Giao Hưng",
+      "Giao Hoà", "Giao Bình", "Giao Phúc", "Giao Ninh", "Hải Hậu", "Hải Tiến", "Hải Thịnh", "Hải Anh",
+      "Hải Hưng", "Hải An", "Hải Quang", "Hải Xuân", "Hoa Lư", "Nam Hoa Lư", "Tam Điệp", "Trung Sơn",
+      "Yên Sơn", "Gia Lâm", "Gia Tường", "Cúc Phương", "Phú Sơn", "Nho Quan", "Thanh Sơn", "Quỳnh Lưu",
+      "Phú Long", "Gia Viễn", "Gia Hưng", "Gia Vân", "Gia Trấn", "Đại Hoàng", "Gia Phong", "Tây Hoa Lư",
+      "Yên Khánh", "Khánh Thiện", "Đông Hoa Lư", "Khánh Trung", "Khánh Nhạc", "Khánh Hội", "Phát Diệm",
+      "Bình Minh", "Kim Sơn", "Quang Thiện", "Chất Bình", "Lai Thành", "Định Hoá", "Kim Đông", "Yên Mô",
+      "Yên Thắng", "Yên Từ", "Yên Mạc", "Đồng Thái"
+    ]
+  },
+  {
+    "city": "Thanh Hoá",
+    "district": [
+      "Hàm Rồng", "Hạc Thành", "Bỉm Sơn", "Quang Trung", "Mường Lát", "Tam Chung", "Mường Lý", "Trung Lý",
+      "Quang Chiểu", "Pù Nhi", "Nhi Sơn", "Mường Chanh", "Hồi Xuân", "Trung Thành", "Trung Sơn", "Phú Lệ",
+      "Phú Xuân", "Hiền Kiệt", "Nam Xuân", "Thiên Phủ", "Bá Thước", "Điền Quang", "Điền Lư", "Quý Lương",
+      "Pù Luông", "Cổ Lũng", "Văn Nho", "Thiết Ống", "Trung Hạ", "Tam Thanh", "Sơn Thuỷ", "Na Mèo",
+      "Quan Sơn", "Tam Lư", "Sơn Điện", "Mường Mìn", "Yên Khương", "Yên Thắng", "Giao An", "Văn Phú",
+      "Linh Sơn", "Đồng Lương", "Ngọc Lặc", "Thạch Lập", "Ngọc Liên", "Nguyệt Ấn", "Kiên Thọ", "Minh Sơn",
+      "Cẩm Thuỷ", "Cẩm Thạch", "Cẩm Tú", "Cẩm Vân", "Cẩm Tân", "Kim Tân", "Vân Du", "Thạch Quảng",
+      "Thạch Bình", "Thành Vinh", "Ngọc Trạo", "Hà Trung", "Hà Long", "Hoạt Giang", "Lĩnh Toại", "Tống Sơn",
+      "Vĩnh Lộc", "Tây Đô", "Biện Thượng", "Yên Phú", "Quý Lộc", "Yên Trường", "Yên Ninh", "Định Hoà",
+      "Định Tân", "Yên Định", "Thọ Xuân", "Thọ Long", "Xuân Hoà", "Lam Sơn", "Sao Vàng", "Thọ Lập",
+      "Xuân Tín", "Xuân Lập", "Bát Mọt", "Yên Nhân", "Vạn Xuân", "Lương Sơn", "Luận Thành", "Thắng Lộc",
+      "Thường Xuân", "Xuân Chinh", "Tân Thành", "Triệu Sơn", "Thọ Bình", "Hợp Tiến", "Tân Ninh", "Đồng Tiến",
+      "Thọ Ngọc", "Thọ Phú", "An Nông", "Thiệu Hoá", "Thiệu Tiến", "Thiệu Quang", "Thiệu Toán", "Thiệu Trung",
+      "Đông Tiến", "Hoằng Hoá", "Hoằng Giang", "Hoằng Phú", "Hoằng Sơn", "Nguyệt Viên", "Hoằng Lộc",
+      "Hoằng Châu", "Hoằng Tiến", "Hoằng Thanh", "Hậu Lộc", "Triệu Lộc", "Đông Thành", "Hoa Lộc", "Vạn Lộc",
+      "Nga Sơn", "Tân Tiến", "Nga Thắng", "Hồ Vương", "Nga An", "Ba Đình", "Như Xuân", "Xuân Bình",
+      "Hoá Quỳ", "Thanh Phong", "Thanh Quân", "Thượng Ninh", "Như Thanh", "Xuân Du", "Mậu Lâm", "Xuân Thái",
+      "Yên Thọ", "Thanh Kỳ", "Nông Cống", "Trung Chính", "Thắng Lợi", "Thăng Bình", "Trường Văn",
+      "Tượng Lĩnh", "Công Chính", "Đông Sơn", "Đông Quang", "Lưu Vệ", "Quảng Yên", "Quảng Chính",
+      "Quảng Ngọc", "Nam Sầm Sơn", "Quảng Phú", "Sầm Sơn", "Quảng Ninh", "Quảng Bình", "Tiên Trang",
+      "Tĩnh Gia", "Ngọc Sơn", "Các Sơn", "Tân Dân", "Hải Lĩnh", "Đào Duy Từ", "Trúc Lâm", "Trường Lâm",
+      "Hải Bình", "Nghi Sơn"
+    ]
+  },
+  {
+    "city": "Nghệ An",
+    "district": [
+      "Thành Vinh", "Trường Vinh", "Vinh Phú", "Vinh Lộc", "Cửa Lò", "Quế Phong", "Thông Thụ", "Tiền Phong",
+      "Tri Lễ", "Mường Quàng", "Quỳ Châu", "Châu Tiến", "Hùng Chân", "Châu Bình", "Mường Xén", "Mỹ Lý",
+      "Bắc Lý", "Keng Đu", "Huồi Tụ", "Mường Lống", "Na Loi", "Nậm Cắn", "Hữu Kiệm", "Chiêu Lưu",
+      "Mường Típ", "Na Ngoi", "Tương Dương", "Nhôn Mai", "Hữu Khuông", "Nga My", "Lượng Minh", "Yên Hoà",
+      "Yên Na", "Tam Quang", "Tam Thái", "Thái Hoà", "Nghĩa Đàn", "Nghĩa Lâm", "Nghĩa Thọ", "Nghĩa Hưng",
+      "Nghĩa Mai", "Tây Hiếu", "Đông Hiếu", "Nghĩa Lộc", "Nghĩa Khánh", "Quỳ Hợp", "Châu Hồng", "Châu Lộc",
+      "Tam Hợp", "Minh Hợp", "Mường Ham", "Mường Chọng", "Hoàng Mai", "Quỳnh Mai", "Tân Mai", "Quỳnh Văn",
+      "Quỳnh Tam", "Quỳnh Sơn", "Quỳnh Anh", "Quỳnh Lưu", "Quỳnh Phú", "Quỳnh Thắng", "Bình Chuẩn",
+      "Mậu Thạch", "Cam Phục", "Châu Khê", "Con Cuông", "Môn Sơn", "Tân Kỳ", "Tân Phú", "Giai Xuân",
+      "Nghĩa Đồng", "Tiên Đồng", "Tân An", "Nghĩa Hành", "Anh Sơn", "Thành Bình Thọ", "Nhân Hoà",
+      "Vĩnh Tường", "Anh Sơn Đông", "Yên Xuân", "Hùng Châu", "Đức Châu", "Hải Châu", "Quảng Châu",
+      "Diễn Châu", "Minh Châu", "An Châu", "Tân Châu", "Yên Thành", "Bình Minh", "Quang Đồng", "Giai Lạc",
+      "Đông Thành", "Vân Du", "Quan Thành", "Hợp Minh", "Vân Tụ", "Bạch Ngọc", "Lương Sơn", "Đô Lương",
+      "Văn Hiến", "Thuần Trung", "Bạch Hà", "Đại Đồng", "Hạnh Lâm", "Cát Ngạn", "Tam Đồng", "Sơn Lâm",
+      "Hoa Quân", "Xuân Lâm", "Kim Bảng", "Bích Hào", "Nghi Lộc", "Hải Lộc", "Thần Lĩnh", "Văn Kiều",
+      "Phúc Lộc", "Trung Lộc", "Đông Lộc", "Vinh Hưng", "Nam Đàn", "Đại Huệ", "Vạn An", "Kim Liên",
+      "Thiên Nhẫn", "Hưng Nguyên", "Yên Trung", "Hưng Nguyên Nam", "Lam Thành"
+    ]
+  },
+  {
+    "city": "Hà Tĩnh",
+    "district": [
+      "Thành Sen", "Trần Phú", "Bắc Hồng Lĩnh", "Nam Hồng Lĩnh", "Hương Sơn", "Sơn Hồng", "Sơn Tiến",
+      "Sơn Tây", "Sơn Giang", "Sơn Kim 1", "Sơn Kim 2", "Tứ Mỹ", "Kim Hoa", "Đức Thọ", "Đức Minh",
+      "Đức Quang", "Đức Thịnh", "Đức Đồng", "Vũ Quang", "Mai Hoa", "Thượng Đức", "Nghi Xuân", "Đan Hải",
+      "Tiên Điền", "Cổ Đạm", "Can Lộc", "Hồng Lộc", "Tùng Lộc", "Trường Lưu", "Gia Hanh", "Xuân Lộc",
+      "Đồng Lộc", "Hương Khê", "Hà Linh", "Hương Bình", "Hương Phố", "Hương Xuân", "Phúc Trạch", "Hương Đô",
+      "Thạch Hà", "Lộc Hà", "Mai Phụ", "Đông Kinh", "Việt Xuyên", "Thạch Khê", "Đồng Tiến", "Thạch Lạc",
+      "Toàn Lưu", "Hà Huy Tập", "Thạch Xuân", "Cẩm Xuyên", "Thiên Cầm", "Yên Hoà", "Cẩm Bình", "Cẩm Hưng",
+      "Cẩm Duệ", "Cẩm Trung", "Cẩm Lạc", "Sông Trí", "Kỳ Xuân", "Kỳ Anh", "Hải Ninh", "Kỳ Văn", "Kỳ Khang",
+      "Kỳ Hoa", "Vũng Áng", "Hoành Sơn", "Kỳ Lạc", "Kỳ Thượng"
+    ]
+  },
+  {
+    "city": "Quảng Trị",
+    "district": [
+      "Đồng Thuận", "Đồng Sơn", "Đồng Hới", "Minh Hoá", "Dân Hoá", "Tân Thành", "Kim Điền", "Kim Phú",
+      "Đồng Lê", "Tuyên Sơn", "Tuyên Lâm", "Tuyên Phú", "Tuyên Bình", "Tuyên Hoá", "Ba Đồn", "Phú Trạch",
+      "Trung Thuần", "Hoà Trạch", "Tân Gianh", "Quảng Trạch", "Bắc Gianh", "Nam Ba Đồn", "Nam Gianh",
+      "Hoàn Lão", "Bắc Trạch", "Phong Nha", "Bố Trạch", "Thượng Trạch", "Đông Trạch", "Nam Trạch",
+      "Trường Sơn", "Quảng Ninh", "Ninh Châu", "Trường Ninh", "Lệ Ninh", "Lệ Thuỷ", "Cam Hồng", "Sen Ngư",
+      "Tân Mỹ", "Trường Phú", "Kim Ngân", "Đông Hà", "Nam Đông Hà", "Quảng Trị", "Vĩnh Linh", "Bến Quan",
+      "Vĩnh Hoàng", "Vĩnh Thuỷ", "Cửa Tùng", "Khe Sanh", "Lao Bảo", "Hướng Lập", "Hướng Phùng", "Tân Lập",
+      "A Dơi", "Lìa", "Gio Linh", "Cửa Việt", "Bến Hải", "Cồn Tiên", "Hướng Hiệp", "Đakrông", "Ba Lòng",
+      "Tà Rụt", "La Lay", "Cam Lộ", "Hiếu Giang", "Triệu Phong", "Nam Cửa Việt", "Triệu Bình", "Triệu Cơ",
+      "Ái Tử", "Diên Sanh", "Vĩnh Định", "Hải Lăng", "Nam Hải Lăng", "Mỹ Thuỷ", "Cồn Cỏ"
+    ]
+  },
+  {
+    "city": "Huế",
+    "district": [
+      "Phú Xuân", "Kim Long", "Vỹ Dạ", "Thuận Hoá", "Hương An", "Thuỷ Xuân", "An Cựu", "Phong Điền",
+      "Phong Phú", "Phong Dinh", "Phong Thái", "Quảng Điền", "Phong Quảng", "Đan Điền", "Thuận An",
+      "Dương Nỗ", "Phú Hồ", "Mỹ Thượng", "Phú Vang", "Phú Vinh", "Phú Bài", "Thanh Thuỷ", "Hương Thuỷ",
+      "Hương Trà", "Hoá Châu", "Kim Trà", "Bình Điền", "A Lưới 2", "A Lưới 5", "A Lưới 1", "A Lưới 3",
+      "A Lưới 4", "Phú Lộc", "Vinh Lộc", "Hưng Lộc", "Chân Mây - Lăng Cô", "Lộc An", "Khe Tre", "Nam Đông", "Long Quảng"
+    ]
+  },
+  {
+    "city": "Đà Nẵng",
+    "district": [
+      "Hải Vân", "Liên Chiểu", "Hoà Khánh", "Thanh Khê", "Hải Châu", "Hoà Cường", "Cẩm Lệ", "Sơn Trà",
+      "An Hải", "Ngũ Hành Sơn", "An Khê", "Bà Nà", "Hoà Xuân", "Hoà Vang", "Hoà Tiến", "Hoàng Sa",
+      "Bàn Thạch", "Tam Kỳ", "Hương Trà", "Quảng Phú", "Chiên Đàn", "Tây Hồ", "Phú Ninh", "Hội An Tây",
+      "Hội An", "Hội An Đông", "Tân Hiệp", "Hùng Sơn", "Tây Giang", "Avương", "Đông Giang", "Sông Kôn",
+      "Sông Vàng", "Bến Hiên", "Đại Lộc", "Thượng Đức", "Hà Nha", "Vu Gia", "Phú Thuận", "Điện Bàn",
+      "Điện Bàn Bắc", "Điện Bàn Tây", "An Thắng", "Điện Bàn Đông", "Gò Nổi", "Nam Phước", "Thu Bồn",
+      "Duy Xuyên", "Duy Nghĩa", "Quế Sơn", "Xuân Phú", "Nông Sơn", "Quế Sơn Trung", "Quế Phước", "Thạnh Mỹ",
+      "La Êê", "La Dêê", "Nam Giang", "Bến Giằng", "Đắc Pring", "Khâm Đức", "Phước Hiệp", "Phước Năng",
+      "Phước Chánh", "Phước Thành", "Việt An", "Phước Trà", "Hiệp Đức", "Thăng Bình", "Thăng An",
+      "Đồng Dương", "Thăng Phú", "Thăng Trường", "Thăng Điền", "Tiên Phước", "Sơn Cẩm Hà", "Lãnh Ngọc",
+      "Thạnh Bình", "Trà My", "Trà Liên", "Trà Đốc", "Trà Tân", "Trà Giáp", "Trà Leng", "Trà Tập",
+      "Nam Trà My", "Trà Linh", "Trà Vân", "Núi Thành", "Tam Xuân", "Đức Phú", "Tam Anh", "Tam Hải", "Tam Mỹ"
+    ]
+  },
+  {
+    "city": "Quảng Ngãi",
+    "district": [
+      "Cẩm Thành", "Nghĩa Lộ", "An Phú", "Bình Sơn", "Vạn Tường", "Bình Minh", "Bình Chương", "Đông Sơn",
+      "Trà Bồng", "Thanh Bồng", "Đông Trà Bồng", "Cà Đam", "Tây Trà", "Tây Trà Bồng", "Trương Quang Trọng",
+      "Thọ Phong", "Trường Giang", "Ba Gia", "Tịnh Khê", "Sơn Tịnh", "Tư Nghĩa", "Vệ Giang", "Trà Giang",
+      "Nghĩa Giang", "Sơn Hà", "Sơn Hạ", "Sơn Linh", "Sơn Thuỷ", "Sơn Kỳ", "Sơn Tây Thượng", "Sơn Tây",
+      "Sơn Tây Hạ", "Sơn Mai", "Minh Long", "Nghĩa Hành", "Phước Giang", "Đình Cương", "Thiện Tín",
+      "Mộ Đức", "Long Phụng", "Mỏ Cày", "Lân Phong", "Đức Phổ", "Trà Câu", "Nguyễn Nghiêm", "Khánh Cường",
+      "Sa Huỳnh", "Ba Tơ", "Ba Vinh", "Ba Động", "Ba Dinh", "Đặng Thuỳ Trâm", "Ba Tô", "Ba Vì", "Ba Xa",
+      "Lý Sơn", "Đăk Cấm", "Kon Tum", "Đăk Bla", "Ngọk Bay", "Ia Chim", "Đăk Rơ Wa", "Đăk Pék", "Đăk Plô",
+      "Xốp", "Ngọc Linh", "Đăk Long", "Đăk Môn", "Bờ Y", "Dục Nông", "Sa Loong", "Đăk Tô", "Đăk Sao",
+      "Đăk Tờ Kan", "Tu Mơ Rông", "Ngọk Tụ", "Kon Đào", "Măng Ri", "Măng Bút", "Măng Đen", "Kon Plông",
+      "Đăk Rve", "Đăk Kôi", "Kon Braih", "Đăk Hà", "Đăk Pxi", "Đăk Ui", "Đăk Mar", "Ngọk Réo",
+      "Sa Thầy", "Rờ Kơi", "Sa Bình", "Ia Đal", "Mô Rai", "Ia Tơi", "Ya Ly"
+    ]
+  },
+  {
+    "city": "Gia Lai",
+    "district": [
+      "Quy Nhơn Bắc", "Quy Nhơn", "Quy Nhơn Tây", "Quy Nhơn Nam", "Quy Nhơn Đông", "Nhơn Châu", "An Lão",
+      "An Vinh", "An Toàn", "An Hoà", "Tam Quan", "Bồng Sơn", "Hoài Nhơn Bắc", "Hoài Nhơn Tây",
+      "Hoài Nhơn", "Hoài Nhơn Đông", "Hoài Nhơn Nam", "Hoài Ân", "Ân Hảo", "Vạn Đức", "Ân Tường",
+      "Kim Sơn", "Phù Mỹ", "Bình Dương", "Phù Mỹ Bắc", "Phù Mỹ Đông", "Phù Mỹ Tây", "An Lương",
+      "Phù Mỹ Nam", "Vĩnh Thạnh", "Vĩnh Sơn", "Vĩnh Thịnh", "Vĩnh Quang", "Tây Sơn", "Bình Hiệp",
+      "Bình Khê", "Bình An", "Bình Phú", "Phù Cát", "Đề Gi", "Hội Sơn", "Hoà Hội", "Cát Tiến", "Xuân An",
+      "Ngô Mây", "Bình Định", "An Nhơn", "An Nhơn Bắc", "An Nhơn Đông", "An Nhơn Tây", "An Nhơn Nam",
+      "Tuy Phước", "Tuy Phước Bắc", "Tuy Phước Đông", "Tuy Phước Tây", "Vân Canh", "Canh Liên", "Canh Vinh",
+      "Diên Hồng", "Pleiku", "Thống Nhất", "Hội Phú", "Biển Hồ", "An Phú", "Gào", "An Bình", "An Khê",
+      "Cửu An", "Kbang", "Đak Rong", "Sơn Lang", "Krong", "Tơ Tung", "Kông Bơ La", "Đak Đoa", "Đak Sơmei",
+      "Kon Gang", "Ia Băng", "KDang", "Chư Păh", "Ia Khươl", "Ia Ly", "Ia Phí", "Ia Grai", "Ia Hrung",
+      "Ia Krái", "Ia O", "Ia Chia", "Mang Yang", "Ayun", "Hra", "Lơ Pang", "Kon Chiêng", "Kông Chro",
+      "Chư Krey", "Ya Ma", "SRó", "Đăk Song", "Chơ Long", "Đức Cơ", "Ia Krêl", "Ia Dơk", "Ia Dom",
+      "Ia Pnôn", "Ia Nan", "Chư Prông", "Bàu Cạn", "Ia Tôr", "Ia Boòng", "Ia Púch", "Ia Pia", "Ia Lâu",
+      "Ia Mơ", "Chư Sê", "Chư Pưh", "Bờ Ngoong", "Al Bá", "Ia Hrú", "Ia Ko", "Ia Le", "Đak Pơ", "Ya Hội",
+      "Pờ Tó", "Ia Pa", "Ia Tul", "Phú Thiện", "Ayun Pa", "Chư A Thai", "Ia Hiao", "Ia Rbol", "Ia Sao",
+      "Phú Túc", "Ia Dreh", "Uar", "Ia Rsai"
+    ]
+  },
+  {
+    "city": "Khánh Hoà",
+    "district": [
+      "Bắc Nha Trang", "Nha Trang", "Tây Nha Trang", "Nam Nha Trang", "Bắc Cam Ranh", "Cam Ranh",
+      "Ba Ngòi", "Cam Linh", "Cam Hiệp", "Cam Lâm", "Cam An", "Nam Cam Ranh", "Vạn Ninh", "Tu Bông",
+      "Đại Lãnh", "Vạn Thắng", "Vạn Hưng", "Ninh Hoà", "Bắc Ninh Hoà", "Tây Ninh Hoà", "Hoà Trí",
+      "Đông Ninh Hoà", "Tân Định", "Hoà Thắng", "Nam Ninh Hoà", "Khánh Vĩnh", "Trung Khánh Vĩnh",
+      "Bắc Khánh Vĩnh", "Tây Khánh Vĩnh", "Nam Khánh Vĩnh", "Diên Khánh", "Diên Điền", "Diên Lâm",
+      "Diên Thọ", "Diên Lạc", "Suối Hiệp", "Suối Dầu", "Khánh Sơn", "Tây Khánh Sơn", "Đông Khánh Sơn",
+      "Trường Sa", "Đô Vinh", "Bảo An", "Phan Rang", "Đông Hải", "Bác Ái Tây", "Bác Ái", "Bác Ái Đông",
+      "Ninh Sơn", "Lâm Sơn", "Mỹ Sơn", "Anh Dũng", "Ninh Chử", "Công Hải", "Vĩnh Hải", "Thuận Bắc",
+      "Ninh Hải", "Xuân Hải", "Ninh Phước", "Phước Hậu", "Phước Dinh", "Phước Hữu", "Thuận Nam",
+      "Phước Hà", "Cà Ná"
+    ]
+  },
+  {
+    "city": "Đắk Lắk",
+    "district": [
+      "Tuy Hoà", "Bình Kiến", "Sông Cầu", "Xuân Lộc", "Xuân Cảnh", "Xuân Thọ", "Xuân Đài", "Đồng Xuân",
+      "Xuân Lãnh", "Phú Mỡ", "Xuân Phước", "Tuy An Bắc", "Tuy An Đông", "Tuy An Tây", "Ô Loan",
+      "Tuy An Nam", "Sơn Hoà", "Tây Sơn", "Vân Hoà", "Suối Trai", "Sông Hinh", "Đức Bình", "Ea Bá",
+      "Ea Ly", "Phú Yên", "Sơn Thành", "Tây Hoà", "Đông Hoà", "Hoà Hiệp", "Hoà Thịnh", "Hoà Mỹ",
+      "Hoà Xuân", "Phú Hoà 2", "Phú Hoà 1", "Tân Lập", "Buôn Ma Thuột", "Thành Nhất", "Tân An", "Ea Kao",
+      "Hoà Phú", "Ea Drăng", "Ea H'Leo", "Ea Hiao", "Ea Wy", "Ea Khăl", "Ea Súp", "Ia Lốp", "Ea Rốk",
+      "Ia Rvê", "Ea Bung", "Buôn Đôn", "Ea Wer", "Ea Nuôl", "Quảng Phú", "Ea Kiết", "Ea Tul", "Cư M'gar",
+      "Ea M'Droh", "Cuôr Đăng", "Buôn Hồ", "Krông Búk", "Cư Pơng", "Pơng Drang", "Ea Drông", "Cư Bao",
+      "Krông Năng", "Dliê Ya", "Tam Giang", "Phú Xuân", "Ea Kar", "Ea Knốp", "Ea Păl", "Ea Ô", "Cư Yang",
+      "M'Drắk", "Cư Prao", "Ea Riêng", "Cư M'ta", "Krông Á", "Ea Trang", "Krông Bông", "Dang Kang",
+      "Hoà Sơn", "Cư Pui", "Yang Mao", "Krông Pắc", "Ea Kly", "Ea Phê", "Ea Knuếc", "Tân Tiến", "Vụ Bổn",
+      "Krông Ana", "Ea Ning", "Ea Ktur", "Ea Na", "Dray Bhăng", "Dur Kmăl", "Liên Sơn Lắk", "Đắk Liêng",
+      "Đắk Phơi", "Krông Nô", "Nam Ka"
+    ]
+  },
+  {
+    "city": "Lâm Đồng",
+    "district": [
+      "Mũi Né", "Phú Thuỷ", "Hàm Thắng", "Phan Thiết", "Tiến Thành", "Bình Thuận", "Tuyên Quang",
+      "Liên Hương", "Phan Rí Cửa", "Tuy Phong", "Vĩnh Hảo", "Bắc Bình", "Phan Sơn", "Hải Ninh",
+      "Sông Luỹ", "Lương Sơn", "Hồng Thái", "Hoà Thắng", "Hàm Thuận", "La Dạ", "Đông Giang", "Hồng Sơn",
+      "Hàm Thuận Bắc", "Hàm Liêm", "Hàm Thuận Nam", "Hàm Thạnh", "Hàm Kiệm", "Tân Lập", "Tân Thành",
+      "Tánh Linh", "Bắc Ruộng", "Nghị Đức", "Đồng Kho", "Suối Kiết", "Đức Linh", "Hoài Đức", "Nam Thành",
+      "Trà Tân", "Tân Minh", "Phước Hội", "La Gi", "Hàm Tân", "Tân Hải", "Sơn Mỹ", "Phú Quý",
+      "Bắc Gia Nghĩa", "Nam Gia Nghĩa", "Quảng Sơn", "Đông Gia Nghĩa", "Quảng Hoà", "Quảng Khê", "Tà Đùng",
+      "Cư Jút", "Đắk Wil", "Nam Dong", "Đức Lập", "Đắk Mil", "Đắk Sắk", "Thuận An", "Krông Nô", "Nam Đà",
+      "Nâm Nung", "Quảng Phú", "Đức An", "Đắk Song", "Thuận Hạnh", "Trường Xuân", "Kiến Đức", "Quảng Trực",
+      "Tuy Đức", "Quảng Tân", "Nhân Cơ", "Quảng Tín", "Lâm Viên - Đà Lạt", "Xuân Hương - Đà Lạt",
+      "Cam Ly - Đà Lạt", "Xuân Trường - Đà Lạt", "2 Bảo Lộc", "1 Bảo Lộc", "B'Lao", "3 Bảo Lộc",
+      "Lang Biang - Đà Lạt", "Lạc Dương", "Đam Rông 4", "Nam Ban Lâm Hà", "Đinh Văn Lâm Hà", "Đam Rông 3",
+      "Đam Rông 2", "Nam Hà Lâm Hà", "Đam Rông 1", "Phú Sơn Lâm Hà", "Phúc Thọ Lâm Hà", "Tân Hà Lâm Hà",
+      "Đơn Dương", "D'Ran", "Ka Đô", "Quảng Lập", "Đức Trọng", "Hiệp Thạnh", "Tân Hội", "Ninh Gia",
+      "Tà Năng", "Tà Hine", "Di Linh", "Đinh Trang Thượng", "Gia Hiệp", "Bảo Thuận", "Hoà Ninh",
+      "Hoà Bắc", "Sơn Điền", "Bảo Lâm 1", "Bảo Lâm 5", "Bảo Lâm 4", "Bảo Lâm 2", "Bảo Lâm 3", "Đạ Huoai",
+      "Đạ Huoai 2", "Đạ Huoai 3", "Đạ Tẻh", "Đạ Tẻh 3", "Đạ Tẻh 2", "Cát Tiên", "Cát Tiên 3", "Cát Tiên 2"
+    ]
+  },
+  {
+    "city": "Đồng Nai",
+    "district": [
+      "Bình Phước", "Đồng Xoài", "Phước Long", "Phước Bình", "Bù Gia Mập", "Đăk Ơ", "Đa Kia", "Bình Tân",
+      "Phú Riềng", "Long Hà", "Phú Trung", "Phú Nghĩa", "Lộc Ninh", "Lộc Tấn", "Lộc Thạnh", "Lộc Quang",
+      "Lộc Thành", "Lộc Hưng", "Thiện Hưng", "Hưng Phước", "Tân Tiến", "Bình Long", "An Lộc", "Tân Hưng",
+      "Minh Đức", "Tân Quan", "Tân Khai", "Đồng Phú", "Tân Lợi", "Thuận Lợi", "Đồng Tâm", "Bù Đăng",
+      "Đak Nhau", "Thọ Sơn", "Bom Bo", "Nghĩa Trung", "Phước Sơn", "Chơn Thành", "Minh Hưng", "Nha Bích",
+      "Trảng Dài", "Hố Nai", "Tam Hiệp", "Long Bình", "Trấn Biên", "Biên Hoà", "Long Khánh", "Bình Lộc",
+      "Bảo Vinh", "Xuân Lập", "Hàng Gòn", "Tân Phú", "Đak Lua", "Nam Cát Tiên", "Tà Lài", "Phú Lâm",
+      "Trị An", "Phú Lý", "Tân An", "Tân Triều", "Định Quán", "Thanh Sơn", "Phú Vinh", "Phú Hoà", "La Ngà",
+      "Trảng Bom", "Bàu Hàm", "Bình Minh", "Hưng Thịnh", "An Viễn", "Thống Nhất", "Gia Kiệm", "Dầu Giây",
+      "Xuân Quế", "Cẩm Mỹ", "Xuân Đường", "Xuân Đông", "Sông Ray", "Long Thành", "Tam Phước", "Phước Tân",
+      "Long Hưng", "An Phước", "Bình An", "Long Phước", "Phước Thái", "Xuân Lộc", "Xuân Bắc", "Xuân Thành",
+      "Xuân Hoà", "Xuân Phú", "Xuân Định", "Nhơn Trạch", "Đại Phước", "Phước An"
+    ]
+  },
+  {
+    "city": "Hồ Chí Minh",
+    "district": [
+      "Thủ Dầu Một", "Phú Lợi", "Bình Dương", "Phú An", "Chánh Hiệp", "Dầu Tiếng", "Minh Thạnh", "Long Hoà",
+      "Thanh An", "Bến Cát", "Trừ Văn Thố", "Bàu Bàng", "Chánh Phú Hoà", "Long Nguyên", "Tây Nam", "Thới Hoà",
+      "Hoà Lợi", "Phú Giáo", "Phước Thành", "An Long", "Phước Hoà", "Tân Uyên", "Tân Khánh", "Bắc Tân Uyên",
+      "Thường Tân", "Vĩnh Tân", "Bình Cơ", "Tân Hiệp", "Dĩ An", "Tân Đông Hiệp", "Đông Hoà", "Lái Thiêu",
+      "Thuận Giao", "An Phú", "Thuận An", "Bình Hoà", "Vũng Tàu", "Tam Thắng", "Rạch Dừa", "Phước Thắng",
+      "Long Sơn", "Bà Rịa", "Long Hương", "Tam Long", "Ngãi Giao", "Xuân Sơn", "Bình Giã", "Châu Đức",
+      "Kim Long", "Nghĩa Thành", "Hồ Tràm", "Xuyên Mộc", "Bàu Lâm", "Hoà Hội", "Hoà Hiệp", "Bình Châu",
+      "Long Điền", "Long Hải", "Đất Đỏ", "Phước Hải", "Phú Mỹ", "Tân Hải", "Tân Phước", "Tân Thành",
+      "Châu Pha", "Côn Đảo", "Tân Định", "Sài Gòn", "Bến Thành", "Cầu Ông Lãnh", "An Phú Đông", "Thới An",
+      "Tân Thới Hiệp", "Trung Mỹ Tây", "Đông Hưng Thuận", "Linh Xuân", "Tam Bình", "Hiệp Bình", "Thủ Đức",
+      "Long Bình", "Tăng Nhơn Phú", "Phước Long", "Long Phước", "Long Trường", "An Nhơn", "An Hội Đông",
+      "An Hội Tây", "Gò Vấp", "Hạnh Thông", "Thông Tây Hội", "Bình Lợi Trung", "Bình Quới", "Bình Thạnh",
+      "Gia Định", "Thạnh Mỹ Tây", "Tân Sơn Nhất", "Tân Sơn Hoà", "Bảy Hiền", "Tân Hoà", "Tân Bình",
+      "Tân Sơn", "Tây Thạnh", "Tân Sơn Nhì", "Phú Thọ Hoà", "Phú Thạnh", "Tân Phú", "Đức Nhuận", "Cầu Kiệu",
+      "Phú Nhuận", "An Khánh", "Bình Trưng", "Cát Lái", "Xuân Hoà", "Nhiêu Lộc", "Bàn Cờ", "Hoà Hưng",
+      "Diên Hồng", "Vườn Lài", "Hoà Bình", "Phú Thọ", "Bình Thới", "Minh Phụng", "Xóm Chiếu", "Khánh Hội",
+      "Vĩnh Hội", "Chợ Quán", "An Đông", "Chợ Lớn", "Phú Lâm", "Bình Phú", "Bình Tây", "Bình Tiên",
+      "Chánh Hưng", "Bình Đông", "Phú Định", "Bình Hưng Hoà", "Bình Tân", "Bình Trị Đông", "Tân Tạo",
+      "An Lạc", "Tân Hưng", "Tân Thuận", "Phú Thuận", "Tân Mỹ", "Tân An Hội", "An Nhơn Tây", "Nhuận Đức",
+      "Thái Mỹ", "Phú Hoà Đông", "Bình Mỹ", "Củ Chi", "Hóc Môn", "Đông Thạnh", "Xuân Thới Sơn", "Bà Điểm",
+      "Tân Nhựt", "Vĩnh Lộc", "Tân Vĩnh Lộc", "Bình Lợi", "Bình Hưng", "Hưng Long", "Bình Chánh",
+      "Nhà Bè", "Hiệp Phước", "Cần Giờ", "Bình Khánh", "An Thới Đông", "Thạnh An"
+    ]
+  },
+  {
+    "city": "Tây Ninh",
+    "district": [
+      "Tân Ninh", "Bình Minh", "Tân Biên", "Tân Lập", "Thạnh Bình", "Trà Vong", "Tân Châu", "Tân Đông",
+      "Tân Hội", "Tân Hoà", "Tân Thành", "Tân Phú", "Dương Minh Châu", "Ninh Thạnh", "Cầu Khởi", "Lộc Ninh",
+      "Châu Thành", "Hảo Đước", "Phước Vinh", "Hoà Hội", "Ninh Điền", "Long Hoa", "Thanh Điền", "Hoà Thành",
+      "Gò Dầu", "Thạnh Đức", "Phước Thạnh", "Truông Mít", "Gia Lộc", "Bến Cầu", "Long Chữ", "Long Thuận",
+      "Trảng Bàng", "Hưng Thuận", "Phước Chỉ", "An Tịnh", "Long An", "Tân An", "Khánh Hậu", "Tân Hưng",
+      "Hưng Điền", "Vĩnh Thạnh", "Vĩnh Châu", "Vĩnh Hưng", "Khánh Hưng", "Tuyên Bình", "Kiến Tường",
+      "Bình Hiệp", "Bình Hoà", "Tuyên Thạnh", "Mộc Hoá", "Tân Thạnh", "Nhơn Hoà Lập", "Hậu Thạnh",
+      "Nhơn Ninh", "Thạnh Hoá", "Bình Thành", "Thạnh Phước", "Tân Tây", "Đông Thành", "Mỹ Quý", "Đức Huệ",
+      "Hậu Nghĩa", "Đức Hoà", "An Ninh", "Hiệp Hoà", "Đức Lập", "Mỹ Hạnh", "Hoà Khánh", "Bến Lức",
+      "Thạnh Lợi", "Lương Hoà", "Bình Đức", "Mỹ Yên", "Thủ Thừa", "Mỹ Thạnh", "Mỹ An", "Tân Long",
+      "Tân Trụ", "Nhựt Tảo", "Vàm Cỏ", "Cần Đước", "Rạch Kiến", "Long Cang", "Mỹ Lệ", "Tân Lân",
+      "Long Hựu", "Cần Giuộc", "Phước Lý", "Mỹ Lộc", "Phước Vĩnh Tây", "Tân Tập", "Tầm Vu", "Vĩnh Công",
+      "Thuận Mỹ", "An Lục Long"
+    ]
+  },
+  {
+    "city": "Đồng Tháp",
+    "district": [
+      "Đạo Thạnh", "Mỹ Tho", "Thới Sơn", "Mỹ Phong", "Trung An", "Long Thuận", "Gò Công", "Bình Xuân",
+      "Tân Phước 1", "Tân Phước 2", "Hưng Thạnh", "Tân Phước 3", "Cái Bè", "Hậu Mỹ", "Mỹ Thiện", "Hội Cư",
+      "Mỹ Đức Tây", "Mỹ Lợi", "Thanh Hưng", "An Hữu", "Mỹ Phước Tây", "Thanh Hoà", "Cai Lậy", "Thạnh Phú",
+      "Mỹ Thành", "Tân Phú", "Bình Phú", "Nhị Quý", "Hiệp Đức", "Long Tiên", "Ngũ Hiệp", "Châu Thành",
+      "Tân Hương", "Long Hưng", "Long Định", "Bình Trưng", "Vĩnh Kim", "Kim Sơn", "Chợ Gạo", "Mỹ Tịnh An",
+      "Lương Hoà Lạc", "Tân Thuận Bình", "An Thạnh Thuỷ", "Bình Ninh", "Vĩnh Bình", "Đồng Sơn", "Phú Thành",
+      "Vĩnh Hựu", "Long Bình", "Tân Thới", "Tân Phú Đông", "Tân Hoà", "Gia Thuận", "Tân Đông", "Sơn Qui",
+      "Tân Điền", "Gò Công Đông", "Cao Lãnh", "Mỹ Ngãi", "Mỹ Trà", "Sa Đéc", "Tân Hồng", "Tân Hộ Cơ",
+      "Tân Thành", "An Phước", "An Bình", "Hồng Ngự", "Thường Phước", "Thường Lạc", "Long Khánh",
+      "Long Phú Thuận", "Tràm Chim", "Tam Nông", "An Hoà", "Phú Cường", "An Long", "Phú Thọ", "Tháp Mười",
+      "Phương Thịnh", "Trường Xuân", "Mỹ Quí", "Đốc Binh Kiều", "Thanh Mỹ", "Mỹ Thọ", "Ba Sao", "Phong Mỹ",
+      "Mỹ Hiệp", "Bình Hàng Trung", "Thanh Bình", "Tân Long", "Tân Thạnh", "Bình Thành", "Lấp Vò",
+      "Mỹ An Hưng", "Tân Khánh Trung", "Hoà Long", "Tân Dương", "Lai Vung", "Phong Hoà", "Phú Hựu",
+      "Tân Nhuận Đông", "Tân Phú Trung"
+    ]
+  },
+  {
+    "city": "Vĩnh Long",
+    "district": [
+      "Phú Khương", "An Hội", "Sơn Đông", "Bến Tre", "Giao Long", "Phú Túc", "Tân Phú", "Phú Tân",
+      "Tiên Thuỷ", "Chợ Lách", "Phú Phụng", "Vĩnh Thành", "Hưng Khánh Trung", "Mỏ Cày", "Phước Mỹ Trung",
+      "Tân Thành Bình", "Đồng Khởi", "Nhuận Phú Tân", "An Định", "Thành Thới", "Hương Mỹ", "Giồng Trôm",
+      "Lương Hoà", "Lương Phú", "Châu Hoà", "Phước Long", "Tân Hào", "Hưng Nhượng", "Bình Đại", "Phú Thuận",
+      "Lộc Thuận", "Châu Hưng", "Thạnh Trị", "Thạnh Phước", "Thới Thuận", "Ba Tri", "Mỹ Chánh Hoà",
+      "Bảo Thạnh", "Tân Xuân", "An Ngãi Trung", "An Hiệp", "Tân Thuỷ", "Thạnh Phú", "Quới Điền", "Đại Điền",
+      "Thạnh Hải", "An Qui", "Thạnh Phong", "Trà Vinh", "Nguyệt Hoá", "Long Đức", "Càng Long", "An Trường",
+      "Tân An", "Bình Phú", "Nhị Long", "Cầu Kè", "An Phú Tân", "Phong Thạnh", "Tam Ngãi", "Tiểu Cần",
+      "Hùng Hoà", "Tập Ngãi", "Tân Hoà", "Châu Thành", "Song Lộc", "Hoà Thuận", "Hưng Mỹ", "Hoà Minh",
+      "Long Hoà", "Cầu Ngang", "Mỹ Long", "Vinh Kim", "Nhị Trường", "Hiệp Mỹ", "Trà Cú", "Tập Sơn",
+      "Lưu Nghiệp Anh", "Hàm Giang", "Đại An", "Đôn Châu", "Long Hiệp", "Duyên Hải", "Long Thành",
+      "Trường Long Hoà", "Long Hữu", "Ngũ Lạc", "Long Vĩnh", "Đông Hải", "Long Châu", "Phước Hậu",
+      "Tân Ngãi", "An Bình", "Thanh Đức", "Tân Hạnh", "Long Hồ", "Phú Quới", "Nhơn Phú", "Bình Phước",
+      "Cái Nhum", "Tân Long Hội", "Trung Thành", "Quới An", "Quới Thiện", "Trung Hiệp", "Trung Ngãi",
+      "Hiếu Phụng", "Hiếu Thành", "Tam Bình", "Cái Ngang", "Hoà Hiệp", "Song Phú", "Ngãi Tứ", "Cái Vồn",
+      "Bình Minh", "Tân Lược", "Mỹ Thuận", "Tân Quới", "Đông Thành", "Trà Ôn", "Hoà Bình", "Trà Côn",
+      "Vĩnh Xuân", "Lục Sĩ Thành"
+    ]
+  },
+  {
+    "city": "An Giang",
+    "district": [
+      "Bình Đức", "Mỹ Thới", "Long Xuyên", "Mỹ Hoà Hưng", "Châu Đốc", "Vĩnh Tế", "An Phú", "Khánh Bình",
+      "Nhơn Hội", "Phú Hữu", "Vĩnh Hậu", "Tân Châu", "Long Phú", "Vĩnh Xương", "Tân An", "Châu Phong",
+      "Phú Tân", "Chợ Vàm", "Phú Lâm", "Hoà Lạc", "Phú An", "Bình Thạnh Đông", "Châu Phú", "Mỹ Đức",
+      "Vĩnh Thạnh Trung", "Thạnh Mỹ Tây", "Bình Mỹ", "Thới Sơn", "Chi Lăng", "Tịnh Biên", "An Cư",
+      "Núi Cấm", "Tri Tôn", "Ba Chúc", "Vĩnh Gia", "Ô Lâm", "Cô Tô", "An Châu", "Cần Đăng", "Vĩnh An",
+      "Bình Hoà", "Vĩnh Hanh", "Chợ Mới", "Long Điền", "Cù Lao Giêng", "Nhơn Mỹ", "Long Kiến", "Hội An",
+      "Thoại Sơn", "Phú Hoà", "Óc Eo", "Tây Phú", "Vĩnh Trạch", "Định Mỹ", "Rạch Giá", "Vĩnh Thông",
+      "Tô Châu", "Hà Tiên", "Tiên Hải", "Kiên Lương", "Hoà Điền", "Vĩnh Điều", "Giang Thành", "Sơn Hải",
+      "Hòn Nghệ", "Hòn Đất", "Bình Sơn", "Bình Giang", "Sơn Kiên", "Mỹ Thuận", "Tân Hiệp", "Tân Hội",
+      "Thạnh Đông", "Châu Thành", "Thạnh Lộc", "Bình An", "Giồng Riềng", "Thạnh Hưng", "Ngọc Chúc",
+      "Hoà Hưng", "Long Thạnh", "Hoà Thuận", "Gò Quao", "Định Hoà", "Vĩnh Hoà Hưng", "Vĩnh Tuy", "An Biên",
+      "Tây Yên", "Đông Thái", "Vĩnh Hoà", "An Minh", "Đông Hoà", "U Minh Thượng", "Tân Thạnh", "Đông Hưng",
+      "Vân Khánh", "Vĩnh Phong", "Vĩnh Bình", "Vĩnh Thuận", "Phú Quốc", "Thổ Châu", "Kiên Hải"
+    ]
+  },
+  {
+    "city": "Cần Thơ",
+    "district": [
+      "Cái Khế", "Ninh Kiều", "Tân An", "An Bình", "Ô Môn", "Thới Long", "Phước Thới", "Bình Thuỷ",
+      "Thới An Đông", "Long Tuyền", "Cái Răng", "Hưng Phú", "Thốt Nốt", "Tân Lộc", "Trung Nhứt",
+      "Thuận Hưng", "Thạnh An", "Vĩnh Thạnh", "Vĩnh Trinh", "Thạnh Quới", "Thạnh Phú", "Trung Hưng",
+      "Thới Lai", "Cờ Đỏ", "Thới Hưng", "Đông Hiệp", "Đông Thuận", "Trường Thành", "Trường Xuân",
+      "Phong Điền", "Trường Long", "Nhơn Ái", "Vị Thanh", "Vị Tân", "Hoả Lựu", "Ngã Bảy", "Tân Hoà",
+      "Trường Long Tây", "Thạnh Xuân", "Châu Thành", "Đông Phước", "Phú Hữu", "Hoà An", "Hiệp Hưng",
+      "Tân Bình", "Thạnh Hoà", "Đại Thành", "Phụng Hiệp", "Phương Bình", "Tân Phước Hưng", "Vị Thuỷ",
+      "Vĩnh Thuận Đông", "Vĩnh Tường", "Vị Thanh 1", "Long Mỹ", "Long Bình", "Long Phú 1", "Vĩnh Viễn",
+      "Lương Tâm", "Xà Phiên", "Sóc Trăng", "Phú Lợi", "Kế Sách", "An Lạc Thôn", "Phong Nẫm",
+      "Thới An Hội", "Nhơn Mỹ", "Đại Hải", "Mỹ Tú", "Phú Tâm", "Hồ Đắc Kiện", "Long Hưng", "Thuận Hoà",
+      "Mỹ Hương", "An Ninh", "Mỹ Phước", "An Thạnh", "Cù Lao Dung", "Long Phú", "Đại Ngãi", "Trường Khánh",
+      "Tân Thạnh", "Trần Đề", "Liêu Tú", "Lịch Hội Thượng", "Mỹ Xuyên", "Tài Văn", "Thạnh Thới An",
+      "Nhu Gia", "Hoà Tú", "Ngọc Tố", "Gia Hoà", "Ngã Năm", "Tân Long", "Mỹ Quới", "Phú Lộc", "Lâm Tân",
+      "Vĩnh Lợi", "Vĩnh Châu", "Khánh Hoà", "Vĩnh Hải", "Vĩnh Phước", "Lai Hoà"
+    ]
+  },
+  {
+    "city": "Cà Mau",
+    "district": [
+      "Bạc Liêu", "Vĩnh Trạch", "Hiệp Thành", "Hồng Dân", "Ninh Quới", "Vĩnh Lộc", "Ninh Thạnh Lợi",
+      "Phước Long", "Vĩnh Phước", "Vĩnh Thanh", "Phong Hiệp", "Hoà Bình", "Châu Thới", "Vĩnh Lợi",
+      "Hưng Hội", "Vĩnh Mỹ", "Vĩnh Hậu", "Giá Rai", "Láng Tròn", "Phong Thạnh", "Gành Hào", "Đông Hải",
+      "Long Điền", "An Trạch", "Định Thành", "An Xuyên", "Lý Văn Lâm", "Tân Thành", "Hoà Thành",
+      "Nguyễn Phích", "U Minh", "Khánh An", "Khánh Lâm", "Thới Bình", "Biển Bạch", "Trí Phải", "Tân Lộc",
+      "Hồ Thị Kỷ", "Trần Văn Thời", "Sông Đốc", "Đá Bạc", "Khánh Bình", "Khánh Hưng", "Cái Nước",
+      "Lương Thế Trân", "Tân Hưng", "Hưng Mỹ", "Đầm Dơi", "Tạ An Khương", "Trần Phán", "Tân Thuận",
+      "Quách Phẩm", "Thanh Tùng", "Tân Tiến", "Năm Căn", "Đất Mới", "Tam Giang", "Cái Đôi Vàm",
+      "Phú Mỹ", "Phú Tân", "Nguyễn Việt Khái", "Tân Ân", "Phan Ngọc Hiển", "Đất Mũi"
+    ]
+  }
+]

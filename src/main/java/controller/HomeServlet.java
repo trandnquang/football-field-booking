@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import data.dao.Database;
+import data.utils.LocationUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -44,7 +45,7 @@ public class HomeServlet extends HttpServlet {
 
             request.setAttribute("lstTopRated", lstTopRated);
             request.setAttribute("lstField", lstNewest);
-            request.setAttribute("lstCity", Database.getFieldDao().findCityDistrictMap().keySet());
+            request.setAttribute("lstCity", LocationUtil.getCities());
             request.setAttribute("searchSuggestionsJson", new Gson().toJson(suggestions));
             request.setAttribute("today", LocalDate.now().toString());
             request.setAttribute("title", "Trang chủ");

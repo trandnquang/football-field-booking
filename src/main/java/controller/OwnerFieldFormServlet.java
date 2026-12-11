@@ -3,6 +3,7 @@ package controller;
 import data.dao.Database;
 import data.utils.Constants;
 import data.utils.FlashUtil;
+import data.utils.LocationUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -37,6 +38,8 @@ public class OwnerFieldFormServlet extends HttpServlet {
             } else {
                 request.setAttribute("title", "Đăng sân mới");
             }
+            request.setAttribute("cityDistrictMap", LocationUtil.getCityDistrictMap());
+            request.setAttribute("cityDistrictJson", LocationUtil.getCityDistrictJson());
             request.getRequestDispatcher("/WEB-INF/views/owner/field-form.jsp").forward(request, response);
         } catch (NumberFormatException e) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Mã sân không hợp lệ.");
@@ -77,7 +80,9 @@ public class OwnerFieldFormServlet extends HttpServlet {
                 request.setAttribute("error", error);
                 request.setAttribute("field", field);
                 request.setAttribute("title", "Đăng sân mới");
-                request.getRequestDispatcher("/WEB-INF/views/owner/field-form.jsp").forward(request, response);
+                request.setAttribute("cityDistrictMap", LocationUtil.getCityDistrictMap());
+            request.setAttribute("cityDistrictJson", LocationUtil.getCityDistrictJson());
+            request.getRequestDispatcher("/WEB-INF/views/owner/field-form.jsp").forward(request, response);
                 return;
             }
             FlashUtil.setSuccess(request,
@@ -87,6 +92,8 @@ public class OwnerFieldFormServlet extends HttpServlet {
             request.setAttribute("error", "Số liệu nhập vào không hợp lệ.");
             request.setAttribute("field", field);
             request.setAttribute("title", (idParam != null && !idParam.isBlank()) ? "Sửa sân" : "Đăng sân mới");
+            request.setAttribute("cityDistrictMap", LocationUtil.getCityDistrictMap());
+            request.setAttribute("cityDistrictJson", LocationUtil.getCityDistrictJson());
             request.getRequestDispatcher("/WEB-INF/views/owner/field-form.jsp").forward(request, response);
         } catch (SQLException e) {
             throw new ServletException(e);
