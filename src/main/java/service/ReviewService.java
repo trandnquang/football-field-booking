@@ -6,7 +6,6 @@ import data.dao.FieldDao;
 import data.dao.ReviewDao;
 import java.sql.SQLException;
 import model.Booking;
-import model.Field;
 import model.Review;
 import model.User;
 
@@ -46,7 +45,8 @@ public class ReviewService {
         review.setFieldId(booking.getFieldId());
         review.setRating(rating);
         review.setComment(comment == null ? "" : comment.trim());
-        // Chèn đánh giá + tính lại avg_rating & review_count của sân trong cùng 1 transaction
+        // Chèn đánh giá + tính lại avg_rating & review_count của sân trong cùng 1
+        // transaction
         reviewDao.insertAndRefreshRatingTransactional(review);
         return null;
     }
@@ -66,7 +66,10 @@ public class ReviewService {
         return "Không tìm thấy bình luận thuộc sân của bạn.";
     }
 
-    /** Admin ẩn/hiện review và cập nhật lại điểm trung bình của sân trong cùng transaction. */
+    /**
+     * Admin ẩn/hiện review và cập nhật lại điểm trung bình của sân trong cùng
+     * transaction.
+     */
     public String setReviewStatus(int reviewId, String status) throws SQLException {
         for (Review r : reviewDao.findAll()) {
             if (r.getId() == reviewId) {

@@ -1,6 +1,5 @@
 package controller;
 
-import data.dao.Database;
 import data.utils.Constants;
 import data.utils.FlashUtil;
 import data.utils.LocationUtil;
@@ -16,7 +15,7 @@ import model.User;
 import service.FieldService;
 
 /** Form tạo/sửa sân của chủ sân. Sân mới ở trạng thái chờ Admin duyệt. */
-@WebServlet(name = "OwnerFieldFormServlet", urlPatterns = {"/owner/fields/form"})
+@WebServlet(name = "OwnerFieldFormServlet", urlPatterns = { "/owner/fields/form" })
 public class OwnerFieldFormServlet extends HttpServlet {
 
     private final FieldService fieldService = new FieldService();
@@ -81,8 +80,8 @@ public class OwnerFieldFormServlet extends HttpServlet {
                 request.setAttribute("field", field);
                 request.setAttribute("title", "Đăng sân mới");
                 request.setAttribute("cityDistrictMap", LocationUtil.getCityDistrictMap());
-            request.setAttribute("cityDistrictJson", LocationUtil.getCityDistrictJson());
-            request.getRequestDispatcher("/WEB-INF/views/owner/field-form.jsp").forward(request, response);
+                request.setAttribute("cityDistrictJson", LocationUtil.getCityDistrictJson());
+                request.getRequestDispatcher("/WEB-INF/views/owner/field-form.jsp").forward(request, response);
                 return;
             }
             FlashUtil.setSuccess(request,
