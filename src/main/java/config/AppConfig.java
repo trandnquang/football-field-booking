@@ -8,10 +8,12 @@ import data.utils.Constants;
  * Nhờ vậy code chạy được cả ở máy cá nhân lẫn trên cloud mà không sửa code.
  *
  * Các biến môi trường v4 dùng:
- *   DB_URL, DB_USER, DB_PASS          - kết nối MySQL/TiDB
- *   GEMINI_API_KEY, GEMINI_MODEL      - chatbot AI (không có key thì dùng FAQ dự phòng)
- *   SEPAY_MERCHANT_ID, SEPAY_API_KEY  - thanh toán SePay Sandbox (không có thì giả lập)
- *   APP_BASE_URL                      - URL gốc của web, dùng tạo link đặt lại mật khẩu
+ * DB_URL, DB_USER, DB_PASS - kết nối MySQL/TiDB
+ * GEMINI_API_KEY, GEMINI_MODEL - chatbot AI (không có key thì dùng FAQ dự
+ * phòng)
+ * SEPAY_MERCHANT_ID, SEPAY_API_KEY - thanh toán SePay Sandbox (không có thì giả
+ * lập)
+ * APP_BASE_URL - URL gốc của web, dùng tạo link đặt lại mật khẩu
  */
 public class AppConfig {
 
@@ -38,10 +40,12 @@ public class AppConfig {
 
     public static String getGeminiModel() {
         String model = System.getenv("GEMINI_MODEL");
-        return (model != null && !model.isBlank()) ? model.trim() : "gemini-3.6-flash";
+        return (model != null && !model.isBlank()) ? model.trim() : "gemini-3.8-flash";
     }
 
-    /** Mã merchant SePay Sandbox. Null nếu chưa cấu hình -> dùng thanh toán giả lập. */
+    /**
+     * Mã merchant SePay Sandbox. Null nếu chưa cấu hình -> dùng thanh toán giả lập.
+     */
     public static String getSepayMerchantId() {
         String id = System.getenv("SEPAY_MERCHANT_ID");
         return (id != null && !id.isBlank()) ? id.trim() : null;
