@@ -1,110 +1,137 @@
 <%--
   Widget chatbot Kèo Sân (Alpine.js).
-  Gọi POST /api/chat, hiển thị thẻ sân và thẻ đề xuất đặt sân.
-  Nút "Xác nhận đặt" gọi POST /api/chat/confirm-booking — chỉ khi
-  người dùng bấm nút này thì lịch mới được tạo thật ở server.
+  Gọi POST /api/chat, hiển thị thẻ sân và thẻ đề xuất đặt sân dạng Match Ticket mini.
+  Nút "Xác nhận đặt" gọi POST /api/chat/confirm-booking — giữ nguyên token & payload.
 --%>
 <div x-data="keosanChat()" class="fixed bottom-4 right-4 z-50">
     <%-- Nút mở chat --%>
     <button x-show="!open" @click="open = true" x-cloak
-            class="btn btn-primary btn-circle btn-lg shadow-xl" aria-label="Mở trợ lý Kèo Sân">
-        <i data-lucide="message-circle" class="w-7 h-7"></i>
+            class="inline-flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-[#0B1220] text-white border border-emerald-400/40 shadow-2xl hover:bg-[#064E3B] hover:scale-105 transition-all cursor-pointer"
+            aria-label="Mở trợ lý Kèo Sân">
+        <span class="w-8 h-8 rounded-full bg-[#16A34A] flex items-center justify-center">
+            <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+        </span>
+        <span class="text-sm font-bold hidden sm:inline">Trợ lý Kèo Sân</span>
     </button>
 
     <%-- Khung chat --%>
     <div x-show="open" x-cloak
-         class="card bg-base-100 shadow-2xl w-[92vw] max-w-sm h-[70vh] max-h-[560px] flex flex-col overflow-hidden border border-base-300">
-        <div class="bg-primary text-primary-content px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <i data-lucide="bot" class="w-5 h-5"></i>
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 translate-y-3 scale-95"
+         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+         class="ks-card shadow-2xl w-[92vw] max-w-[390px] h-[72vh] max-h-[580px] flex flex-col overflow-hidden">
+        <%-- Header tối Stadium Night --%>
+        <div class="bg-[#0B1220] text-white px-4 py-3 flex items-center justify-between border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-[#16A34A] flex items-center justify-center shrink-0">
+                    <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                </span>
                 <div>
-                    <div class="font-bold leading-tight">Trợ lý Kèo Sân</div>
-                    <div class="text-xs opacity-80">Trả lời dựa trên dữ liệu sân thật trên web</div>
+                    <div class="font-display text-lg font-extrabold uppercase tracking-wide leading-none">Trợ lý Kèo Sân</div>
+                    <div class="text-[11px] text-emerald-300 flex items-center gap-1 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#22C55E]"></span>
+                        <span>Dữ liệu sân &amp; lịch trống thật</span>
+                    </div>
                 </div>
             </div>
-            <button class="btn btn-ghost btn-sm btn-square text-primary-content" @click="open = false" aria-label="Đóng chat">
-                <i data-lucide="x" class="w-5 h-5"></i>
+            <button type="button" @click="open = false"
+                    class="w-8 h-8 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+                    aria-label="Đóng chat">
+                <i data-lucide="x" class="w-4 h-4"></i>
             </button>
         </div>
 
-        <div class="flex-1 overflow-y-auto p-3 space-y-3 bg-base-200" x-ref="msgBox">
+        <%-- Nội dung tin nhắn --%>
+        <div class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[var(--ks-bg)]" x-ref="msgBox">
             <template x-for="(msg, idx) in messages" :key="idx">
-                <div>
-                    <div :class="msg.role === 'user' ? 'chat chat-end' : 'chat chat-start'">
-                        <div :class="msg.role === 'user' ? 'chat-bubble chat-bubble-primary' : 'chat-bubble'">
+                <div class="space-y-2">
+                    <div :class="msg.role === 'user' ? 'flex justify-end' : 'flex justify-start'">
+                        <div :class="msg.role === 'user'
+                                ? 'max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-sm bg-[#16A34A] text-white shadow-sm'
+                                : 'max-w-[88%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-sm bg-[var(--ks-surface)] text-[var(--ks-text)] border border-[var(--ks-border)] shadow-sm'">
                             <span class="chat-bubble-text" x-text="msg.text"></span>
                         </div>
                     </div>
+
                     <%-- Thẻ sân mini --%>
                     <template x-if="msg.cards && msg.cards.length">
-                        <div class="space-y-2 mt-2 ml-2">
+                        <div class="space-y-2 pl-1">
                             <template x-for="card in msg.cards" :key="card.id">
                                 <a :href="'${pageContext.request.contextPath}/fields/detail?id=' + card.id"
-                                   class="card card-side bg-base-100 shadow-sm hover:shadow-md transition-shadow">
-                                    <figure class="w-24 shrink-0">
-                                        <img :src="card.imageUrl || '${pageContext.request.contextPath}/assets/img/field-placeholder.svg'"
+                                   class="flex overflow-hidden rounded-xl bg-[var(--ks-surface)] border border-[var(--ks-border)] hover:border-[#16A34A] shadow-sm transition-colors">
+                                    <div class="w-24 shrink-0 bg-[#0B1220]">
+                                        <img :src="card.imageUrl || getFieldFallbackUrl('${pageContext.request.contextPath}', card.id)"
+                                             :data-fallback="getFieldFallbackUrl('${pageContext.request.contextPath}', card.id)"
+                                             onerror="imgFallback(this)"
                                              class="h-full w-full object-cover" alt="">
-                                    </figure>
-                                    <div class="card-body p-3 gap-1">
-                                        <div class="font-semibold text-sm leading-tight" x-text="card.name"></div>
-                                        <div class="text-xs opacity-70">
+                                    </div>
+                                    <div class="p-2.5 min-w-0 flex-1 space-y-1">
+                                        <div class="font-bold text-xs sm:text-sm leading-tight truncate" x-text="card.name"></div>
+                                        <div class="text-[11px] text-[var(--ks-text-muted)] ks-num">
                                             Sân <span x-text="card.size"></span> · <span x-text="card.district"></span>
                                             <template x-if="card.reviewCount > 0">
-                                                <span> · <span x-text="card.avgRating"></span> sao</span>
+                                                <span class="text-[#F97316] font-semibold"> · ★ <span x-text="card.avgRating"></span></span>
                                             </template>
                                         </div>
-                                        <div class="text-xs">
-                                            <span x-text="formatVND(card.priceNormal)"></span>/giờ ·
-                                            giờ vàng <span x-text="formatVND(card.pricePeak)"></span>
+                                        <div class="text-[11px] font-semibold ks-num">
+                                            <span class="text-[#16A34A]" x-text="formatVND(card.priceNormal) + '/h'"></span>
+                                            <span class="text-[var(--ks-text-muted)]"> · </span>
+                                            <span class="text-[#F97316]" x-text="'Vàng ' + formatVND(card.pricePeak)"></span>
                                         </div>
                                     </div>
                                 </a>
                             </template>
                         </div>
                     </template>
-                    <%-- Thẻ đề xuất đặt sân chờ xác nhận --%>
+
+                    <%-- Match Ticket mini cho đề xuất đặt sân --%>
                     <template x-if="msg.proposal">
-                        <div class="card bg-base-100 shadow-md mt-2 ml-2 border border-[oklch(var(--p)/0.4)]">
-                            <div class="card-body p-3 gap-2">
-                                <div class="font-semibold text-sm flex items-center gap-1">
-                                    <i data-lucide="calendar-plus" class="w-4 h-4"></i> Đề xuất đặt sân
-                                </div>
-                                <div class="text-sm">
-                                    <div x-text="msg.proposal.fieldName"></div>
-                                    <div class="opacity-70 text-xs">
-                                        <span x-text="msg.proposal.date"></span> ·
-                                        <span x-text="msg.proposal.startTime"></span>–<span x-text="msg.proposal.endTime"></span>
-                                    </div>
-                                    <div class="font-bold text-primary" x-text="formatVND(msg.proposal.totalPrice)"></div>
-                                </div>
-                                <button class="btn btn-primary btn-sm" :disabled="msg.proposalDone"
-                                        @click="confirmBooking(msg)">
-                                    <span x-show="!msg.proposalDone">Xác nhận đặt</span>
-                                    <span x-show="msg.proposalDone">Đã xử lý</span>
-                                </button>
-                                <div class="text-xs opacity-60">Lịch chỉ được tạo khi bạn bấm nút này.</div>
+                        <div class="rounded-xl bg-[var(--ks-surface)] border border-[var(--ks-border)] border-l-4 border-l-[#F97316] shadow-md p-3.5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--ks-border)]">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-[#F97316] flex items-center gap-1">
+                                    <i data-lucide="ticket" class="w-3.5 h-3.5"></i> Match Ticket Đề xuất
+                                </span>
+                                <span class="font-display text-lg font-extrabold text-[#16A34A] ks-num" x-text="formatVND(msg.proposal.totalPrice)"></span>
                             </div>
+                            <div class="text-xs space-y-1 ks-num">
+                                <div class="font-bold text-sm" x-text="msg.proposal.fieldName"></div>
+                                <div class="text-[var(--ks-text-muted)]">
+                                    <span x-text="msg.proposal.date"></span> ·
+                                    <strong class="text-[var(--ks-text)]" x-text="msg.proposal.startTime + '–' + msg.proposal.endTime"></strong>
+                                </div>
+                            </div>
+                            <button type="button" class="ks-btn ks-btn-peak ks-btn-sm w-full justify-center" :disabled="msg.proposalDone"
+                                    @click="confirmBooking(msg)">
+                                <span x-show="!msg.proposalDone">Xác nhận đặt sân này</span>
+                                <span x-show="msg.proposalDone">Đã xử lý</span>
+                            </button>
+                            <div class="text-[11px] text-[var(--ks-text-muted)]">Lịch chỉ được tạo khi bạn bấm nút xác nhận.</div>
                         </div>
                     </template>
                 </div>
             </template>
-            <div x-show="loading" class="chat chat-start">
-                <div class="chat-bubble"><span class="loading loading-dots loading-sm"></span></div>
+
+            <div x-show="loading" class="flex justify-start">
+                <div class="rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs bg-[var(--ks-surface)] border border-[var(--ks-border)] text-[var(--ks-text-muted)]">
+                    Đang kiểm tra dữ liệu sân...
+                </div>
             </div>
         </div>
 
         <%-- Câu hỏi gợi ý --%>
-        <div class="px-3 pt-2 flex flex-wrap gap-1 bg-base-100">
+        <div class="px-3 pt-2 pb-1.5 flex flex-wrap gap-1.5 bg-[var(--ks-surface)] border-t border-[var(--ks-border)]">
             <template x-for="s in suggestions" :key="s">
-                <button class="badge badge-outline badge-sm cursor-pointer py-2" @click="send(s)" x-text="s"></button>
+                <button type="button"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-medium border border-[var(--ks-border)] bg-[var(--ks-surface-alt)] hover:border-[#16A34A] text-[var(--ks-text-secondary)] transition-colors cursor-pointer"
+                        @click="send(s)" x-text="s"></button>
             </template>
         </div>
 
-        <form class="p-3 flex gap-2 bg-base-100" @submit.prevent="send(input)">
+        <form class="p-3 flex gap-2 bg-[var(--ks-surface)] border-t border-[var(--ks-border)]" @submit.prevent="send(input)">
             <input type="text" x-model="input" maxlength="500"
-                   class="input input-bordered flex-1" placeholder="Hỏi về sân, giá, lịch trống...">
-            <button type="submit" class="btn btn-primary btn-square" :disabled="loading" aria-label="Gửi">
-                <i data-lucide="send" class="w-5 h-5"></i>
+                   class="ks-input flex-1" placeholder="Hỏi về sân, giá, lịch trống...">
+            <button type="submit" class="ks-btn ks-btn-primary px-3.5" :disabled="loading" aria-label="Gửi">
+                <i data-lucide="send" class="w-4 h-4"></i>
             </button>
         </form>
     </div>

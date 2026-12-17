@@ -4,60 +4,82 @@
 <%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
 <t:dashboard-layout section="owner" active="fields">
 
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+
 <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
-    <h1 class="text-3xl font-extrabold">Sân của tôi</h1>
-    <a href="${pageContext.request.contextPath}/owner/fields/form" class="btn btn-accent text-accent-content">
-        <i data-lucide="plus-circle" class="w-5 h-5"></i> Đăng sân mới
+    <div>
+        <div class="text-xs font-bold uppercase tracking-widest text-[#16A34A]">Field Inventory</div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight">Sân của tôi</h1>
+    </div>
+    <a href="${ctx}/owner/fields/form" class="ks-btn ks-btn-peak">
+        <i data-lucide="plus-circle" class="w-4 h-4"></i> Đăng sân mới
     </a>
 </div>
 
-<div class="card bg-base-100 shadow-sm overflow-x-auto">
-    <table class="table">
-        <thead>
-            <tr><th>Sân</th><th>Loại</th><th>Giá thường / giờ vàng</th><th>Đánh giá</th><th>Duyệt</th><th>Trạng thái</th><th></th></tr>
-        </thead>
-        <tbody>
-            <c:forEach var="f" items="${lstField}">
+<div class="ks-card overflow-hidden">
+    <div class="ks-table-wrap">
+        <table class="ks-table ks-num">
+            <thead>
                 <tr>
-                    <td>
-                        <div class="font-semibold"><c:out value="${f.name}"/></div>
-                        <div class="text-xs opacity-60"><c:out value="${f.district}"/>, <c:out value="${f.city}"/></div>
-                    </td>
-                    <td><span class="badge badge-primary">Sân ${f.size}</span></td>
-                    <td><fmt:formatNumber value="${f.priceNormal}" type="number"/>đ / <fmt:formatNumber value="${f.pricePeak}" type="number"/>đ</td>
-                    <td>
-                        <c:choose>
-                            <c:when test="${f.reviewCount > 0}">★ <fmt:formatNumber value="${f.avgRating}" maxFractionDigits="1"/> (${f.reviewCount})</c:when>
-                            <c:otherwise><span class="opacity-50">—</span></c:otherwise>
-                        </c:choose>
-                    </td>
-                    <td>
-                        <c:choose>
-                            <c:when test="${f.approvalStatus == 'APPROVED'}"><span class="badge badge-success">Đã duyệt</span></c:when>
-                            <c:when test="${f.approvalStatus == 'PENDING'}"><span class="badge badge-warning">Chờ duyệt</span></c:when>
-                            <c:otherwise><span class="badge badge-error">Bị từ chối</span></c:otherwise>
-                        </c:choose>
-                    </td>
-                    <td>
-                        <form method="post" action="${pageContext.request.contextPath}/owner/fields" class="flex gap-1">
-                            <input type="hidden" name="fieldId" value="${f.id}">
-                            <select name="status" class="select select-bordered select-sm" onchange="this.form.submit()">
-                                <option value="ACTIVE" ${f.status == 'ACTIVE' ? 'selected' : ''}>Đang hoạt động</option>
-                                <option value="MAINTENANCE" ${f.status == 'MAINTENANCE' ? 'selected' : ''}>Bảo trì</option>
-                                <option value="INACTIVE" ${f.status == 'INACTIVE' ? 'selected' : ''}>Tạm ẩn</option>
-                            </select>
-                        </form>
-                    </td>
-                    <td class="whitespace-nowrap">
-                        <a href="${pageContext.request.contextPath}/owner/fields/form?id=${f.id}" class="btn btn-sm btn-outline">Sửa</a>
-                        <a href="${pageContext.request.contextPath}/owner/services?fieldId=${f.id}" class="btn btn-sm btn-outline">Dịch vụ</a>
-                    </td>
+                    <th>Sân bóng</th>
+                    <th>Loại</th>
+                    <th>Giá thường / Giờ vàng</th>
+                    <th>Đánh giá</th>
+                    <th>Duyệt</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
                 </tr>
-            </c:forEach>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                <c:forEach var="f" items="${lstField}">
+                    <tr>
+                        <td>
+                            <div class="font-bold"><c:out value="${f.name}"/></div>
+                            <div class="text-xs text-[var(--ks-text-muted)]"><c:out value="${f.district}"/>, <c:out value="${f.city}"/></div>
+                        </td>
+                        <td><span class="ks-badge-metal ks-badge-metal-${f.size}">SÂN ${f.size}</span></td>
+                        <td>
+                            <span class="font-bold text-[#16A34A]"><fmt:formatNumber value="${f.priceNormal}" type="number"/>đ</span>
+                            <span class="text-[var(--ks-text-muted)]"> / </span>
+                            <span class="font-bold text-[#F97316]"><fmt:formatNumber value="${f.pricePeak}" type="number"/>đ</span>
+                        </td>
+                        <td>
+                            <c:choose>
+                                <c:when test="${f.reviewCount > 0}">
+                                    <span class="font-bold text-[#F97316]">★ <fmt:formatNumber value="${f.avgRating}" maxFractionDigits="1"/></span>
+                                    <span class="text-xs text-[var(--ks-text-muted)]">(${f.reviewCount})</span>
+                                </c:when>
+                                <c:otherwise><span class="text-[var(--ks-text-muted)]">—</span></c:otherwise>
+                            </c:choose>
+                        </td>
+                        <td>
+                            <c:choose>
+                                <c:when test="${f.approvalStatus == 'APPROVED'}"><span class="ks-pill ks-pill-success">Đã duyệt</span></c:when>
+                                <c:when test="${f.approvalStatus == 'PENDING'}"><span class="ks-pill ks-pill-warning">Chờ duyệt</span></c:when>
+                                <c:otherwise><span class="ks-pill ks-pill-danger">Bị từ chối</span></c:otherwise>
+                            </c:choose>
+                        </td>
+                        <td>
+                            <form method="post" action="${ctx}/owner/fields" class="inline-flex">
+                                <input type="hidden" name="fieldId" value="${f.id}">
+                                <select name="status" class="ks-select ks-select-sm" onchange="this.form.submit()">
+                                    <option value="ACTIVE" ${f.status == 'ACTIVE' ? 'selected' : ''}>Đang hoạt động</option>
+                                    <option value="MAINTENANCE" ${f.status == 'MAINTENANCE' ? 'selected' : ''}>Bảo trì</option>
+                                    <option value="INACTIVE" ${f.status == 'INACTIVE' ? 'selected' : ''}>Tạm ẩn</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td class="whitespace-nowrap space-x-1.5">
+                            <a href="${ctx}/owner/fields/form?id=${f.id}" class="ks-btn ks-btn-outline ks-btn-xs">Sửa</a>
+                            <a href="${ctx}/owner/services?fieldId=${f.id}" class="ks-btn ks-btn-outline ks-btn-xs">Dịch vụ</a>
+                        </td>
+                    </tr>
+                </c:forEach>
+            </tbody>
+        </table>
+    </div>
     <c:if test="${empty lstField}">
-        <div class="p-8 text-center opacity-70">Bạn chưa đăng sân nào.</div>
+        <div class="p-10 text-center text-[var(--ks-text-muted)]">Bạn chưa đăng sân nào.</div>
     </c:if>
 </div>
 

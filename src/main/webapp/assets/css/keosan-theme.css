@@ -1,0 +1,606 @@
+/* ==========================================================================
+   KÈO SÂN — DESIGN SYSTEM: "STADIUM MATCHDAY & TACTICAL OPS"
+   ========================================================================== */
+
+:root,
+[data-theme="keosan-light"] {
+    color-scheme: light;
+
+    /* Core Brand & Tactical Tokens */
+    --ks-night: #0B1220;
+    --ks-night-elevated: #111C30;
+    --ks-turf-deep: #064E3B;
+    --ks-turf-mid: #0A3628;
+
+    --ks-primary: #16A34A;
+    --ks-primary-hover: #15803D;
+    --ks-primary-bright: #22C55E;
+    --ks-primary-soft: rgba(22, 163, 74, 0.11);
+    --ks-primary-border: rgba(22, 163, 74, 0.35);
+
+    /* Floodlight Peak (CHỈ dùng cho Giờ vàng 17:00-21:00, HOT badge, CTA nổi bật) */
+    --ks-peak: #F97316;
+    --ks-peak-hover: #EA580C;
+    --ks-peak-soft: rgba(249, 115, 22, 0.11);
+    --ks-peak-border: rgba(249, 115, 22, 0.42);
+
+    /* Semantic Status */
+    --ks-warning: #EAB308;
+    --ks-warning-soft: rgba(234, 179, 8, 0.14);
+    --ks-danger: #DC2626;
+    --ks-danger-soft: rgba(220, 38, 38, 0.12);
+    --ks-info: #0284C7;
+    --ks-info-soft: rgba(2, 132, 199, 0.12);
+
+    /* Light Surfaces */
+    --ks-bg: #F1F5F9;
+    --ks-surface: #FFFFFF;
+    --ks-surface-alt: #F8FAFC;
+    --ks-surface-muted: #E2E8F0;
+    --ks-border: #CBD5E1;
+    --ks-border-strong: #94A3B8;
+    --ks-text: #0F172A;
+    --ks-text-secondary: #334155;
+    --ks-text-muted: #64748B;
+
+    /* Shadows */
+    --ks-shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
+    --ks-shadow-card: 0 4px 14px -4px rgba(11, 18, 32, 0.09), 0 1px 3px rgba(11, 18, 32, 0.05);
+    --ks-shadow-hover: 0 14px 28px -10px rgba(11, 18, 32, 0.16), 0 4px 10px -2px rgba(22, 163, 74, 0.10);
+}
+
+[data-theme="keosan-dark"],
+.dark {
+    color-scheme: dark;
+
+    --ks-bg: #070C16;
+    --ks-surface: #111827;
+    --ks-surface-alt: #182235;
+    --ks-surface-muted: #1E293B;
+    --ks-border: #2B394F;
+    --ks-border-strong: #475569;
+    --ks-text: #F8FAFC;
+    --ks-text-secondary: #CBD5E1;
+    --ks-text-muted: #94A3B8;
+
+    --ks-primary-soft: rgba(34, 197, 94, 0.15);
+    --ks-primary-border: rgba(34, 197, 94, 0.40);
+    --ks-peak-soft: rgba(249, 115, 22, 0.16);
+    --ks-peak-border: rgba(249, 115, 22, 0.48);
+
+    --ks-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --ks-shadow-card: 0 6px 18px -4px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --ks-shadow-hover: 0 16px 32px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(34, 197, 94, 0.35);
+}
+
+/* ==========================================================================
+   BASE TYPOGRAPHY & NUMERIC ALIGNMENT
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--ks-bg);
+    color: var(--ks-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+    font-family: 'Barlow Condensed', 'Be Vietnam Pro', sans-serif;
+    letter-spacing: 0.01em;
+}
+
+.tabular-nums,
+.ks-num {
+    font-variant-numeric: tabular-nums;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   TACTICAL PITCH PATTERNS & STADIUM SURFACES
+   ========================================================================== */
+.ks-tactical-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+.ks-pitch-lines {
+    background-image:
+        radial-gradient(circle at 50% 50%, transparent 110px, rgba(34, 197, 94, 0.14) 111px, rgba(34, 197, 94, 0.14) 113px, transparent 114px),
+        linear-gradient(to right, transparent calc(50% - 1px), rgba(255, 255, 255, 0.06) calc(50% - 1px), rgba(255, 255, 255, 0.06) calc(50% + 1px), transparent calc(50% + 1px));
+}
+
+.ks-surface-grid {
+    background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+[data-theme="keosan-dark"] .ks-surface-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+/* ==========================================================================
+   CORE CARDS, INPUTS, BUTTONS & BADGES
+   ========================================================================== */
+.ks-card {
+    background-color: var(--ks-surface);
+    border: 1px solid var(--ks-border);
+    border-radius: 0.75rem;
+    box-shadow: var(--ks-shadow-card);
+    color: var(--ks-text);
+}
+
+.ks-card-hover {
+    transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ks-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ks-shadow-hover);
+    border-color: var(--ks-primary);
+}
+
+/* Metallic Field Size Badge */
+.ks-badge-metal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.55rem;
+    font-family: 'Barlow Condensed', 'Be Vietnam Pro', sans-serif;
+    font-weight: 800;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 0.375rem;
+    background: linear-gradient(135deg, #0B1220 0%, #1E293B 60%, #0F172A 100%);
+    color: #F8FAFC;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(11, 18, 32, 0.35);
+}
+
+.ks-badge-metal-5 {
+    border-color: rgba(34, 197, 94, 0.65);
+    color: #86EFAC;
+}
+
+.ks-badge-metal-7 {
+    border-color: rgba(56, 189, 248, 0.65);
+    color: #7DD3FC;
+}
+
+.ks-badge-metal-11 {
+    border-color: rgba(249, 115, 22, 0.7);
+    color: #FDBA74;
+}
+
+/* Crisp Form Controls */
+.ks-input,
+.ks-select,
+.ks-textarea {
+    background-color: var(--ks-surface);
+    color: var(--ks-text);
+    border: 1px solid var(--ks-border);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ks-input,
+.ks-select {
+    height: 2.625rem;
+    padding: 0 0.75rem;
+}
+
+.ks-input-sm,
+.ks-select-sm {
+    height: 2.25rem;
+    padding: 0 0.625rem;
+    font-size: 0.8125rem;
+}
+
+.ks-textarea {
+    padding: 0.625rem 0.75rem;
+}
+
+.ks-input:focus,
+.ks-select:focus,
+.ks-textarea:focus {
+    outline: none;
+    border-color: var(--ks-primary);
+    box-shadow: 0 0 0 3px var(--ks-primary-soft);
+}
+
+.ks-input:disabled,
+.ks-select:disabled {
+    background-color: var(--ks-surface-muted);
+    color: var(--ks-text-muted);
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.ks-input::placeholder,
+.ks-textarea::placeholder {
+    color: var(--ks-text-muted);
+    opacity: 0.85;
+}
+
+/* Buttons */
+.ks-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1;
+    border-radius: 0.5rem;
+    padding: 0.625rem 1rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.ks-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.ks-btn:disabled,
+.ks-btn-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.ks-btn-sm {
+    padding: 0.42rem 0.75rem;
+    font-size: 0.8125rem;
+}
+
+.ks-btn-xs {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.75rem;
+}
+
+.ks-btn-lg {
+    padding: 0.8rem 1.35rem;
+    font-size: 0.9375rem;
+}
+
+.ks-btn-primary {
+    background-color: var(--ks-primary);
+    color: #FFFFFF;
+    border-color: var(--ks-primary);
+}
+.ks-btn-primary:hover:not(:disabled) {
+    background-color: var(--ks-primary-hover);
+    border-color: var(--ks-primary-hover);
+}
+
+.ks-btn-peak {
+    background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+    color: #FFFFFF;
+    border-color: #EA580C;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+}
+.ks-btn-peak:hover:not(:disabled) {
+    background: linear-gradient(135deg, #EA580C 0%, #C2410C 100%);
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.38);
+}
+
+.ks-btn-outline {
+    background-color: transparent;
+    color: var(--ks-text);
+    border-color: var(--ks-border);
+}
+.ks-btn-outline:hover:not(:disabled) {
+    background-color: var(--ks-surface-alt);
+    border-color: var(--ks-border-strong);
+}
+
+.ks-btn-danger-outline {
+    background-color: transparent;
+    color: var(--ks-danger);
+    border-color: rgba(220, 38, 38, 0.45);
+}
+.ks-btn-danger-outline:hover:not(:disabled) {
+    background-color: var(--ks-danger-soft);
+    border-color: var(--ks-danger);
+}
+
+.ks-btn-danger {
+    background-color: var(--ks-danger);
+    color: #FFFFFF;
+    border-color: var(--ks-danger);
+}
+.ks-btn-danger:hover:not(:disabled) {
+    background-color: #B91C1C;
+}
+
+.ks-btn-ghost {
+    background-color: transparent;
+    color: var(--ks-text-secondary);
+}
+.ks-btn-ghost:hover:not(:disabled) {
+    background-color: var(--ks-surface-muted);
+    color: var(--ks-text);
+}
+
+/* Status Pills */
+.ks-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.ks-pill-success {
+    background-color: var(--ks-primary-soft);
+    color: #15803D;
+    border: 1px solid var(--ks-primary-border);
+}
+[data-theme="keosan-dark"] .ks-pill-success { color: #4ADE80; }
+
+.ks-pill-peak {
+    background-color: var(--ks-peak-soft);
+    color: #C2410C;
+    border: 1px solid var(--ks-peak-border);
+}
+[data-theme="keosan-dark"] .ks-pill-peak { color: #FB923C; }
+
+.ks-pill-warning {
+    background-color: var(--ks-warning-soft);
+    color: #A16207;
+    border: 1px solid rgba(234, 179, 8, 0.45);
+}
+[data-theme="keosan-dark"] .ks-pill-warning { color: #FACC15; }
+
+.ks-pill-danger {
+    background-color: var(--ks-danger-soft);
+    color: #B91C1C;
+    border: 1px solid rgba(220, 38, 38, 0.4);
+}
+[data-theme="keosan-dark"] .ks-pill-danger { color: #F87171; }
+
+.ks-pill-info {
+    background-color: var(--ks-info-soft);
+    color: #0369A1;
+    border: 1px solid rgba(2, 132, 199, 0.35);
+}
+[data-theme="keosan-dark"] .ks-pill-info { color: #38BDF8; }
+
+.ks-pill-neutral {
+    background-color: var(--ks-surface-muted);
+    color: var(--ks-text-secondary);
+    border: 1px solid var(--ks-border);
+}
+
+/* ==========================================================================
+   FIELD IMAGE RATIO
+   ========================================================================== */
+.field-img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    width: 100%;
+    display: block;
+}
+
+/* ==========================================================================
+   TIMELINE / PITCH SLOT PICKER MATRIX (05:00 - 23:00)
+   ========================================================================== */
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+    gap: 0.45rem;
+}
+
+.slot-cell {
+    position: relative;
+    border: 1px solid var(--ks-primary-border);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    color: var(--ks-text);
+    background-color: var(--ks-primary-soft);
+    transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.15s ease;
+}
+
+.slot-cell:hover:not(.slot-booked):not(.slot-past):not(:disabled) {
+    border-color: var(--ks-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px -2px rgba(22, 163, 74, 0.25);
+}
+
+/* Giờ vàng 17:00 - 21:00 */
+.slot-cell.slot-peak {
+    border-color: var(--ks-peak-border);
+    color: #C2410C;
+    background-color: var(--ks-peak-soft);
+}
+[data-theme="keosan-dark"] .slot-cell.slot-peak {
+    color: #FDBA74;
+}
+.slot-cell.slot-peak::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background-color: var(--ks-peak);
+}
+.slot-cell.slot-peak:hover:not(.slot-booked):not(.slot-past):not(:disabled) {
+    border-color: var(--ks-peak);
+    box-shadow: 0 4px 10px -2px rgba(249, 115, 22, 0.3);
+}
+
+/* Đang chọn (điểm đầu & điểm cuối) */
+.slot-cell.slot-selected {
+    background: linear-gradient(135deg, #16A34A 0%, #15803D 100%) !important;
+    border-color: #15803D !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35), 0 4px 10px rgba(22, 163, 74, 0.35);
+    animation: slotPop 0.18s ease-out;
+}
+.slot-cell.slot-peak.slot-selected {
+    background: linear-gradient(135deg, #F97316 0%, #EA580C 100%) !important;
+    border-color: #EA580C !important;
+    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35), 0 4px 10px rgba(249, 115, 22, 0.35);
+}
+.slot-cell.slot-selected::after {
+    background-color: #FFFFFF;
+}
+
+/* Khoảng giữa khi đang chọn */
+.slot-cell.slot-in-range {
+    background-color: rgba(22, 163, 74, 0.28) !important;
+    border-color: var(--ks-primary) !important;
+    color: var(--ks-text) !important;
+}
+.slot-cell.slot-peak.slot-in-range {
+    background-color: rgba(249, 115, 22, 0.28) !important;
+    border-color: var(--ks-peak) !important;
+}
+
+@keyframes slotPop {
+    0% { transform: scale(0.94); }
+    60% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+/* Đã đặt / Bảo trì: xám gạch chéo */
+.slot-cell.slot-booked {
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--ks-surface-muted),
+        var(--ks-surface-muted) 5px,
+        rgba(148, 163, 184, 0.22) 5px,
+        rgba(148, 163, 184, 0.22) 10px
+    );
+    border-color: var(--ks-border);
+    color: var(--ks-text-muted);
+    opacity: 0.65;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+/* Đã qua giờ hôm nay */
+.slot-cell.slot-past {
+    background-color: var(--ks-surface-muted);
+    border-color: var(--ks-border);
+    color: var(--ks-text-muted);
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   DATA TABLES (OPERATIONS CONSOLE)
+   ========================================================================== */
+.ks-table-wrap {
+    overflow-x: auto;
+}
+
+.ks-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.ks-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--ks-surface-alt);
+    color: var(--ks-text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--ks-border);
+    white-space: nowrap;
+}
+
+.ks-table tbody td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--ks-border);
+    vertical-align: middle;
+}
+
+.ks-table tbody tr:nth-child(even) {
+    background-color: rgba(148, 163, 184, 0.04);
+}
+
+.ks-table tbody tr:hover {
+    background-color: var(--ks-primary-soft);
+}
+
+.ks-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================================================
+   NATIVE <dialog> MODAL OVERLAY
+   ========================================================================== */
+dialog.ks-modal {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--ks-border);
+    border-radius: 0.875rem;
+    background-color: var(--ks-surface);
+    color: var(--ks-text);
+    box-shadow: 0 25px 50px -12px rgba(11, 18, 32, 0.45);
+    width: min(92vw, 32rem);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+dialog.ks-modal.ks-modal-lg {
+    width: min(94vw, 44rem);
+}
+
+dialog.ks-modal::backdrop {
+    background: rgba(11, 18, 32, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+/* ==========================================================================
+   TOAST PROGRESS BAR & CHAT
+   ========================================================================== */
+@keyframes ksToastProgress {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+.ks-toast-progress {
+    animation: ksToastProgress 5s linear forwards;
+}
+
+.chat-bubble-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+}

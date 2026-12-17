@@ -1,4 +1,4 @@
-// Lưới ô giờ chọn sân (slot picker) của Kèo Sân.
+// Lưới ô giờ chọn sân (slot picker) của Kèo Sân — Timeline / Pitch Grid.
 // Cách dùng: bấm ô đầu tiên = giờ bắt đầu, bấm ô tiếp theo = giờ kết thúc.
 // Trạng thái ô: trống / giờ vàng (17:00-21:00) / đã đặt / đã qua (nếu là hôm nay).
 // Dữ liệu giờ đã đặt lấy từ /api/availability?fieldId=..&date=..
@@ -43,16 +43,22 @@ function initSlotPicker(options) {
         var dateStr = dateInput.value;
         grid.innerHTML = '';
         for (var min = 5 * 60; min < 23 * 60; min += 30) {
-            var cell = document.createElement('div');
+            var cell = document.createElement('button');
+            cell.type = 'button';
             cell.className = 'slot-cell';
             cell.textContent = toHHMM(min);
             var hour = Math.floor(min / 60);
             if (hour >= 17 && hour < 21) cell.classList.add('slot-peak');
             if (isBooked(min)) {
                 cell.classList.add('slot-booked');
+                cell.disabled = true;
+                cell.title = 'Khung giờ đã có người đặt hoặc đang bảo trì';
             } else if (isPast(min, dateStr)) {
                 cell.classList.add('slot-past');
+                cell.disabled = true;
+                cell.title = 'Đã qua giờ';
             } else {
+                cell.title = (hour >= 17 && hour < 21) ? 'Giờ vàng 17:00–21:00' : 'Giờ thường';
                 (function (m) {
                     cell.addEventListener('click', function () { pick(m); });
                 })(min);
@@ -69,15 +75,15 @@ function initSlotPicker(options) {
 
     function pick(min) {
         if (selStart === null || (selStart !== null && selEnd !== null)) {
-            // Bắt đầu chọn lại
             selStart = min;
             selEnd = null;
         } else if (min > selStart) {
-            // Kiểm tra khoảng chọn có dính giờ đã đặt không
             for (var m = selStart; m <= min; m += 30) {
                 if (isBooked(m)) {
                     alert('Khoảng giờ bạn chọn có khung đã có người đặt. Vui lòng chọn lại.');
                     selStart = null;
+                    startInput.value = '';
+                    endInput.value = '';
                     render();
                     return;
                 }
@@ -87,26 +93,33 @@ function initSlotPicker(options) {
             selStart = min;
             selEnd = null;
         }
-        if (selStart !== null) startInput.value = toHHMM(selStart);
-        if (selEnd !== null) endInput.value = toHHMM(selEnd);
+        startInput.value = selStart !== null ? toHHMM(selStart) : '';
+        endInput.value = selEnd !== null ? toHHMM(selEnd) : '';
         render();
     }
 
     function updateSummary() {
-        var total = 0;
+        var breakdown = { normalMinutes: 0, peakMinutes: 0, normalTotal: 0, peakTotal: 0, total: 0 };
         var hasRange = selStart !== null && selEnd !== null;
         if (hasRange) {
-            total = calcPrice(toHHMM(selStart), toHHMM(selEnd), priceNormal, pricePeak);
+            breakdown = calcPriceBreakdown(toHHMM(selStart), toHHMM(selEnd), priceNormal, pricePeak);
         }
         if (onSelect) {
-            onSelect(hasRange ? toHHMM(selStart) : '', hasRange ? toHHMM(selEnd) : '', total);
+            onSelect(
+                hasRange ? toHHMM(selStart) : '',
+                hasRange ? toHHMM(selEnd) : '',
+                breakdown.total,
+                breakdown
+            );
         }
         if (!summaryEl) return;
         if (hasRange) {
-            summaryEl.innerHTML = 'Đã chọn <b>' + toHHMM(selStart) + ' – ' + toHHMM(selEnd)
-                + '</b> · Tiền sân: <b>' + formatVND(total) + '</b>';
+            summaryEl.innerHTML = '<span class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">'
+                + 'Đã chọn <b class="ks-num">' + toHHMM(selStart) + ' – ' + toHHMM(selEnd)
+                + '</b> · Tiền sân: <b class="ks-num">' + formatVND(breakdown.total) + '</b></span>';
         } else if (selStart !== null) {
-            summaryEl.textContent = 'Giờ bắt đầu: ' + toHHMM(selStart) + ' — bấm ô tiếp theo để chọn giờ kết thúc.';
+            summaryEl.innerHTML = '<span class="text-orange-600 dark:text-orange-400 font-medium">Giờ bắt đầu: <b class="ks-num">'
+                + toHHMM(selStart) + '</b> — bấm ô tiếp theo để chọn giờ kết thúc (tối thiểu 60 phút).</span>';
         } else {
             summaryEl.textContent = 'Bấm vào ô giờ để chọn giờ bắt đầu, bấm ô nữa để chọn giờ kết thúc.';
         }
@@ -123,7 +136,6 @@ function initSlotPicker(options) {
                 });
                 selStart = null;
                 selEnd = null;
-                // Khôi phục lựa chọn có sẵn (khi đến từ chatbot/trang chi tiết)
                 if (startInput.value && endInput.value) {
                     selStart = toMin(startInput.value);
                     selEnd = toMin(endInput.value);

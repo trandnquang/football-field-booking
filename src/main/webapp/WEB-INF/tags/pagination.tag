@@ -4,23 +4,28 @@
 <%@ attribute name="totalPages" required="true" type="java.lang.Integer" %>
 <%@ attribute name="baseUrl" required="true" type="java.lang.String" %>
 <%--
-  Custom Tag: Phân trang DaisyUI (join).
-  baseUrl là URL đã có sẵn query (hoặc chưa), tag sẽ tự nối &page= hoặc ?page=.
+  Custom Tag: Phân trang sắc nét phong cách Stadium Scoreboard.
 --%>
 <c:if test="${totalPages > 1}">
     <c:set var="sep" value="${baseUrl.contains('?') ? '&' : '?'}"/>
-    <nav class="join mt-8 flex justify-center" aria-label="Phân trang">
+    <nav class="mt-8 flex flex-wrap items-center justify-center gap-1.5 ks-num" aria-label="Phân trang">
         <c:if test="${page > 1}">
-            <a href="${baseUrl}${sep}page=${page - 1}" class="join-item btn btn-sm sm:btn-md" aria-label="Trang trước">
+            <a href="${baseUrl}${sep}page=${page - 1}"
+               class="inline-flex items-center justify-center h-9 px-3 rounded-lg border border-[var(--ks-border)] bg-[var(--ks-surface)] text-[var(--ks-text)] hover:border-[#16A34A] hover:text-[#16A34A] text-sm font-semibold transition-colors"
+               aria-label="Trang trước">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
             </a>
         </c:if>
         <c:forEach begin="1" end="${totalPages}" var="p">
             <a href="${baseUrl}${sep}page=${p}"
-               class="join-item btn btn-sm sm:btn-md ${p == page ? 'btn-primary' : ''}">${p}</a>
+               class="inline-flex items-center justify-center min-w-[2.25rem] h-9 px-3 rounded-lg border text-sm font-bold transition-colors ${p == page ? 'bg-[#16A34A] text-white border-[#16A34A] shadow-sm' : 'border-[var(--ks-border)] bg-[var(--ks-surface)] text-[var(--ks-text)] hover:border-[#16A34A] hover:text-[#16A34A]'}">
+                ${p}
+            </a>
         </c:forEach>
         <c:if test="${page < totalPages}">
-            <a href="${baseUrl}${sep}page=${page + 1}" class="join-item btn btn-sm sm:btn-md" aria-label="Trang sau">
+            <a href="${baseUrl}${sep}page=${page + 1}"
+               class="inline-flex items-center justify-center h-9 px-3 rounded-lg border border-[var(--ks-border)] bg-[var(--ks-surface)] text-[var(--ks-text)] hover:border-[#16A34A] hover:text-[#16A34A] text-sm font-semibold transition-colors"
+               aria-label="Trang sau">
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </a>
         </c:if>

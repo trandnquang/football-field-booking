@@ -3,65 +3,94 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ attribute name="field" required="true" type="model.Field" %>
 <%--
-  Custom Tag: Thẻ hiển thị sân bóng theo phong cách Sport-Minimalist.
-  - Ảnh sân có xử lý onerror chuyển sang ảnh dự phòng nội bộ /assets/img/field-placeholder.svg
-  - Badge loại sân 5/7/11 người
-  - Điểm sao đánh giá (màu cam hổ phách Amber)
-  - Giá thường (Emerald) và giá giờ vàng (Amber)
+  Custom Tag: Thẻ sân bóng Stadium Matchday.
+  - Chọn ảnh fallback đa dạng theo (field.id % 6) + 1 trong /assets/img/fields/pitch-N.jpg
+  - Flex column + mt-auto đảm bảo mọi nút CTA thẳng hàng tuyệt đối trên lưới 3 cột
+  - Khối giá tách bạch Giờ thường vs Giờ vàng 17h-21h
 --%>
-<article class="card bg-base-100 border border-base-300 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
-    <figure class="bg-base-200">
-        <img src="${empty field.imageUrl ? pageContext.request.contextPath.concat('/assets/img/field-placeholder.svg') : field.imageUrl}"
-             data-fallback="${pageContext.request.contextPath}/assets/img/field-placeholder.svg"
+<c:set var="fallbackIdx" value="${(field.id % 6) + 1}"/>
+<c:set var="fallbackImg" value="${pageContext.request.contextPath}/assets/img/fields/pitch-${fallbackIdx}.jpg"/>
+
+<article class="ks-card ks-card-hover overflow-hidden flex flex-col h-full">
+    <a href="${pageContext.request.contextPath}/fields/detail?id=${field.id}" class="relative block overflow-hidden bg-[#0B1220] group">
+        <img src="${empty field.imageUrl ? fallbackImg : field.imageUrl}"
+             data-fallback="${fallbackImg}"
              onerror="imgFallback(this)"
-             class="field-img"
+             class="field-img group-hover:scale-105 transition-transform duration-300"
              alt="<c:out value='${field.name}'/>"
              loading="lazy">
-    </figure>
-    <div class="card-body p-5 gap-2.5">
-        <div class="flex items-start justify-between gap-2">
-            <h3 class="card-title text-base font-bold leading-snug">
-                <c:out value="${field.name}"/>
+        <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0B1220]/70 to-transparent pointer-events-none"></div>
+
+        <%-- Top-left: Metallic size badge --%>
+        <span class="absolute top-3 left-3 ks-badge-metal ks-badge-metal-${field.size}">
+            SÂN ${field.size}
+        </span>
+
+        <%-- Top-right: Rating or NEW badge --%>
+        <c:choose>
+            <c:when test="${field.reviewCount > 0}">
+                <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#0B1220]/85 backdrop-blur-sm border border-amber-400/40 text-amber-300 text-xs font-bold ks-num shadow">
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                    <fmt:formatNumber value="${field.avgRating}" maxFractionDigits="1"/>
+                    <span class="text-slate-300 font-normal">(${field.reviewCount})</span>
+                </span>
+            </c:when>
+            <c:otherwise>
+                <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#16A34A]/90 text-white text-[11px] font-bold uppercase tracking-wider shadow">
+                    MỚI
+                </span>
+            </c:otherwise>
+        </c:choose>
+    </a>
+
+    <div class="p-4 sm:p-5 flex flex-col flex-1 gap-3">
+        <div>
+            <h3 class="text-base font-bold leading-snug line-clamp-2 min-h-[2.75rem]">
+                <a href="${pageContext.request.contextPath}/fields/detail?id=${field.id}" class="hover:text-[#16A34A] transition-colors">
+                    <c:out value="${field.name}"/>
+                </a>
             </h3>
-            <span class="badge badge-primary shrink-0 font-semibold">Sân ${field.size}</span>
+
+            <p class="mt-1.5 text-xs sm:text-sm text-[var(--ks-text-muted)] flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#16A34A] shrink-0"></i>
+                <span class="truncate">
+                    <c:if test="${not empty field.address}"><c:out value="${field.address}"/>, </c:if>
+                    <c:out value="${field.district}"/>
+                    <c:if test="${not empty field.city}">, <c:out value="${field.city}"/></c:if>
+                </span>
+            </p>
         </div>
 
-        <p class="text-sm opacity-75 flex items-center gap-1.5">
-            <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
-            <span class="truncate">
-                <c:if test="${not empty field.address}"><c:out value="${field.address}"/>, </c:if>
-                <c:out value="${field.district}"/>
-                <c:if test="${not empty field.city}">, <c:out value="${field.city}"/></c:if>
-            </span>
-        </p>
+        <c:if test="${not empty field.surface}">
+            <div class="flex items-center gap-1.5 text-xs text-[var(--ks-text-muted)]">
+                <i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate"><c:out value="${field.surface}"/></span>
+            </div>
+        </c:if>
 
-        <p class="text-sm flex items-center gap-1.5">
-            <c:choose>
-                <c:when test="${field.reviewCount > 0}">
-                    <span class="font-semibold text-accent flex items-center gap-1">
-                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
-                        <fmt:formatNumber value="${field.avgRating}" maxFractionDigits="1"/>
-                    </span>
-                    <span class="opacity-65">(${field.reviewCount} đánh giá)</span>
-                </c:when>
-                <c:otherwise>
-                    <span class="opacity-60">Chưa có đánh giá</span>
-                </c:otherwise>
-            </c:choose>
-        </p>
-
-        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-1 border-t border-base-200">
-            <span class="font-bold text-primary text-base">
-                <fmt:formatNumber value="${field.priceNormal}" type="number"/>đ<span class="text-xs font-normal opacity-70">/giờ</span>
-            </span>
-            <span class="text-xs font-medium text-accent">
-                · Giờ vàng <fmt:formatNumber value="${field.pricePeak}" type="number"/>đ
-            </span>
+        <%-- 2-column Price Scoreboard --%>
+        <div class="grid grid-cols-2 gap-2 pt-1 ks-num">
+            <div class="rounded-lg px-2.5 py-2 bg-emerald-500/10 border border-emerald-500/25">
+                <div class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">Giờ thường</div>
+                <div class="font-display text-lg font-extrabold text-[#16A34A] leading-tight">
+                    <fmt:formatNumber value="${field.priceNormal}" type="number"/>đ<span class="text-[11px] font-sans font-normal text-[var(--ks-text-muted)]">/h</span>
+                </div>
+            </div>
+            <div class="rounded-lg px-2.5 py-2 bg-orange-500/10 border border-orange-500/35">
+                <div class="text-[11px] font-semibold text-orange-700 dark:text-orange-400 flex items-center gap-1">
+                    <i data-lucide="zap" class="w-3 h-3"></i> 17h–21h
+                </div>
+                <div class="font-display text-lg font-extrabold text-[#F97316] leading-tight">
+                    <fmt:formatNumber value="${field.pricePeak}" type="number"/>đ<span class="text-[11px] font-sans font-normal text-[var(--ks-text-muted)]">/h</span>
+                </div>
+            </div>
         </div>
 
-        <div class="card-actions justify-end mt-1">
-            <a href="${pageContext.request.contextPath}/fields/detail?id=${field.id}" class="btn btn-primary btn-sm w-full sm:w-auto">
-                Xem lịch trống <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        <div class="mt-auto pt-2">
+            <a href="${pageContext.request.contextPath}/fields/detail?id=${field.id}"
+               class="ks-btn ks-btn-primary w-full justify-center">
+                <span>Xem lịch trống &amp; Đặt sân</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
         </div>
     </div>

@@ -2,37 +2,60 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <jsp:include page="../layout/header.jsp"/>
 
-<div class="max-w-md mx-auto">
-    <div class="card bg-base-100 shadow-sm">
-        <form method="post" action="${pageContext.request.contextPath}/login" class="card-body gap-4">
-            <h1 class="text-2xl font-extrabold text-center">Đăng nhập Kèo Sân</h1>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+
+<div class="max-w-md mx-auto py-4">
+    <div class="ks-card overflow-hidden">
+        <div class="px-6 py-5 bg-[#0B1220] text-white text-center relative overflow-hidden">
+            <div class="absolute inset-0 ks-tactical-grid pointer-events-none"></div>
+            <div class="relative z-10 space-y-1">
+                <div class="text-[11px] font-bold uppercase tracking-widest text-[#22C55E]">Matchday Access</div>
+                <h1 class="font-display text-3xl font-extrabold uppercase tracking-tight">Đăng nhập Kèo Sân</h1>
+            </div>
+        </div>
+
+        <form method="post" action="${ctx}/login" class="p-6 space-y-4">
             <c:if test="${param.registered == '1'}">
-                <div class="alert alert-success py-2 text-sm">Đăng ký thành công! Đăng nhập để đặt sân nhé.</div>
+                <div class="rounded-xl p-3 bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 text-sm font-medium">
+                    Đăng ký thành công! Đăng nhập để đặt sân nhé.
+                </div>
             </c:if>
             <c:if test="${param.reset == '1'}">
-                <div class="alert alert-success py-2 text-sm">Đã đặt lại mật khẩu. Đăng nhập bằng mật khẩu mới nhé.</div>
+                <div class="rounded-xl p-3 bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 text-sm font-medium">
+                    Đã đặt lại mật khẩu. Đăng nhập bằng mật khẩu mới nhé.
+                </div>
             </c:if>
-            <div class="form-control">
-                <label class="label"><span class="label-text font-medium">Email</span></label>
-                <input type="email" name="email" required class="input input-bordered w-full" placeholder="ban@example.com">
+
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[var(--ks-text-muted)] mb-1.5">Email</label>
+                <input type="email" name="email" required class="ks-input w-full" placeholder="ban@example.com">
             </div>
-            <div class="form-control">
-                <label class="label"><span class="label-text font-medium">Mật khẩu</span></label>
-                <input type="password" name="password" required class="input input-bordered w-full" placeholder="••••••••">
+
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[var(--ks-text-muted)] mb-1.5">Mật khẩu</label>
+                <input type="password" name="password" required class="ks-input w-full" placeholder="••••••••">
             </div>
+
             <div class="flex justify-end">
-                <a href="${pageContext.request.contextPath}/forgot-password" class="link link-primary text-sm">Quên mật khẩu?</a>
+                <a href="${ctx}/forgot-password" class="text-xs font-semibold text-[#16A34A] hover:underline">Quên mật khẩu?</a>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg w-full">Đăng nhập</button>
-            <p class="text-center text-sm opacity-70">
+
+            <button type="submit" class="ks-btn ks-btn-primary ks-btn-lg w-full justify-center font-display uppercase tracking-wider text-base">
+                Đăng nhập
+            </button>
+
+            <p class="text-center text-sm text-[var(--ks-text-muted)]">
                 Chưa có tài khoản?
-                <a href="${pageContext.request.contextPath}/register" class="link link-primary font-medium">Đăng ký ngay</a>
+                <a href="${ctx}/register" class="text-[#16A34A] font-bold hover:underline">Đăng ký ngay</a>
             </p>
-            <div class="divider my-0">Tài khoản demo</div>
-            <div class="text-xs bg-base-200 rounded-xl p-3 space-y-1 font-mono">
-                <div>admin@sanbong.vn / Admin@123</div>
-                <div>owner@sanbong.vn / Owner@123</div>
-                <div>khach@sanbong.vn / Khach@123</div>
+
+            <div class="pt-3 border-t border-[var(--ks-border)]">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--ks-text-muted)] mb-2 text-center">Tài khoản demo nhanh</div>
+                <div class="text-xs bg-[var(--ks-surface-alt)] border border-[var(--ks-border)] rounded-xl p-3 space-y-1 font-mono">
+                    <div>admin@sanbong.vn / Admin@123</div>
+                    <div>owner@sanbong.vn / Owner@123</div>
+                    <div>khach@sanbong.vn / Khach@123</div>
+                </div>
             </div>
         </form>
     </div>

@@ -128,4 +128,100 @@ INSERT INTO bookings(id, booking_code, user_id, field_id, booking_date, start_ti
 (1,  'SAN1001', 3,  1,  CURDATE(), '18:00:00', '19:30:00', 750000,  'CONFIRMED', 'FC Anh Em, 10 người'),
 (2,  'SAN1002', 3,  1,  DATE_SUB(CURDATE(), INTERVAL 7 DAY),  '19:00:00', '20:30:00', 750000,  'COMPLETED', 'Đá giao hữu tuần trước'),
 (3,  'SAN1003', 4,  1,  DATE_SUB(CURDATE(), INTERVAL 5 DAY),  '17:30:00', '19:00:00', 650000,  'COMPLETED', 'Đội nữ đá tập'),
-(4,  'SAN1004', 3,  2,  DATE
+(4,  'SAN1004', 3,  2,  DATE_SUB(CURDATE(), INTERVAL 3 DAY),  '18:00:00', '19:00:00', 450000,  'COMPLETED', 'Đá thử sân mới'),
+(5,  'SAN1005', 4,  3,  DATE_SUB(CURDATE(), INTERVAL 2 DAY),  '19:00:00', '20:30:00', 1200000, 'COMPLETED', 'Đá giải công ty'),
+(6,  'SAN1006', 10, 4,  DATE_SUB(CURDATE(), INTERVAL 6 DAY),  '18:30:00', '20:00:00', 1275000, 'COMPLETED', 'FC Thảo Điền giao lưu'),
+(7,  'SAN1007', 10, 5,  DATE_SUB(CURDATE(), INTERVAL 10 DAY), '19:00:00', '20:30:00', 2700000, 'COMPLETED', 'Giải phong trào Quận 11'),
+(8,  'SAN1008', 9,  6,  DATE_SUB(CURDATE(), INTERVAL 4 DAY),  '17:30:00', '19:00:00', 2250000, 'COMPLETED', 'Giao hữu Đà Nẵng FC'),
+(9,  'SAN1009', 8,  8,  DATE_SUB(CURDATE(), INTERVAL 8 DAY),  '19:00:00', '20:30:00', 1275000, 'COMPLETED', 'Kèo phủi tối thứ 4'),
+(10, 'SAN1010', 8,  9,  DATE_SUB(CURDATE(), INTERVAL 9 DAY),  '18:00:00', '19:30:00', 2475000, 'COMPLETED', 'Cúp sinh viên Thủy Lợi'),
+(11, 'SAN1011', 10, 12, DATE_SUB(CURDATE(), INTERVAL 5 DAY),  '20:00:00', '21:00:00', 520000,  'COMPLETED', 'Đá tối muộn Chảo Lửa'),
+(12, 'SAN1012', 9,  17, DATE_SUB(CURDATE(), INTERVAL 3 DAY),  '18:00:00', '19:30:00', 1050000, 'COMPLETED', 'Giao hữu Tuyên Sơn'),
+(13, 'SAN1013', 9,  20, DATE_SUB(CURDATE(), INTERVAL 4 DAY),  '17:30:00', '19:00:00', 825000,  'COMPLETED', 'Đội CNTT ĐHKH Huế giao lưu'),
+(14, 'SAN1014', 8,  24, DATE_SUB(CURDATE(), INTERVAL 6 DAY),  '18:30:00', '20:00:00', 975000,  'COMPLETED', 'FC Đất Cảng đá tập'),
+(15, 'SAN1015', 10, 26, DATE_SUB(CURDATE(), INTERVAL 5 DAY),  '17:30:00', '19:00:00', 825000,  'COMPLETED', 'Giao hữu Tây Đô'),
+(16, 'SAN1016', 8,  53, DATE_SUB(CURDATE(), INTERVAL 7 DAY),  '18:00:00', '19:30:00', 840000,  'COMPLETED', 'FC Xứ Thanh giao hữu'),
+(17, 'SAN1017', 8,  54, DATE_SUB(CURDATE(), INTERVAL 6 DAY),  '18:30:00', '20:00:00', 840000,  'COMPLETED', 'FC Thành Vinh cuối tuần'),
+(18, 'SAN1018', 9,  67, DATE_SUB(CURDATE(), INTERVAL 5 DAY),  '17:30:00', '19:00:00', 780000,  'COMPLETED', 'FC Ban Mê giao lưu'),
+(19, 'SAN1019', 10, 71, DATE_SUB(CURDATE(), INTERVAL 4 DAY),  '19:00:00', '20:30:00', 975000,  'COMPLETED', 'FC Biên Hòa đá giải'),
+(20, 'SAN1020', 3,  20, DATE_ADD(CURDATE(), INTERVAL 1 DAY),  '18:00:00', '19:30:00', 825000,  'PENDING',   'Đặt trước kèo ngày mai tại Huế');
+
+-- 4. Thanh toán mẫu
+INSERT INTO payments(booking_id, amount, method, status, transaction_id, paid_at) VALUES
+(1,  750000,  'MOCK',  'PAID',   'MOCKSEED001', NOW()),
+(2,  750000,  'MOCK',  'PAID',   'MOCKSEED002', NOW()),
+(3,  650000,  'MOCK',  'PAID',   'MOCKSEED003', NOW()),
+(4,  450000,  'MOCK',  'PAID',   'MOCKSEED004', NOW()),
+(5,  1200000, 'MOCK',  'PAID',   'MOCKSEED005', NOW()),
+(6,  1275000, 'SEPAY', 'PAID',   'SEPAYSEED006', NOW()),
+(7,  2700000, 'SEPAY', 'PAID',   'SEPAYSEED007', NOW()),
+(8,  2250000, 'MOCK',  'PAID',   'MOCKSEED008', NOW()),
+(9,  1275000, 'MOCK',  'PAID',   'MOCKSEED009', NOW()),
+(10, 2475000, 'SEPAY', 'PAID',   'SEPAYSEED010', NOW()),
+(11, 520000,  'MOCK',  'PAID',   'MOCKSEED011', NOW()),
+(12, 1050000, 'MOCK',  'PAID',   'MOCKSEED012', NOW()),
+(13, 825000,  'SEPAY', 'PAID',   'SEPAYSEED013', NOW()),
+(14, 975000,  'MOCK',  'PAID',   'MOCKSEED014', NOW()),
+(15, 825000,  'MOCK',  'PAID',   'MOCKSEED015', NOW()),
+(16, 840000,  'MOCK',  'PAID',   'MOCKSEED016', NOW()),
+(17, 840000,  'MOCK',  'PAID',   'MOCKSEED017', NOW()),
+(18, 780000,  'MOCK',  'PAID',   'MOCKSEED018', NOW()),
+(19, 975000,  'SEPAY', 'PAID',   'SEPAYSEED019', NOW()),
+(20, 825000,  'SEPAY', 'UNPAID', NULL,          NULL);
+
+-- 5. Dịch vụ đi kèm tại các sân tiêu biểu
+INSERT INTO services(id, field_id, name, price, status) VALUES
+(1,  1,  'Thùng nước 24 chai', 100000, 'ACTIVE'),
+(2,  1,  'Bộ bib tập 10 áo', 50000, 'ACTIVE'),
+(3,  1,  'Trọng tài', 200000, 'ACTIVE'),
+(4,  3,  'Thùng nước 24 chai', 100000, 'ACTIVE'),
+(5,  3,  'Bóng thi đấu', 80000, 'ACTIVE'),
+(6,  3,  'Quay video trận đấu', 300000, 'ACTIVE'),
+(7,  4,  'Thùng nước khoáng 24 chai', 110000, 'ACTIVE'),
+(8,  4,  'Thuê trọng tài bán chuyên', 250000, 'ACTIVE'),
+(9,  5,  'Tổ trọng tài 3 người sân 11', 600000, 'ACTIVE'),
+(10, 6,  'Nước đá + bình trà đá miễn phí bổ sung', 50000, 'ACTIVE'),
+(11, 8,  'Bóng động lực chuẩn FIFA', 80000, 'ACTIVE'),
+(12, 12, 'Thùng nước suối + khăn lạnh', 120000, 'ACTIVE'),
+(13, 17, 'Thuê áo bib + bóng thi đấu', 90000, 'ACTIVE'),
+(14, 20, 'Thùng nước 24 chai', 90000, 'ACTIVE'),
+(15, 20, 'Bộ áo bib 14 cái', 50000, 'ACTIVE'),
+(16, 24, 'Trọng tài bắt chính', 200000, 'ACTIVE'),
+(17, 26, 'Thùng nước 24 chai', 90000, 'ACTIVE'),
+(18, 71, 'Thuê bóng + áo tập', 80000, 'ACTIVE');
+
+-- 6. Dịch vụ đã đặt kèm trong lịch
+INSERT INTO booking_services(booking_id, service_id, quantity, price_snapshot) VALUES
+(1, 1, 1, 100000),
+(1, 2, 1, 50000),
+(5, 4, 1, 100000),
+(5, 6, 1, 300000),
+(13, 14, 1, 90000),
+(13, 15, 1, 50000);
+
+-- 7. Đánh giá mẫu (khớp chính xác với avg_rating và review_count của bảng fields)
+INSERT INTO reviews(booking_id, user_id, field_id, rating, comment, owner_reply, status) VALUES
+(2, 3, 1, 5, 'Sân đẹp, cỏ mới, đèn sáng đều. Bãi xe rộng, chủ sân nhiệt tình. Sẽ quay lại!', 'Cảm ơn đội bạn nhiều, hẹn gặp lại cuối tuần này nhé!', 'VISIBLE'),
+(3, 4, 1, 4, 'Sân tốt, giá giờ vàng hơi cao nhưng xứng đáng. Phòng thay đồ sạch.', NULL, 'VISIBLE'),
+(4, 3, 2, 4, 'Giá mềm, sân ổn. Giờ cao điểm hơi đông người xem.', NULL, 'VISIBLE'),
+(5, 4, 3, 5, 'Sân 7 rộng nhất khu vực, mặt cỏ êm. Đá giải công ty rất hợp.', 'Cảm ơn bạn đã tin tưởng sân Định Công!', 'VISIBLE'),
+(6, 10, 4, 5, 'Mặt cỏ Thảo Điền cực êm, đèn sáng không bị chói mắt.', 'Cảm ơn FC Thảo Điền, chúc đội đá giải thắng lợi!', 'VISIBLE'),
+(7, 10, 5, 5, 'Sân 11 Phú Thọ quá chuẩn để tổ chức giải công ty quy mô lớn.', NULL, 'VISIBLE'),
+(8, 9, 6, 5, 'Không gian khu Hòa Xuân thoáng mát, sân 11 cỏ mới đá rất sướng.', NULL, 'VISIBLE'),
+(9, 8, 8, 5, 'Sân Thành Phát đúng chất phủi Hà Nội, cỏ đẹp và dịch vụ nhanh gọn.', 'Hẹn gặp lại anh em tuần sau nhé!', 'VISIBLE'),
+(10, 8, 9, 5, 'Sân Thủy Lợi vị trí trung tâm, dễ tập hợp anh em từ nhiều quận.', NULL, 'VISIBLE'),
+(11, 10, 12, 5, 'Chảo Lửa lúc nào cũng rực lửa, đặt sân trên app rất tiện.', NULL, 'VISIBLE'),
+(12, 9, 17, 5, 'Sân Tuyên Sơn rộng, đẹp, bãi giữ xe thoải mái cho cả ô tô.', NULL, 'VISIBLE'),
+(13, 9, 20, 5, 'Sân Khoa GDTC ĐH Huế mặt cỏ đẹp, giá sinh viên cực kỳ hợp lý.', 'Cảm ơn các bạn sinh viên ĐH Huế đã ủng hộ sân!', 'VISIBLE'),
+(14, 8, 24, 5, 'Sân cạnh Lạch Tray đá rất đã chân, đèn sáng rõ.', NULL, 'VISIBLE'),
+(15, 10, 26, 5, 'Sân ĐH Cần Thơ thoáng, rộng, anh em miền Tây đá rất nhiệt.', NULL, 'VISIBLE'),
+(16, 8, 53, 5, 'Sân Việt Hùng đẹp nhất khu Đông Hương, dịch vụ chu đáo.', NULL, 'VISIBLE'),
+(17, 8, 54, 5, 'Sân Hưng Phúc cỏ êm, anh em thành Vinh đặt kèo rất đông.', NULL, 'VISIBLE'),
+(18, 9, 67, 5, 'Sân Lập Nguyễn Buôn Ma Thuột thoát nước cực nhanh dù trời vừa mưa.', NULL, 'VISIBLE'),
+(19, 10, 71, 5, 'Sân Biên Hòa Arena rộng đẹp, đèn LED chuẩn thi đấu buổi tối.', NULL, 'VISIBLE');
+
+-- 8. Thông báo mẫu trong web
+INSERT INTO notifications(user_id, title, content, is_read) VALUES
+(3, 'Đặt sân thành công #SAN1001', 'Lịch đặt Sân Bóng Cầu Giấy 1 khung giờ 18:00 - 19:30 hôm nay đã được xác nhận.', 0),
+(2, 'Có sân mới chờ phê duyệt', 'Sân Bóng Tam Trinh 5 (chờ duyệt) đang chờ quản trị viên xét duyệt hiển thị.', 0),
+(1, 'Hệ thống Kèo Sân đã sẵn sàng', 'Dữ liệu 86 sân bóng trên toàn bộ 34 tỉnh/thành đã được nạp thành công.', 1);
