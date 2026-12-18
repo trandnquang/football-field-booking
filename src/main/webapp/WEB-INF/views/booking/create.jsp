@@ -182,7 +182,7 @@
 </div>
 <div class="h-16 lg:hidden"></div>
 
-<script src="${ctx}/assets/js/slot-picker.js"></script>
+<script src="${ctx}/assets/js/slot-picker.js?v=2"></script>
 <script>
     var currentFieldPrice = 0;
     function refreshTotals() {

@@ -58,7 +58,7 @@
     </form>
 </div>
 
-<script src="${ctx}/assets/js/slot-picker.js"></script>
+<script src="${ctx}/assets/js/slot-picker.js?v=2"></script>
 <script>
     initSlotPicker({
         gridId: 'slotGrid',
