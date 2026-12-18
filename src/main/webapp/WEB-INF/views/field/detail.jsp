@@ -413,12 +413,12 @@
                 <template x-for="slot in slots" :key="slot.min">
                     <button type="button"
                             @click="pick(slot)"
-                            :disabled="slot.booked || slot.past"
+                            :disabled="isSlotDisabled(slot)"
                             :class="{
                                 'slot-cell': true,
-                                'slot-peak': slot.peak && !slot.booked && !slot.past,
-                                'slot-booked': slot.booked,
-                                'slot-past': slot.past && !slot.booked,
+                                'slot-peak': slot.peak && !isSlotDisabled(slot),
+                                'slot-booked': slot.booked && !canPickAsEnd(slot),
+                                'slot-past': !slot.booked && isSlotDisabled(slot) && !isSelectedEdge(slot.min),
                                 'slot-selected': isSelectedEdge(slot.min),
                                 'slot-in-range': isInRange(slot.min)
                             }"
@@ -491,7 +491,7 @@
                 var todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
                 var nowMin = now.getHours() * 60 + now.getMinutes();
                 var list = [];
-                for (var min = 5 * 60; min < 23 * 60; min += 30) {
+                for (var min = 5 * 60; min <= 23 * 60; min += 30) {
                     var h = Math.floor(min / 60);
                     var isBooked = this.booked.some(b => min >= b.startMin && min < b.endMin);
                     var isPast = (this.date === todayStr) && (min <= nowMin);
@@ -505,27 +505,44 @@
                 }
                 this.slots = list;
             },
+            canEndAt(startMin, endMin) {
+                if (endMin < startMin + 60 || endMin > startMin + 240 || endMin > 23 * 60) return false;
+                for (var m = startMin; m < endMin; m += 30) {
+                    var block = this.slots.find(s => s.min === m);
+                    if (!block || block.booked || block.past) return false;
+                }
+                return true;
+            },
+            canPickAsEnd(slot) {
+                return this.selStart !== null && this.selEnd === null && slot.min > this.selStart && this.canEndAt(this.selStart, slot.min);
+            },
+            isSlotDisabled(slot) {
+                if (this.selStart !== null && this.selEnd === null) {
+                    if (slot.min > this.selStart) {
+                        return !this.canEndAt(this.selStart, slot.min);
+                    }
+                    if (slot.min === this.selStart) return false;
+                }
+                return slot.min >= 22 * 60 + 30 || slot.booked || slot.past;
+            },
             pick(slot) {
-                if (slot.booked || slot.past) return;
+                if (this.isSlotDisabled(slot)) return;
                 if (this.selStart === null || (this.selStart !== null && this.selEnd !== null)) {
                     this.selStart = slot.min;
                     this.selEnd = null;
+                } else if (slot.min === this.selStart) {
+                    this.selStart = null;
+                    this.selEnd = null;
                 } else if (slot.min > this.selStart) {
-                    for (var m = this.selStart; m <= slot.min; m += 30) {
-                        if (this.booked.some(b => m >= b.startMin && m < b.endMin)) {
-                            alert('Khoảng giờ chọn có khung đã đặt. Vui lòng chọn lại.');
-                            this.selStart = null;
-                            return;
-                        }
-                    }
-                    this.selEnd = slot.min + 30;
+                    if (!this.canEndAt(this.selStart, slot.min)) return;
+                    this.selEnd = slot.min;
                 } else {
                     this.selStart = slot.min;
                     this.selEnd = null;
                 }
             },
             isSelectedEdge(min) {
-                return (this.selStart !== null && min === this.selStart) || (this.selEnd !== null && min === this.selEnd - 30);
+                return (this.selStart !== null && min === this.selStart) || (this.selEnd !== null && min === this.selEnd);
             },
             isInRange(min) {
                 return this.selStart !== null && this.selEnd !== null && min > this.selStart && min < this.selEnd;

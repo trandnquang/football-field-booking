@@ -39,57 +39,104 @@ function initSlotPicker(options) {
         return min <= today.getHours() * 60 + today.getMinutes();
     }
 
+    function canEndAt(startMin, endMin, dateStr) {
+        if (endMin < startMin + 60 || endMin > startMin + 240 || endMin > 23 * 60) return false;
+        for (var m = startMin; m < endMin; m += 30) {
+            if (isBooked(m) || isPast(m, dateStr)) return false;
+        }
+        return true;
+    }
+
     function render() {
         var dateStr = dateInput.value;
+        var pickingEnd = selStart !== null && selEnd === null;
         grid.innerHTML = '';
-        for (var min = 5 * 60; min < 23 * 60; min += 30) {
+        for (var min = 5 * 60; min <= 23 * 60; min += 30) {
             var cell = document.createElement('button');
             cell.type = 'button';
             cell.className = 'slot-cell';
             cell.textContent = toHHMM(min);
             var hour = Math.floor(min / 60);
-            if (hour >= 17 && hour < 21) cell.classList.add('slot-peak');
-            if (isBooked(min)) {
-                cell.classList.add('slot-booked');
-                cell.disabled = true;
-                cell.title = 'Khung giờ đã có người đặt hoặc đang bảo trì';
-            } else if (isPast(min, dateStr)) {
-                cell.classList.add('slot-past');
-                cell.disabled = true;
-                cell.title = 'Đã qua giờ';
-            } else {
-                cell.title = (hour >= 17 && hour < 21) ? 'Giờ vàng 17:00–21:00' : 'Giờ thường';
+            var isPeak = hour >= 17 && hour < 21;
+
+            if (pickingEnd && min > selStart) {
+                if (canEndAt(selStart, min, dateStr)) {
+                    if (isPeak) cell.classList.add('slot-peak');
+                    cell.title = 'Chọn giờ kết thúc: ' + toHHMM(selStart) + ' – ' + toHHMM(min);
+                    (function (m) {
+                        cell.addEventListener('click', function () { pick(m); });
+                    })(min);
+                } else if (isBooked(min)) {
+                    cell.classList.add('slot-booked');
+                    cell.disabled = true;
+                    cell.title = 'Khung giờ đã có người đặt hoặc đang bảo trì';
+                } else if (isPast(min, dateStr)) {
+                    cell.classList.add('slot-past');
+                    cell.disabled = true;
+                    cell.title = 'Đã qua giờ';
+                } else {
+                    cell.classList.add('slot-past');
+                    cell.disabled = true;
+                    if (min < selStart + 60) {
+                        cell.title = 'Tối thiểu 60 phút (chọn từ ' + toHHMM(selStart + 60) + ')';
+                    } else if (min > selStart + 240) {
+                        cell.title = 'Tối đa 240 phút (4 tiếng)';
+                    } else {
+                        cell.title = 'Khoảng giờ có khung đã đặt hoặc đã qua';
+                    }
+                }
+            } else if (pickingEnd && min === selStart) {
+                if (isPeak) cell.classList.add('slot-peak');
+                cell.title = 'Bấm lại để bỏ chọn giờ bắt đầu';
                 (function (m) {
                     cell.addEventListener('click', function () { pick(m); });
                 })(min);
+            } else {
+                if (min >= 22 * 60 + 30) {
+                    cell.classList.add('slot-past');
+                    cell.disabled = true;
+                    cell.title = min === 23 * 60 ? 'Giờ đóng cửa 23:00' : 'Không đủ 60 phút trước giờ đóng cửa 23:00';
+                } else if (isBooked(min)) {
+                    cell.classList.add('slot-booked');
+                    cell.disabled = true;
+                    cell.title = 'Khung giờ đã có người đặt hoặc đang bảo trì';
+                } else if (isPast(min, dateStr)) {
+                    cell.classList.add('slot-past');
+                    cell.disabled = true;
+                    cell.title = 'Đã qua giờ';
+                } else {
+                    if (isPeak) cell.classList.add('slot-peak');
+                    cell.title = isPeak ? 'Giờ vàng 17:00–21:00' : 'Giờ thường';
+                    (function (m) {
+                        cell.addEventListener('click', function () { pick(m); });
+                    })(min);
+                }
             }
+
             if (selStart !== null && min === selStart) cell.classList.add('slot-selected');
             if (selStart !== null && selEnd !== null && min > selStart && min < selEnd) {
                 cell.classList.add('slot-in-range');
             }
-            if (selEnd !== null && min === selEnd - 30) cell.classList.add('slot-selected');
+            if (selEnd !== null && min === selEnd) cell.classList.add('slot-selected');
             grid.appendChild(cell);
         }
         updateSummary();
     }
 
     function pick(min) {
+        var dateStr = dateInput.value;
         if (selStart === null || (selStart !== null && selEnd !== null)) {
+            if (min >= 22 * 60 + 30 || isBooked(min) || isPast(min, dateStr)) return;
             selStart = min;
             selEnd = null;
+        } else if (min === selStart) {
+            selStart = null;
+            selEnd = null;
         } else if (min > selStart) {
-            for (var m = selStart; m <= min; m += 30) {
-                if (isBooked(m)) {
-                    alert('Khoảng giờ bạn chọn có khung đã có người đặt. Vui lòng chọn lại.');
-                    selStart = null;
-                    startInput.value = '';
-                    endInput.value = '';
-                    render();
-                    return;
-                }
-            }
-            selEnd = min + 30;
+            if (!canEndAt(selStart, min, dateStr)) return;
+            selEnd = min;
         } else {
+            if (min >= 22 * 60 + 30 || isBooked(min) || isPast(min, dateStr)) return;
             selStart = min;
             selEnd = null;
         }
@@ -146,5 +193,9 @@ function initSlotPicker(options) {
     }
 
     dateInput.addEventListener('change', loadAvailability);
-    loadAvailability();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadAvailability);
+    } else {
+        loadAvailability();
+    }
 }
